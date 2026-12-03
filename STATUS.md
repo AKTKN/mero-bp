@@ -6,7 +6,7 @@ The specification, prompts, build scaffold and data-only conformance fixtures ar
 
 ## Current task
 
-Measure throughput, memory, bounded transport and offline deployment.
+Run the fixed standard surface and BB72 figure sweeps with the audited offline wheel.
 
 ## Phase ledger
 
@@ -18,7 +18,7 @@ Measure throughput, memory, bounded transport and offline deployment.
 | 3 | Complete scalar C++ decoder | LOCAL_VERIFIED | [Evidence](docs/phase_results/phase_03.md) | See Git log | PUSH_BLOCKED |
 | 4 | Python API, single/batch/detail paths | LOCAL_VERIFIED | [Evidence](docs/phase_results/phase_04.md) | See Git log | PUSH_BLOCKED |
 | 5 | Native qec-decoder-sim integration | LOCAL_VERIFIED | [Evidence](docs/phase_results/phase_05.md) | See Git log | PUSH_BLOCKED |
-| 6 | Correctness-preserving optimization | NOT_STARTED | — | — | — |
+| 6 | Correctness-preserving optimization | LOCAL_VERIFIED | [Evidence](docs/phase_results/phase_06.md) | See Git log | PUSH_BLOCKED |
 | 7 | Surface/BB72 smoke experiments and rsmf figures | NOT_STARTED | — | — | — |
 | 8 | Independent audit and user review | NOT_STARTED | — | — | — |
 

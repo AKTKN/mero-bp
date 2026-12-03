@@ -391,8 +391,14 @@ def test_native_compaction_keeps_exact_coverage_and_uses_staging(tmp_path):
     scratch.mkdir()
     spec = _bounded_single_view(tmp_path / "compaction", 1)
     spec = replace(spec, storage=replace(spec.storage, checkpoint_interval=0.000001))
+
+    def probe_owner_lock(event):
+        if event["event"] == "preflight":
+            with pytest.raises(RuntimeError, match="already has an active coordinator"):
+                run(spec)
+
     with resolved_scratch(spec, scratch) as resolved:
-        original = run(resolved)
+        original = run(resolved, on_progress=probe_owner_lock)
         before = original.summary
         before_rows = _rows(original.path)
         before_pieces = list(original.path.rglob("*.parquet"))
@@ -462,3 +468,32 @@ def test_cli_sigterm_checkpoints_and_resumes(tmp_path):
     all_rows = _rows(resumed.path)
     assert len(all_rows) == 256 and all_rows == _rows(uninterrupted.path)
     assert all(all_rows[key] == result for key, result in partial.items())
+
+
+def test_native_batch_invariant_across_cpu_and_transport_widths(tmp_path):
+    if discover_resources().cpu_limit < 4:
+        pytest.skip("Native replay requires four available CPUs")
+    expected = None
+    for cpus, task, microbatch in ((1, 16, 1), (2, 256, 32), (4, 256, 32)):
+        spec = _minimal("surface", tmp_path / f"cpus-{cpus}", cpus, task, microbatch)
+        spec = replace(
+            spec,
+            points=spec.points[:1],
+            cases=tuple(case for case in spec.cases if case.mode == "z_only"),
+            sampling=replace(spec.sampling, shots_per_point=768),
+            execution=replace(
+                spec.execution,
+                tuning=replace(spec.execution.tuning, max_in_flight_tasks=4),
+            ),
+        )
+        result = run(spec)
+        assert result.summary["complete"] and result.summary["decoder_rows"] == 768
+        actual = _rows(result.path)
+        if expected is None:
+            expected = actual
+        else:
+            assert actual == expected
+        runtime, = json.loads((result.path / "runtime_plan.json").read_text())["point_policies"].values()
+        assert runtime["workers"] == cpus - 1 and runtime["task_shots"] == task
+        actual_microbatch, = runtime["microbatch_shots"].values()
+        assert actual_microbatch == [microbatch]

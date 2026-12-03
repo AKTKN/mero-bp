@@ -173,6 +173,7 @@ std::size_t sparse_capacity() {
     const std::vector<double> prior(n, 1.0);
     mero::Parameters parameters;
     const auto baseline = snapshot();
+    peak_bytes.store(baseline.live);
     std::size_t owned_bytes = 0;
     {
         mero::Decoder decoder(checks, observables, prior.data(), mero::PriorFormat::llr, parameters);
@@ -181,7 +182,8 @@ std::size_t sparse_capacity() {
         REQUIRE(decoder.graph().num_edges() == 3 * m);
         REQUIRE(decoder.graph().num_observables() == k);
         REQUIRE(decoder.graph().memory_bytes() == 8 * 3 * m + 8 * (m + n + k + 3) + 4 * k);
-        REQUIRE(snapshot().peak - baseline.live < m * n);
+        // Logging and the small capacity-breakdown temporary fit in this allowance.
+        REQUIRE(snapshot().peak - baseline.live <= owned_bytes + 4096);
     }
     REQUIRE(snapshot().live == baseline.live);
 
@@ -194,12 +196,13 @@ std::size_t sparse_capacity() {
     }));
     parameters.memory.mean_window = std::numeric_limits<std::uint32_t>::max();
     const auto before_oversize = snapshot();
+    peak_bytes.store(before_oversize.live);
     REQUIRE(mero_test::throws<std::length_error>([&] {
         mero::Decoder rejected(checks, observables, prior.data(), mero::PriorFormat::llr,
                                parameters, owned_bytes);
     }));
     REQUIRE(snapshot().live == before_oversize.live);
-    REQUIRE(snapshot().peak == before_oversize.peak);
+    REQUIRE(snapshot().peak - before_oversize.live <= 4096);
     return owned_bytes;
 }
 

@@ -1,0 +1,50 @@
+schema_version: 2
+experiment:
+  name: mero_bb72_resource_pilot
+  circuit:
+    provider: builtin.gong_bb_memory
+    provider_version: 1
+    parameters:
+      codes:
+      - bb72
+      rounds: nominal_distance
+      p_values:
+      - 0.005
+      memory_basis: Z
+      noise_profile: gong.ibm_circuit_noise.v1
+      hzh: false
+sampling:
+  backend: dem
+  shots_per_point: 128
+  root_seed: 20261203
+decoders:
+- id: mero_bp
+  adapter: mero_bp.integrations.qec_decoder_sim:create_decoder
+  views:
+  - z_only
+  parameters: {}
+  metadata:
+  - mero_bp.iterations
+  - mero_bp.converged
+execution:
+  cpus: 4
+  memory_limit: 1GiB
+  tuning:
+    task_shots: 16
+    decoder_microbatch_shots: 16
+    max_in_flight_tasks: 4
+storage:
+  path: ../runs/bb72_profile_pilot
+  format: parquet
+  scratch_directory: auto
+  checkpoint_interval: 1s
+  compaction: false
+  save_detectors: false
+  tuning:
+    writer_buffer_bytes: 1MiB
+    row_group_bytes: 64KiB
+    segment_bytes: 256KiB
+analysis:
+  metric: logical_block_survival_per_round
+  confidence_level: 0.95
+  interval: clopper_pearson

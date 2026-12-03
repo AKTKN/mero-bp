@@ -1,0 +1,2114 @@
+{
+  "comparison": {
+    "bb72": {
+      "release": {
+        "cpu_model": "13th Gen Intel(R) Core(TM) i7-13700H",
+        "external_target_observations": {
+          "measurement_samples": 322,
+          "peak_measurement_rss_bytes": 100184064,
+          "peak_measurement_threads": 1,
+          "peak_target_rss_bytes": 153427968,
+          "peak_target_threads": 2,
+          "samples": 353
+        },
+        "family": "bb72",
+        "installed_identity": {
+          "machine": "x86_64",
+          "mero_package_sha256": "eec9e798f5f377d8e197a2f3442c3b8ec99077e7c9cf15dc9260add60b36e5ae",
+          "platform": "Linux",
+          "python": "3.12.16",
+          "python_abi": "cpython-312",
+          "simulator_commit": "ab548e71034f02f7458d0dd035e20768a6c8b319",
+          "simulator_package_sha256": "947cf3e63514a266154f7f6ae4af58a4a81ed8bc174ee0e70f86b8ffac36bf2e",
+          "versions": {
+            "mero-bp": "0.1.0.dev0",
+            "numpy": "2.5.5",
+            "psutil": "7.2.2",
+            "pyarrow": "26.0.1",
+            "qec-decoder-sim": "0.1.0",
+            "scipy": "1.18.1",
+            "stim": "1.16.0",
+            "threadpoolctl": "3.8.0"
+          }
+        },
+        "measurement": {
+          "after_constructor": {
+            "peak_rss_bytes": 99897344,
+            "rss_bytes": 99987456,
+            "threads": 1
+          },
+          "after_timed_pairs": [
+            {
+              "peak_rss_bytes": 100093952,
+              "rss_bytes": 100184064,
+              "threads": 1
+            },
+            {
+              "peak_rss_bytes": 100093952,
+              "rss_bytes": 100184064,
+              "threads": 1
+            },
+            {
+              "peak_rss_bytes": 100093952,
+              "rss_bytes": 100184064,
+              "threads": 1
+            },
+            {
+              "peak_rss_bytes": 100093952,
+              "rss_bytes": 100184064,
+              "threads": 1
+            },
+            {
+              "peak_rss_bytes": 100093952,
+              "rss_bytes": 100184064,
+              "threads": 1
+            },
+            {
+              "peak_rss_bytes": 100093952,
+              "rss_bytes": 100184064,
+              "threads": 1
+            },
+            {
+              "peak_rss_bytes": 100093952,
+              "rss_bytes": 100184064,
+              "threads": 1
+            },
+            {
+              "peak_rss_bytes": 100093952,
+              "rss_bytes": 100184064,
+              "threads": 1
+            },
+            {
+              "peak_rss_bytes": 100093952,
+              "rss_bytes": 100184064,
+              "threads": 1
+            },
+            {
+              "peak_rss_bytes": 100093952,
+              "rss_bytes": 100184064,
+              "threads": 1
+            },
+            {
+              "peak_rss_bytes": 100093952,
+              "rss_bytes": 100184064,
+              "threads": 1
+            }
+          ],
+          "batch_shots": 64,
+          "before_constructor": {
+            "peak_rss_bytes": 99700736,
+            "rss_bytes": 99844096,
+            "threads": 1
+          },
+          "completed_iterations_per_batch": 925,
+          "constructor_seconds": 0.0014316070000859327,
+          "content_hashing_seconds": 7.488300002478354e-05,
+          "cpp_batch_with_numpy_boundary": {
+            "median_seconds": 0.11492296400001578,
+            "seconds": [
+              0.1113702390000526,
+              0.11413519899997482,
+              0.11546465700007502,
+              0.11443152200013174,
+              0.11277322199998707,
+              0.1190572370001064,
+              0.11568322199991599,
+              0.11457672000005914,
+              0.1246434469999258,
+              0.11492296400001578,
+              0.11706952500003354
+            ],
+            "seconds_range": [
+              0.1113702390000526,
+              0.1246434469999258
+            ],
+            "shots_per_second_at_median": 556.8947908443365
+          },
+          "dimensions": {
+            "E": 8856,
+            "F": 5358,
+            "K": 12,
+            "M": 252,
+            "N": 2592
+          },
+          "graph_preparation_seconds": 0.41736252999999124,
+          "input_identity": {
+            "point": {
+              "construction": "bb72",
+              "distance": 6,
+              "k": 12,
+              "n": 72,
+              "noise_profile": "gong.ibm_circuit_noise.v1",
+              "p": 0.003,
+              "parameters": {
+                "code": "bb72",
+                "hzh": false,
+                "memory_basis": "Z",
+                "noise_profile": "gong.ibm_circuit_noise.v1",
+                "p": 0.003,
+                "rounds": 6
+              },
+              "provider": "builtin.gong_bb_memory",
+              "provider_version": 1,
+              "rounds": 6
+            },
+            "sample_set_id": "5284dc46687bfc5ce0d4d22fd820b7c1d1ad7b29bb6e3a8ca6357ccde83452f5",
+            "sampling_identity": {
+              "backend": "dem",
+              "block_size": 256,
+              "root_seed": 20261203,
+              "sample_model_hash": "527615e8d38d2799bd503269f95505210b47e52134b13400e99c1f16fd27e417",
+              "seed_scheme_version": 1,
+              "stim_version": "1.16.0"
+            },
+            "view": "z_only",
+            "view_model_hash": "d2c85c5bfe334dd764fc4371aa3fcc1a91302ecabd59e846370765c606e2c4dc"
+          },
+          "input_sha256": "21172375e9887bd7bbb347cd9b9b119356c4ea2df47ab60fabfe52b77c17cddd",
+          "iterations_histogram": {
+            "1": 2,
+            "10": 6,
+            "11": 2,
+            "115": 1,
+            "12": 4,
+            "13": 4,
+            "14": 1,
+            "143": 1,
+            "16": 2,
+            "18": 1,
+            "19": 4,
+            "2": 2,
+            "20": 1,
+            "22": 1,
+            "23": 1,
+            "24": 1,
+            "3": 1,
+            "4": 3,
+            "5": 1,
+            "54": 1,
+            "6": 8,
+            "7": 4,
+            "8": 8,
+            "9": 4
+          },
+          "nonconverged": 0,
+          "output_sha256": "16d102677f95e2de7855da52a44fca1fb740bee5a4658d3b30fea45fded01372",
+          "owned_memory_breakdown": {
+            "absolute_ring": 0,
+            "absolute_sum": 20736,
+            "c2v": 70848,
+            "check_offsets": 2024,
+            "edge_history": 70848,
+            "edge_variables": 35424,
+            "hard": 2592,
+            "marginal": 20736,
+            "mean_ring": 165888,
+            "mean_sum": 20736,
+            "observable_offsets": 104,
+            "observable_variables": 21432,
+            "offset_marginal_history": 20736,
+            "offset_negative_history": 20736,
+            "offset_phases": 120,
+            "offset_positive_history": 20736,
+            "offset_values": 20736,
+            "parameter_phases": 120,
+            "prefix": 48,
+            "prior": 20736,
+            "unpacked_observables": 12,
+            "unpacked_syndrome": 252,
+            "v2c": 70848,
+            "variable_edges": 35424,
+            "variable_offsets": 20744
+          },
+          "owned_workspace_bytes": 662616,
+          "parameters_sha256": "312744fcf57942315e416baa7bb5e7f12acd22d6ce0b6a1276a005701106cf52",
+          "public_batch": {
+            "median_seconds": 0.11574451799992858,
+            "seconds": [
+              0.11389721899990946,
+              0.11125051399994845,
+              0.11576735199992072,
+              0.11154039500002,
+              0.11348240600000281,
+              0.12917615800006388,
+              0.1284452129998499,
+              0.12391194400015593,
+              0.11181590800015329,
+              0.12451729399981559,
+              0.11574451799992858
+            ],
+            "seconds_range": [
+              0.11125051399994845,
+              0.12917615800006388
+            ],
+            "shots_per_second_at_median": 552.9419544521279
+          },
+          "repeats": 11,
+          "sampling_projection_seconds": 0.011711511999919821
+        },
+        "mode": "decoder",
+        "package_path": "/home/quantum_teresheys/workspace/MERO_BP_main_cluster_setup/mero-bp/build/offline-release/lib/python3.12/site-packages/mero_bp/__init__.py",
+        "resource_discovery": {
+          "cpu_limit": 1,
+          "cpu_sources": [
+            [
+              "process_affinity",
+              1
+            ]
+          ],
+          "memory_is_fallback": true,
+          "memory_limit": 1934495744,
+          "memory_sources": [
+            [
+              "host_available",
+              1934495744
+            ],
+            [
+              "unknown_allocation_fallback",
+              2147483648
+            ]
+          ]
+        },
+        "wheel_sha256": "d4a45faa24a70db09308399de6932c09aa975056955ae52939ffb5f070c9c19a"
+      },
+      "scalar": {
+        "cpu_model": "13th Gen Intel(R) Core(TM) i7-13700H",
+        "external_target_observations": {
+          "measurement_samples": 331,
+          "peak_measurement_rss_bytes": 100634624,
+          "peak_measurement_threads": 1,
+          "peak_target_rss_bytes": 153812992,
+          "peak_target_threads": 2,
+          "samples": 365
+        },
+        "family": "bb72",
+        "installed_identity": {
+          "machine": "x86_64",
+          "mero_package_sha256": "f7e2dd4b38d53665666b58a6a94cbe4558e470c360ff539e9424e37672ae940e",
+          "platform": "Linux",
+          "python": "3.12.16",
+          "python_abi": "cpython-312",
+          "simulator_commit": "ab548e71034f02f7458d0dd035e20768a6c8b319",
+          "simulator_package_sha256": "947cf3e63514a266154f7f6ae4af58a4a81ed8bc174ee0e70f86b8ffac36bf2e",
+          "versions": {
+            "mero-bp": "0.1.0.dev0",
+            "numpy": "2.5.5",
+            "psutil": "7.2.2",
+            "pyarrow": "26.0.1",
+            "qec-decoder-sim": "0.1.0",
+            "scipy": "1.18.1",
+            "stim": "1.16.0",
+            "threadpoolctl": "3.8.0"
+          }
+        },
+        "measurement": {
+          "after_constructor": {
+            "peak_rss_bytes": 100327424,
+            "rss_bytes": 100438016,
+            "threads": 1
+          },
+          "after_timed_pairs": [
+            {
+              "peak_rss_bytes": 100524032,
+              "rss_bytes": 100634624,
+              "threads": 1
+            },
+            {
+              "peak_rss_bytes": 100524032,
+              "rss_bytes": 100634624,
+              "threads": 1
+            },
+            {
+              "peak_rss_bytes": 100524032,
+              "rss_bytes": 100634624,
+              "threads": 1
+            },
+            {
+              "peak_rss_bytes": 100524032,
+              "rss_bytes": 100634624,
+              "threads": 1
+            },
+            {
+              "peak_rss_bytes": 100524032,
+              "rss_bytes": 100634624,
+              "threads": 1
+            },
+            {
+              "peak_rss_bytes": 100524032,
+              "rss_bytes": 100634624,
+              "threads": 1
+            },
+            {
+              "peak_rss_bytes": 100524032,
+              "rss_bytes": 100634624,
+              "threads": 1
+            },
+            {
+              "peak_rss_bytes": 100524032,
+              "rss_bytes": 100634624,
+              "threads": 1
+            },
+            {
+              "peak_rss_bytes": 100524032,
+              "rss_bytes": 100634624,
+              "threads": 1
+            },
+            {
+              "peak_rss_bytes": 100524032,
+              "rss_bytes": 100634624,
+              "threads": 1
+            },
+            {
+              "peak_rss_bytes": 100524032,
+              "rss_bytes": 100634624,
+              "threads": 1
+            }
+          ],
+          "batch_shots": 64,
+          "before_constructor": {
+            "peak_rss_bytes": 100130816,
+            "rss_bytes": 100294656,
+            "threads": 1
+          },
+          "completed_iterations_per_batch": 925,
+          "constructor_seconds": 0.0016537850001441257,
+          "content_hashing_seconds": 9.802499994293612e-05,
+          "cpp_batch_with_numpy_boundary": {
+            "median_seconds": 0.11555067999984203,
+            "seconds": [
+              0.12437094500000967,
+              0.1392662289999862,
+              0.11524739199990108,
+              0.11520719400004964,
+              0.1122404010000082,
+              0.12272976600002039,
+              0.11689460799993867,
+              0.11592981599983432,
+              0.11555067999984203,
+              0.11215978400014137,
+              0.11237942000002477
+            ],
+            "seconds_range": [
+              0.11215978400014137,
+              0.1392662289999862
+            ],
+            "shots_per_second_at_median": 553.8695228802418
+          },
+          "dimensions": {
+            "E": 8856,
+            "F": 5358,
+            "K": 12,
+            "M": 252,
+            "N": 2592
+          },
+          "graph_preparation_seconds": 0.47087079699986134,
+          "input_identity": {
+            "point": {
+              "construction": "bb72",
+              "distance": 6,
+              "k": 12,
+              "n": 72,
+              "noise_profile": "gong.ibm_circuit_noise.v1",
+              "p": 0.003,
+              "parameters": {
+                "code": "bb72",
+                "hzh": false,
+                "memory_basis": "Z",
+                "noise_profile": "gong.ibm_circuit_noise.v1",
+                "p": 0.003,
+                "rounds": 6
+              },
+              "provider": "builtin.gong_bb_memory",
+              "provider_version": 1,
+              "rounds": 6
+            },
+            "sample_set_id": "5284dc46687bfc5ce0d4d22fd820b7c1d1ad7b29bb6e3a8ca6357ccde83452f5",
+            "sampling_identity": {
+              "backend": "dem",
+              "block_size": 256,
+              "root_seed": 20261203,
+              "sample_model_hash": "527615e8d38d2799bd503269f95505210b47e52134b13400e99c1f16fd27e417",
+              "seed_scheme_version": 1,
+              "stim_version": "1.16.0"
+            },
+            "view": "z_only",
+            "view_model_hash": "d2c85c5bfe334dd764fc4371aa3fcc1a91302ecabd59e846370765c606e2c4dc"
+          },
+          "input_sha256": "21172375e9887bd7bbb347cd9b9b119356c4ea2df47ab60fabfe52b77c17cddd",
+          "iterations_histogram": {
+            "1": 2,
+            "10": 6,
+            "11": 2,
+            "115": 1,
+            "12": 4,
+            "13": 4,
+            "14": 1,
+            "143": 1,
+            "16": 2,
+            "18": 1,
+            "19": 4,
+            "2": 2,
+            "20": 1,
+            "22": 1,
+            "23": 1,
+            "24": 1,
+            "3": 1,
+            "4": 3,
+            "5": 1,
+            "54": 1,
+            "6": 8,
+            "7": 4,
+            "8": 8,
+            "9": 4
+          },
+          "nonconverged": 0,
+          "output_sha256": "16d102677f95e2de7855da52a44fca1fb740bee5a4658d3b30fea45fded01372",
+          "owned_memory_breakdown": {
+            "absolute_ring": 0,
+            "absolute_sum": 20736,
+            "c2v": 70848,
+            "check_offsets": 2024,
+            "edge_history": 70848,
+            "edge_variables": 35424,
+            "hard": 2592,
+            "marginal": 20736,
+            "mean_ring": 165888,
+            "mean_sum": 20736,
+            "observable_offsets": 104,
+            "observable_variables": 21432,
+            "offset_marginal_history": 20736,
+            "offset_negative_history": 20736,
+            "offset_phases": 120,
+            "offset_positive_history": 20736,
+            "offset_values": 20736,
+            "parameter_phases": 120,
+            "prefix": 48,
+            "prior": 20736,
+            "unpacked_observables": 12,
+            "unpacked_syndrome": 252,
+            "v2c": 70848,
+            "variable_edges": 35424,
+            "variable_offsets": 20744
+          },
+          "owned_workspace_bytes": 662616,
+          "parameters_sha256": "312744fcf57942315e416baa7bb5e7f12acd22d6ce0b6a1276a005701106cf52",
+          "public_batch": {
+            "median_seconds": 0.1149490960001458,
+            "seconds": [
+              0.12089567699990766,
+              0.12874132000001737,
+              0.12771517300006963,
+              0.11520622100010769,
+              0.1149490960001458,
+              0.11493283799995879,
+              0.11950154099986321,
+              0.1126568940001107,
+              0.11287224300008347,
+              0.11485822599979656,
+              0.11243701000012152
+            ],
+            "seconds_range": [
+              0.11243701000012152,
+              0.12874132000001737
+            ],
+            "shots_per_second_at_median": 556.7681889374652
+          },
+          "repeats": 11,
+          "sampling_projection_seconds": 0.012513017999935983
+        },
+        "mode": "decoder",
+        "package_path": "/home/quantum_teresheys/workspace/MERO_BP_main_cluster_setup/mero-bp/build/scalar-bench/mero_bp/__init__.py",
+        "resource_discovery": {
+          "cpu_limit": 1,
+          "cpu_sources": [
+            [
+              "process_affinity",
+              1
+            ]
+          ],
+          "memory_is_fallback": true,
+          "memory_limit": 2147483648,
+          "memory_sources": [
+            [
+              "host_available",
+              2203811840
+            ],
+            [
+              "unknown_allocation_fallback",
+              2147483648
+            ]
+          ]
+        },
+        "wheel_sha256": "40fe872187c8aabbfcb6a6d7fd2fe494569baa2079240bcdb480fa10354bc278"
+      }
+    },
+    "surface": {
+      "release": {
+        "cpu_model": "13th Gen Intel(R) Core(TM) i7-13700H",
+        "external_target_observations": {
+          "measurement_samples": 47,
+          "peak_measurement_rss_bytes": 65597440,
+          "peak_measurement_threads": 1,
+          "peak_target_rss_bytes": 127340544,
+          "peak_target_threads": 2,
+          "samples": 80
+        },
+        "family": "surface",
+        "installed_identity": {
+          "machine": "x86_64",
+          "mero_package_sha256": "eec9e798f5f377d8e197a2f3442c3b8ec99077e7c9cf15dc9260add60b36e5ae",
+          "platform": "Linux",
+          "python": "3.12.16",
+          "python_abi": "cpython-312",
+          "simulator_commit": "ab548e71034f02f7458d0dd035e20768a6c8b319",
+          "simulator_package_sha256": "947cf3e63514a266154f7f6ae4af58a4a81ed8bc174ee0e70f86b8ffac36bf2e",
+          "versions": {
+            "mero-bp": "0.1.0.dev0",
+            "numpy": "2.5.5",
+            "psutil": "7.2.2",
+            "pyarrow": "26.0.1",
+            "qec-decoder-sim": "0.1.0",
+            "scipy": "1.18.1",
+            "stim": "1.16.0",
+            "threadpoolctl": "3.8.0"
+          }
+        },
+        "measurement": {
+          "after_constructor": {
+            "peak_rss_bytes": 65175552,
+            "rss_bytes": 65396736,
+            "threads": 1
+          },
+          "after_timed_pairs": [
+            {
+              "peak_rss_bytes": 65372160,
+              "rss_bytes": 65597440,
+              "threads": 1
+            },
+            {
+              "peak_rss_bytes": 65372160,
+              "rss_bytes": 65597440,
+              "threads": 1
+            },
+            {
+              "peak_rss_bytes": 65372160,
+              "rss_bytes": 65597440,
+              "threads": 1
+            },
+            {
+              "peak_rss_bytes": 65372160,
+              "rss_bytes": 65597440,
+              "threads": 1
+            },
+            {
+              "peak_rss_bytes": 65372160,
+              "rss_bytes": 65597440,
+              "threads": 1
+            },
+            {
+              "peak_rss_bytes": 65372160,
+              "rss_bytes": 65597440,
+              "threads": 1
+            },
+            {
+              "peak_rss_bytes": 65372160,
+              "rss_bytes": 65597440,
+              "threads": 1
+            },
+            {
+              "peak_rss_bytes": 65372160,
+              "rss_bytes": 65597440,
+              "threads": 1
+            },
+            {
+              "peak_rss_bytes": 65372160,
+              "rss_bytes": 65597440,
+              "threads": 1
+            },
+            {
+              "peak_rss_bytes": 65372160,
+              "rss_bytes": 65597440,
+              "threads": 1
+            },
+            {
+              "peak_rss_bytes": 65372160,
+              "rss_bytes": 65597440,
+              "threads": 1
+            }
+          ],
+          "batch_shots": 256,
+          "before_constructor": {
+            "peak_rss_bytes": 64978944,
+            "rss_bytes": 65126400,
+            "threads": 1
+          },
+          "completed_iterations_per_batch": 1245,
+          "constructor_seconds": 0.0008532229999218544,
+          "content_hashing_seconds": 0.0002941590000773431,
+          "cpp_batch_with_numpy_boundary": {
+            "median_seconds": 0.012157512999920073,
+            "seconds": [
+              0.012157512999920073,
+              0.012351073999980144,
+              0.012066114999925048,
+              0.011978077000094345,
+              0.01622829500001899,
+              0.013026326000044719,
+              0.012115327999936198,
+              0.012314760999970531,
+              0.011985327000047619,
+              0.012332013999866831,
+              0.012039748000006512
+            ],
+            "seconds_range": [
+              0.011978077000094345,
+              0.01622829500001899
+            ],
+            "shots_per_second_at_median": 21056.938207812982
+          },
+          "dimensions": {
+            "E": 566,
+            "F": 18,
+            "K": 1,
+            "M": 72,
+            "N": 301
+          },
+          "graph_preparation_seconds": 0.03433119299984355,
+          "input_identity": {
+            "point": {
+              "distance": 5,
+              "noise": {
+                "after_clifford_depolarization": 0.003,
+                "after_reset_flip_probability": 0.003,
+                "before_measure_flip_probability": 0.003,
+                "before_round_data_depolarization": 0.003
+              },
+              "p": 0.003,
+              "rounds": 5
+            },
+            "sample_set_id": "073a8a7e847cd4f6572a4e34712ee7326c1ace6d1c464af8dd08141cc8e7cdaa",
+            "sampling_identity": {
+              "backend": "dem",
+              "block_size": 256,
+              "root_seed": 20261203,
+              "sample_model_hash": "6a310ee41c93018e2703c777e0dc46c87ce2f8a8b855f92d5b7f944d941085c4",
+              "seed_scheme_version": 1,
+              "stim_version": "1.16.0"
+            },
+            "view": "z_only",
+            "view_model_hash": "e44907c72b746034dbf4bf80bbfd1750be3df25229b2f968276abcfd3a25229e"
+          },
+          "input_sha256": "d3e922c29a72ed697f7fcae93876c11b8a082d8b8f56434a4e27ec70a1f6536e",
+          "iterations_histogram": {
+            "0": 53,
+            "1": 79,
+            "101": 1,
+            "107": 1,
+            "172": 1,
+            "2": 91,
+            "3": 10,
+            "4": 7,
+            "5": 4,
+            "6": 2,
+            "61": 1,
+            "65": 2,
+            "71": 1,
+            "73": 1,
+            "86": 1,
+            "93": 1
+          },
+          "nonconverged": 0,
+          "output_sha256": "6ac11d9b26c505a058808701a4a689605f52f4b93bfda06d552cd657b4f9d3cd",
+          "owned_memory_breakdown": {
+            "absolute_ring": 0,
+            "absolute_sum": 2408,
+            "c2v": 4528,
+            "check_offsets": 584,
+            "edge_history": 4528,
+            "edge_variables": 2264,
+            "hard": 301,
+            "marginal": 2408,
+            "mean_ring": 19264,
+            "mean_sum": 2408,
+            "observable_offsets": 16,
+            "observable_variables": 72,
+            "offset_marginal_history": 2408,
+            "offset_negative_history": 2408,
+            "offset_phases": 120,
+            "offset_positive_history": 2408,
+            "offset_values": 2408,
+            "parameter_phases": 120,
+            "prefix": 16,
+            "prior": 2408,
+            "unpacked_observables": 1,
+            "unpacked_syndrome": 72,
+            "v2c": 4528,
+            "variable_edges": 2264,
+            "variable_offsets": 2416
+          },
+          "owned_workspace_bytes": 60358,
+          "parameters_sha256": "312744fcf57942315e416baa7bb5e7f12acd22d6ce0b6a1276a005701106cf52",
+          "public_batch": {
+            "median_seconds": 0.01232195300008243,
+            "seconds": [
+              0.012147559999903024,
+              0.013260755999908724,
+              0.012529539000070145,
+              0.012116579000121419,
+              0.01448610300008113,
+              0.015712966999899436,
+              0.013937016999989282,
+              0.012144245999934355,
+              0.012240543999951115,
+              0.01232195300008243,
+              0.01222227300013401
+            ],
+            "seconds_range": [
+              0.012116579000121419,
+              0.015712966999899436
+            ],
+            "shots_per_second_at_median": 20775.927322421
+          },
+          "repeats": 11,
+          "sampling_projection_seconds": 0.0012996010000279057
+        },
+        "mode": "decoder",
+        "package_path": "/home/quantum_teresheys/workspace/MERO_BP_main_cluster_setup/mero-bp/build/offline-release/lib/python3.12/site-packages/mero_bp/__init__.py",
+        "resource_discovery": {
+          "cpu_limit": 1,
+          "cpu_sources": [
+            [
+              "process_affinity",
+              1
+            ]
+          ],
+          "memory_is_fallback": true,
+          "memory_limit": 2147483648,
+          "memory_sources": [
+            [
+              "host_available",
+              2314174464
+            ],
+            [
+              "unknown_allocation_fallback",
+              2147483648
+            ]
+          ]
+        },
+        "wheel_sha256": "d4a45faa24a70db09308399de6932c09aa975056955ae52939ffb5f070c9c19a"
+      },
+      "scalar": {
+        "cpu_model": "13th Gen Intel(R) Core(TM) i7-13700H",
+        "external_target_observations": {
+          "measurement_samples": 46,
+          "peak_measurement_rss_bytes": 65728512,
+          "peak_measurement_threads": 1,
+          "peak_target_rss_bytes": 127471616,
+          "peak_target_threads": 2,
+          "samples": 76
+        },
+        "family": "surface",
+        "installed_identity": {
+          "machine": "x86_64",
+          "mero_package_sha256": "f7e2dd4b38d53665666b58a6a94cbe4558e470c360ff539e9424e37672ae940e",
+          "platform": "Linux",
+          "python": "3.12.16",
+          "python_abi": "cpython-312",
+          "simulator_commit": "ab548e71034f02f7458d0dd035e20768a6c8b319",
+          "simulator_package_sha256": "947cf3e63514a266154f7f6ae4af58a4a81ed8bc174ee0e70f86b8ffac36bf2e",
+          "versions": {
+            "mero-bp": "0.1.0.dev0",
+            "numpy": "2.5.5",
+            "psutil": "7.2.2",
+            "pyarrow": "26.0.1",
+            "qec-decoder-sim": "0.1.0",
+            "scipy": "1.18.1",
+            "stim": "1.16.0",
+            "threadpoolctl": "3.8.0"
+          }
+        },
+        "measurement": {
+          "after_constructor": {
+            "peak_rss_bytes": 65445888,
+            "rss_bytes": 65531904,
+            "threads": 1
+          },
+          "after_timed_pairs": [
+            {
+              "peak_rss_bytes": 65642496,
+              "rss_bytes": 65728512,
+              "threads": 1
+            },
+            {
+              "peak_rss_bytes": 65642496,
+              "rss_bytes": 65728512,
+              "threads": 1
+            },
+            {
+              "peak_rss_bytes": 65642496,
+              "rss_bytes": 65728512,
+              "threads": 1
+            },
+            {
+              "peak_rss_bytes": 65642496,
+              "rss_bytes": 65728512,
+              "threads": 1
+            },
+            {
+              "peak_rss_bytes": 65642496,
+              "rss_bytes": 65728512,
+              "threads": 1
+            },
+            {
+              "peak_rss_bytes": 65642496,
+              "rss_bytes": 65728512,
+              "threads": 1
+            },
+            {
+              "peak_rss_bytes": 65642496,
+              "rss_bytes": 65728512,
+              "threads": 1
+            },
+            {
+              "peak_rss_bytes": 65642496,
+              "rss_bytes": 65728512,
+              "threads": 1
+            },
+            {
+              "peak_rss_bytes": 65642496,
+              "rss_bytes": 65728512,
+              "threads": 1
+            },
+            {
+              "peak_rss_bytes": 65642496,
+              "rss_bytes": 65728512,
+              "threads": 1
+            },
+            {
+              "peak_rss_bytes": 65642496,
+              "rss_bytes": 65728512,
+              "threads": 1
+            }
+          ],
+          "batch_shots": 256,
+          "before_constructor": {
+            "peak_rss_bytes": 65249280,
+            "rss_bytes": 65253376,
+            "threads": 1
+          },
+          "completed_iterations_per_batch": 1245,
+          "constructor_seconds": 0.0008167690000391303,
+          "content_hashing_seconds": 0.00017071599995688302,
+          "cpp_batch_with_numpy_boundary": {
+            "median_seconds": 0.012969286000043212,
+            "seconds": [
+              0.012805071999991924,
+              0.012969286000043212,
+              0.013391480000109368,
+              0.012791924999874027,
+              0.012947534999966592,
+              0.01328849700007595,
+              0.014695972000026813,
+              0.013227552999978798,
+              0.012831241999947451,
+              0.013777704999938578,
+              0.01288848599983794
+            ],
+            "seconds_range": [
+              0.012791924999874027,
+              0.014695972000026813
+            ],
+            "shots_per_second_at_median": 19738.943223177208
+          },
+          "dimensions": {
+            "E": 566,
+            "F": 18,
+            "K": 1,
+            "M": 72,
+            "N": 301
+          },
+          "graph_preparation_seconds": 0.031224709000071016,
+          "input_identity": {
+            "point": {
+              "distance": 5,
+              "noise": {
+                "after_clifford_depolarization": 0.003,
+                "after_reset_flip_probability": 0.003,
+                "before_measure_flip_probability": 0.003,
+                "before_round_data_depolarization": 0.003
+              },
+              "p": 0.003,
+              "rounds": 5
+            },
+            "sample_set_id": "073a8a7e847cd4f6572a4e34712ee7326c1ace6d1c464af8dd08141cc8e7cdaa",
+            "sampling_identity": {
+              "backend": "dem",
+              "block_size": 256,
+              "root_seed": 20261203,
+              "sample_model_hash": "6a310ee41c93018e2703c777e0dc46c87ce2f8a8b855f92d5b7f944d941085c4",
+              "seed_scheme_version": 1,
+              "stim_version": "1.16.0"
+            },
+            "view": "z_only",
+            "view_model_hash": "e44907c72b746034dbf4bf80bbfd1750be3df25229b2f968276abcfd3a25229e"
+          },
+          "input_sha256": "d3e922c29a72ed697f7fcae93876c11b8a082d8b8f56434a4e27ec70a1f6536e",
+          "iterations_histogram": {
+            "0": 53,
+            "1": 79,
+            "101": 1,
+            "107": 1,
+            "172": 1,
+            "2": 91,
+            "3": 10,
+            "4": 7,
+            "5": 4,
+            "6": 2,
+            "61": 1,
+            "65": 2,
+            "71": 1,
+            "73": 1,
+            "86": 1,
+            "93": 1
+          },
+          "nonconverged": 0,
+          "output_sha256": "6ac11d9b26c505a058808701a4a689605f52f4b93bfda06d552cd657b4f9d3cd",
+          "owned_memory_breakdown": {
+            "absolute_ring": 0,
+            "absolute_sum": 2408,
+            "c2v": 4528,
+            "check_offsets": 584,
+            "edge_history": 4528,
+            "edge_variables": 2264,
+            "hard": 301,
+            "marginal": 2408,
+            "mean_ring": 19264,
+            "mean_sum": 2408,
+            "observable_offsets": 16,
+            "observable_variables": 72,
+            "offset_marginal_history": 2408,
+            "offset_negative_history": 2408,
+            "offset_phases": 120,
+            "offset_positive_history": 2408,
+            "offset_values": 2408,
+            "parameter_phases": 120,
+            "prefix": 16,
+            "prior": 2408,
+            "unpacked_observables": 1,
+            "unpacked_syndrome": 72,
+            "v2c": 4528,
+            "variable_edges": 2264,
+            "variable_offsets": 2416
+          },
+          "owned_workspace_bytes": 60358,
+          "parameters_sha256": "312744fcf57942315e416baa7bb5e7f12acd22d6ce0b6a1276a005701106cf52",
+          "public_batch": {
+            "median_seconds": 0.013156954999885784,
+            "seconds": [
+              0.013512025999943944,
+              0.013371480000159863,
+              0.01267186700010825,
+              0.013438845999871774,
+              0.012978909000139538,
+              0.013690526999880603,
+              0.013294526000208862,
+              0.01310353399981068,
+              0.012862516000041069,
+              0.013156954999885784,
+              0.012983137999981409
+            ],
+            "seconds_range": [
+              0.01267186700010825,
+              0.013690526999880603
+            ],
+            "shots_per_second_at_median": 19457.38964693748
+          },
+          "repeats": 11,
+          "sampling_projection_seconds": 0.0021180100000037783
+        },
+        "mode": "decoder",
+        "package_path": "/home/quantum_teresheys/workspace/MERO_BP_main_cluster_setup/mero-bp/build/scalar-bench/mero_bp/__init__.py",
+        "resource_discovery": {
+          "cpu_limit": 1,
+          "cpu_sources": [
+            [
+              "process_affinity",
+              1
+            ]
+          ],
+          "memory_is_fallback": true,
+          "memory_limit": 2147483648,
+          "memory_sources": [
+            [
+              "host_available",
+              2342825984
+            ],
+            [
+              "unknown_allocation_fallback",
+              2147483648
+            ]
+          ]
+        },
+        "wheel_sha256": "40fe872187c8aabbfcb6a6d7fd2fe494569baa2079240bcdb480fa10354bc278"
+      }
+    }
+  },
+  "constructor_bb72": {
+    "cpu_model": "13th Gen Intel(R) Core(TM) i7-13700H",
+    "external_target_observations": {
+      "measurement_samples": 71,
+      "peak_measurement_rss_bytes": 100315136,
+      "peak_measurement_threads": 1,
+      "peak_target_rss_bytes": 168144896,
+      "peak_target_threads": 2,
+      "samples": 107
+    },
+    "family": "bb72",
+    "installed_identity": {
+      "machine": "x86_64",
+      "mero_package_sha256": "eec9e798f5f377d8e197a2f3442c3b8ec99077e7c9cf15dc9260add60b36e5ae",
+      "platform": "Linux",
+      "python": "3.12.16",
+      "python_abi": "cpython-312",
+      "simulator_commit": "ab548e71034f02f7458d0dd035e20768a6c8b319",
+      "simulator_package_sha256": "947cf3e63514a266154f7f6ae4af58a4a81ed8bc174ee0e70f86b8ffac36bf2e",
+      "versions": {
+        "mero-bp": "0.1.0.dev0",
+        "numpy": "2.5.5",
+        "psutil": "7.2.2",
+        "pyarrow": "26.0.1",
+        "qec-decoder-sim": "0.1.0",
+        "scipy": "1.18.1",
+        "stim": "1.16.0",
+        "threadpoolctl": "3.8.0"
+      }
+    },
+    "measurement": {
+      "after_constructor": {
+        "peak_rss_bytes": 101007360,
+        "rss_bytes": 94883840,
+        "threads": 1
+      },
+      "before_constructor": {
+        "peak_rss_bytes": 101007360,
+        "rss_bytes": 94588928,
+        "threads": 1
+      },
+      "constructor_seconds": 0.030071878000171637,
+      "owned_workspace_bytes": 662616,
+      "parameters_sha256": "312744fcf57942315e416baa7bb5e7f12acd22d6ce0b6a1276a005701106cf52",
+      "preparation_seconds": 0.5860747060000904,
+      "weight_artifact": {
+        "check_indices_u32le_sha256": "4aabb5eb586d4800996cb3444979d50810c3e81ac0fc07f2e49b9a39997ec134",
+        "check_indptr_u64le_sha256": "8c5c6e14efeab372962e29ed9ce1c156606d6c1a9a1b525cf019a5b862a2842a",
+        "check_nonzeros": 8856,
+        "mechanism_probability_f64le_sha256": "47721c8b388c027e2fb514695c5dfde35e9bce2e3ffe72ccba0c0c903416b497",
+        "num_detectors": 252,
+        "num_mechanisms": 2592,
+        "num_observables": 12,
+        "observable_indices_u32le_sha256": "1139a6dd08e43e78f373ad26ea109c62875fa3669e01f7e24d3a60f4dabf4420",
+        "observable_indptr_u64le_sha256": "72202e3ef9b8d6522d2da9b6eb2ba7249909a931e04a338eb4e12d3a5a96f038",
+        "observable_nonzeros": 5358,
+        "raw_dem_sha256": "ebfba9405e5f6f0dccae8d6cc06a37fa1a5d77b5e807ec8518e2d73de11bfe0d",
+        "representation": "mero-bp-raw-dem-prior/v1",
+        "variable_order": "flattened_raw_dem_error_instruction_order",
+        "view_model_hash": "4f1258bfbc2843b1a5f59d2f8d8aad0a9e6dcfef5c6118ee9b0eece74ed6557d"
+      },
+      "weight_model_hash": "02570a6c5e39850b838e9855eefa13b06a84fe15486d48e0f6eeda35eea14dba"
+    },
+    "mode": "constructor",
+    "package_path": "/home/quantum_teresheys/workspace/MERO_BP_main_cluster_setup/mero-bp/build/offline-release/lib/python3.12/site-packages/mero_bp/__init__.py",
+    "resource_discovery": {
+      "cpu_limit": 1,
+      "cpu_sources": [
+        [
+          "process_affinity",
+          1
+        ]
+      ],
+      "memory_is_fallback": true,
+      "memory_limit": 2147483648,
+      "memory_sources": [
+        [
+          "host_available",
+          2385768448
+        ],
+        [
+          "unknown_allocation_fallback",
+          2147483648
+        ]
+      ]
+    },
+    "wheel_sha256": "d4a45faa24a70db09308399de6932c09aa975056955ae52939ffb5f070c9c19a"
+  },
+  "native_bb72": {
+    "cpu_model": "13th Gen Intel(R) Core(TM) i7-13700H",
+    "external_target_observations": {
+      "measurement_samples": 616,
+      "peak_measurement_rss_bytes": 182525952,
+      "peak_measurement_threads": 4,
+      "peak_target_rss_bytes": 182525952,
+      "peak_target_threads": 4,
+      "samples": 647
+    },
+    "family": "bb72",
+    "installed_identity": {
+      "machine": "x86_64",
+      "mero_package_sha256": "eec9e798f5f377d8e197a2f3442c3b8ec99077e7c9cf15dc9260add60b36e5ae",
+      "platform": "Linux",
+      "python": "3.12.16",
+      "python_abi": "cpython-312",
+      "simulator_commit": "ab548e71034f02f7458d0dd035e20768a6c8b319",
+      "simulator_package_sha256": "947cf3e63514a266154f7f6ae4af58a4a81ed8bc174ee0e70f86b8ffac36bf2e",
+      "versions": {
+        "mero-bp": "0.1.0.dev0",
+        "numpy": "2.5.5",
+        "psutil": "7.2.2",
+        "pyarrow": "26.0.1",
+        "qec-decoder-sim": "0.1.0",
+        "scipy": "1.18.1",
+        "stim": "1.16.0",
+        "threadpoolctl": "3.8.0"
+      }
+    },
+    "measurement": {
+      "analysis_scan_kernel_read_bytes": 0,
+      "analysis_scan_logical_read_bytes": 36290,
+      "analysis_scan_seconds": 0.005356369999844901,
+      "commits": [
+        {
+          "decoder_rows": 112,
+          "elapsed_seconds": 1.189661673999808,
+          "generation": 1
+        },
+        {
+          "decoder_rows": 128,
+          "elapsed_seconds": 1.3466892399999324,
+          "generation": 2
+        }
+      ],
+      "completed_reopen_seconds": 0.349544423999987,
+      "coordinator_after_run": {
+        "peak_rss_bytes": 180772864,
+        "rss_bytes": 177561600,
+        "threads": 3
+      },
+      "counts": {
+        "errors": 3,
+        "nonconverged": 0,
+        "shots": 128
+      },
+      "durable_bytes": 1341347,
+      "durable_files": 17,
+      "elapsed_seconds": 5.499385117999964,
+      "end_to_end_shots_per_second": 23.275329378378125,
+      "iterations_histogram": {
+        "10": 6,
+        "11": 9,
+        "112": 1,
+        "116": 1,
+        "12": 4,
+        "13": 4,
+        "135": 1,
+        "14": 6,
+        "15": 14,
+        "16": 3,
+        "17": 2,
+        "170": 1,
+        "18": 2,
+        "19": 2,
+        "20": 6,
+        "21": 3,
+        "22": 1,
+        "224": 1,
+        "23": 1,
+        "24": 1,
+        "25": 2,
+        "255": 1,
+        "26": 1,
+        "27": 1,
+        "276": 1,
+        "28": 1,
+        "294": 1,
+        "3": 1,
+        "301": 1,
+        "31": 2,
+        "33": 2,
+        "35": 1,
+        "36": 3,
+        "39": 2,
+        "40": 1,
+        "46": 1,
+        "48": 1,
+        "5": 2,
+        "51": 1,
+        "55": 1,
+        "58": 1,
+        "6": 4,
+        "63": 1,
+        "643": 1,
+        "670": 1,
+        "684": 1,
+        "69": 1,
+        "7": 2,
+        "8": 6,
+        "80": 1,
+        "81": 1,
+        "834": 1,
+        "9": 11
+      },
+      "measurement_identity": {
+        "checkpoint_seconds": 1.0,
+        "compaction": false,
+        "cpu_model": "13th Gen Intel(R) Core(TM) i7-13700H",
+        "dimensions": {
+          "E": 8856,
+          "F": 5358,
+          "K": 12,
+          "M": 252,
+          "N": 2592
+        },
+        "execution": {
+          "cpus": 4,
+          "memory_limit": 1073741824,
+          "tuning": {
+            "decoder_microbatch_shots": 16,
+            "max_in_flight_tasks": 4,
+            "task_shots": 16
+          }
+        },
+        "installed": {
+          "machine": "x86_64",
+          "mero_package_sha256": "eec9e798f5f377d8e197a2f3442c3b8ec99077e7c9cf15dc9260add60b36e5ae",
+          "platform": "Linux",
+          "python": "3.12.16",
+          "python_abi": "cpython-312",
+          "simulator_commit": "ab548e71034f02f7458d0dd035e20768a6c8b319",
+          "simulator_package_sha256": "947cf3e63514a266154f7f6ae4af58a4a81ed8bc174ee0e70f86b8ffac36bf2e",
+          "versions": {
+            "mero-bp": "0.1.0.dev0",
+            "numpy": "2.5.5",
+            "psutil": "7.2.2",
+            "pyarrow": "26.0.1",
+            "qec-decoder-sim": "0.1.0",
+            "scipy": "1.18.1",
+            "stim": "1.16.0",
+            "threadpoolctl": "3.8.0"
+          }
+        },
+        "io_policy": {
+          "default_chunk_shots": 256,
+          "max_conversion_bytes": 16777216,
+          "max_output_bytes": 268435456
+        },
+        "memory_breakdown": {
+          "absolute_ring": 0,
+          "absolute_sum": 20736,
+          "c2v": 70848,
+          "check_offsets": 2024,
+          "edge_history": 70848,
+          "edge_variables": 35424,
+          "hard": 2592,
+          "marginal": 20736,
+          "mean_ring": 165888,
+          "mean_sum": 20736,
+          "observable_offsets": 104,
+          "observable_variables": 21432,
+          "offset_marginal_history": 20736,
+          "offset_negative_history": 20736,
+          "offset_phases": 120,
+          "offset_positive_history": 20736,
+          "offset_values": 20736,
+          "parameter_phases": 120,
+          "prefix": 48,
+          "prior": 20736,
+          "unpacked_observables": 12,
+          "unpacked_syndrome": 252,
+          "v2c": 70848,
+          "variable_edges": 35424,
+          "variable_offsets": 20744
+        },
+        "owned_workspace_bytes": 662616,
+        "parameters_sha256": "312744fcf57942315e416baa7bb5e7f12acd22d6ce0b6a1276a005701106cf52",
+        "point_id": "eb8fe4a11c1e9840211e2bc0571d24ff3a5ce119b4649e285c08a6675ff08a9f",
+        "storage_tuning": {
+          "row_group_bytes": 65536,
+          "segment_bytes": 262144,
+          "writer_buffer_bytes": 1048576
+        },
+        "view": "z_only",
+        "view_model_hash": "4f1258bfbc2843b1a5f59d2f8d8aad0a9e6dcfef5c6118ee9b0eece74ed6557d",
+        "weight_model_hash": "02570a6c5e39850b838e9855eefa13b06a84fe15486d48e0f6eeda35eea14dba"
+      },
+      "native_events": {
+        "completed_tasks": 8,
+        "decoder_seconds": 0.9944679519999227,
+        "peak_in_flight": 4,
+        "peak_reserved_bytes": 34688,
+        "peak_writer_buffered_bytes": 42448,
+        "sampling_seconds": 0.03628840400006084,
+        "setup_seconds": 0.14945172900002035,
+        "writer_seconds": 0.036473430000114604
+      },
+      "native_plan": {
+        "point_policies": {
+          "2de473178356aa06e0fd01d40a36cf3428baad8c73bdce6d6f8bb49a373dbe9c": {
+            "cache_bytes": 262144,
+            "cpus": 4,
+            "max_in_flight_tasks": 4,
+            "memory_limit": 1073741824,
+            "microbatch_shots": {
+              "mero_bp:z_only": [
+                16
+              ]
+            },
+            "parent_bytes": 178708480,
+            "reasons": [
+              "CPU budget includes one coordinator",
+              "Worker count fits the CPU allocation",
+              "Memory reserves include a ten percent headroom and writer encoding"
+            ],
+            "resources": {
+              "cpu_limit": 4,
+              "cpu_sources": [
+                [
+                  "process_affinity",
+                  4
+                ]
+              ],
+              "memory_is_fallback": true,
+              "memory_limit": 2147483648,
+              "memory_sources": [
+                [
+                  "host_available",
+                  2657390592
+                ],
+                [
+                  "unknown_allocation_fallback",
+                  2147483648
+                ]
+              ]
+            },
+            "result_bytes": 67108864,
+            "scratch_bytes_per_worker": 87793907,
+            "task_profiles": [
+              {
+                "adapter": "mero_bp.integrations.qec_decoder_sim:create_decoder",
+                "batch_invariant": true,
+                "case_id": "mero_bp:z_only",
+                "metadata_bytes_per_shot": 5,
+                "model_bytes": 17210602,
+                "num_detectors": 252,
+                "num_metadata_fields": 2,
+                "num_observables": 12,
+                "scratch_bytes_per_shot": 1054058,
+                "writer_row_bytes": 139
+              }
+            ],
+            "task_shots": 16,
+            "worker_model_bytes": 151690474,
+            "workers": 3,
+            "writer_bytes": 1048576
+          }
+        },
+        "revision": "407bfe093052d608a46dfc593bb7f3cc0326b9fa",
+        "storage": {
+          "checkpoint_seconds": 1.0,
+          "filesystem": "ext4",
+          "row_group_bytes": 65536,
+          "scratch_available_bytes": 828281565184,
+          "scratch_filesystem": "ext4",
+          "segment_bytes": 262144,
+          "writer_bytes": 1048576
+        }
+      },
+      "native_preflight": {
+        "available_output_bytes": 828281573376,
+        "durable_filesystem": "ext4",
+        "environment": {
+          "implementation": "cpython",
+          "machine": "x86_64",
+          "native_builds": {},
+          "packages": {
+            "PyYAML": "6.0.3",
+            "matplotlib": "3.11.2",
+            "numpy": "2.5.5",
+            "psutil": "7.2.2",
+            "pyarrow": "26.0.1",
+            "rsmf": "0.2.1",
+            "scipy": "1.18.1",
+            "stim": "1.16.0",
+            "threadpoolctl": "3.8.0"
+          },
+          "python": "3.12.16",
+          "relay_source": null,
+          "system": "Linux"
+        },
+        "estimated_uncompressed_writer_row_bytes": 17792,
+        "event": "preflight",
+        "expected_decoder_rows": 128,
+        "output_path": "/home/quantum_teresheys/workspace/MERO_BP_main_cluster_setup/mero-bp/runs/bb72_release_resource_pilot",
+        "package_origin": "/home/quantum_teresheys/workspace/MERO_BP_main_cluster_setup/mero-bp/build/offline-release/lib/python3.12/site-packages/qec_decoder_sim/benchmark/api.py",
+        "point_policies": {
+          "2de473178356aa06e0fd01d40a36cf3428baad8c73bdce6d6f8bb49a373dbe9c": {
+            "cache_bytes": 262144,
+            "cpus": 4,
+            "max_in_flight_tasks": 4,
+            "memory_limit": 1073741824,
+            "microbatch_shots": {
+              "mero_bp:z_only": [
+                16
+              ]
+            },
+            "parent_bytes": 178708480,
+            "reasons": [
+              "CPU budget includes one coordinator",
+              "Worker count fits the CPU allocation",
+              "Memory reserves include a ten percent headroom and writer encoding"
+            ],
+            "resources": {
+              "cpu_limit": 4,
+              "cpu_sources": [
+                [
+                  "process_affinity",
+                  4
+                ]
+              ],
+              "memory_is_fallback": true,
+              "memory_limit": 2147483648,
+              "memory_sources": [
+                [
+                  "host_available",
+                  2657390592
+                ],
+                [
+                  "unknown_allocation_fallback",
+                  2147483648
+                ]
+              ]
+            },
+            "result_bytes": 67108864,
+            "scratch_bytes_per_worker": 87793907,
+            "task_profiles": [
+              {
+                "adapter": "mero_bp.integrations.qec_decoder_sim:create_decoder",
+                "batch_invariant": true,
+                "case_id": "mero_bp:z_only",
+                "metadata_bytes_per_shot": 5,
+                "model_bytes": 17210602,
+                "num_detectors": 252,
+                "num_metadata_fields": 2,
+                "num_observables": 12,
+                "scratch_bytes_per_shot": 1054058,
+                "writer_row_bytes": 139
+              }
+            ],
+            "task_shots": 16,
+            "worker_model_bytes": 151690474,
+            "workers": 3,
+            "writer_bytes": 1048576
+          }
+        },
+        "revision": "407bfe093052d608a46dfc593bb7f3cc0326b9fa",
+        "run_id": "d91c01f4f80c827666cb1961a0d27dc9f517c902a814c4b5f4bc3bfa23dff19c",
+        "staging_path": "/home/quantum_teresheys/workspace/MERO_BP_main_cluster_setup/mero-bp/runs/bb72_release_resource_pilot"
+      },
+      "native_runtime_observations": {
+        "coordinator_kernel_write_bytes": 1384448,
+        "durable_decoder_rows": 128,
+        "durable_generation": 2,
+        "durable_parquet_bytes": 9481,
+        "durable_parquet_files": 2,
+        "observed_peak_aggregate_child_rss_bytes": 235511808,
+        "observed_peak_child_os_threads": 1,
+        "observed_peak_child_processes": 4,
+        "observed_peak_process_tree_rss_bytes": 415727616,
+        "process_cpu_seconds_including_reaped_children": 2.86,
+        "samples": 3,
+        "scope": "sampled coordinator descendants including multiprocessing helpers",
+        "wall_seconds": 5.471166268999923
+      },
+      "parquet_bytes_per_row": 74.0703125,
+      "resolved_config": {
+        "analysis": {
+          "confidence_level": 0.95,
+          "id": "834532d7b31aeebc7cd424aa64dedc8f52cf0b85d47901a2781e02179e12a3c5",
+          "interval": "clopper_pearson",
+          "metric": "logical_block_survival_per_round"
+        },
+        "cases": [
+          {
+            "adapter": "mero_bp.integrations.qec_decoder_sim:create_decoder",
+            "decoder": "mero_bp",
+            "id": "mero_bp:z_only",
+            "metadata": [
+              "mero_bp.iterations",
+              "mero_bp.converged"
+            ],
+            "mode": "z_only",
+            "parameters": {}
+          }
+        ],
+        "execution": {
+          "cpus": 4,
+          "memory_limit": 1073741824,
+          "tuning": {
+            "decoder_microbatch_shots": 16,
+            "max_in_flight_tasks": 4,
+            "task_shots": 16
+          }
+        },
+        "generator": "builtin.gong_bb_memory",
+        "name": "mero_bb72_resource_pilot",
+        "points": [
+          {
+            "construction": "bb72",
+            "distance": 6,
+            "k": 12,
+            "n": 72,
+            "noise_profile": "gong.ibm_circuit_noise.v1",
+            "p": 0.005,
+            "parameters": {
+              "code": "bb72",
+              "hzh": false,
+              "memory_basis": "Z",
+              "noise_profile": "gong.ibm_circuit_noise.v1",
+              "p": 0.005,
+              "rounds": 6
+            },
+            "provider": "builtin.gong_bb_memory",
+            "provider_version": 1,
+            "rounds": 6
+          }
+        ],
+        "sampling": {
+          "backend": "dem",
+          "block_size": 256,
+          "root_seed": 20261203,
+          "seed_scheme_version": 1,
+          "shots_per_point": 128
+        },
+        "schema_version": 2,
+        "storage": {
+          "checkpoint_interval": 1.0,
+          "compaction": false,
+          "format": "parquet",
+          "path": "/home/quantum_teresheys/workspace/MERO_BP_main_cluster_setup/mero-bp/runs/bb72_release_resource_pilot",
+          "save_detectors": false,
+          "scratch_directory": null,
+          "tuning": {
+            "row_group_bytes": 65536,
+            "segment_bytes": 262144,
+            "writer_buffer_bytes": 1048576
+          }
+        }
+      },
+      "run_id": "d91c01f4f80c827666cb1961a0d27dc9f517c902a814c4b5f4bc3bfa23dff19c",
+      "sample_set_id": "2de473178356aa06e0fd01d40a36cf3428baad8c73bdce6d6f8bb49a373dbe9c",
+      "shot_keyed_row_sha256_sum": "763037f13691f4bf7f83b534732aa142bb2007a0c5933671d8135b224496d5f4",
+      "worker_peak_rss_bytes_by_pid": {
+        "23182": 178921472,
+        "23209": 178921472,
+        "23214": 178921472
+      }
+    },
+    "mode": "native",
+    "package_path": "/home/quantum_teresheys/workspace/MERO_BP_main_cluster_setup/mero-bp/build/offline-release/lib/python3.12/site-packages/mero_bp/__init__.py",
+    "resource_discovery": {
+      "cpu_limit": 4,
+      "cpu_sources": [
+        [
+          "process_affinity",
+          4
+        ]
+      ],
+      "memory_is_fallback": true,
+      "memory_limit": 2147483648,
+      "memory_sources": [
+        [
+          "host_available",
+          2345558016
+        ],
+        [
+          "unknown_allocation_fallback",
+          2147483648
+        ]
+      ]
+    },
+    "wheel_sha256": "d4a45faa24a70db09308399de6932c09aa975056955ae52939ffb5f070c9c19a"
+  },
+  "production_admission": {
+    "admission": {
+      "allocated_bytes": 1073741824,
+      "output_bytes": 4801920,
+      "output_filesystem": "ext4",
+      "resident_envelope_bytes": 820297728,
+      "scratch_bytes": 589824,
+      "scratch_filesystem": "ext4",
+      "usable_bytes": 858993459,
+      "workspace_cap_bytes": 662616
+    },
+    "installed": {
+      "machine": "x86_64",
+      "mero_package_sha256": "eec9e798f5f377d8e197a2f3442c3b8ec99077e7c9cf15dc9260add60b36e5ae",
+      "platform": "Linux",
+      "python": "3.12.16",
+      "python_abi": "cpython-312",
+      "simulator_commit": "ab548e71034f02f7458d0dd035e20768a6c8b319",
+      "simulator_package_sha256": "947cf3e63514a266154f7f6ae4af58a4a81ed8bc174ee0e70f86b8ffac36bf2e",
+      "versions": {
+        "mero-bp": "0.1.0.dev0",
+        "numpy": "2.5.5",
+        "psutil": "7.2.2",
+        "pyarrow": "26.0.1",
+        "qec-decoder-sim": "0.1.0",
+        "scipy": "1.18.1",
+        "stim": "1.16.0",
+        "threadpoolctl": "3.8.0"
+      }
+    },
+    "native": {
+      "available_output_bytes": 828275269632,
+      "durable_filesystem": "ext4",
+      "environment": {
+        "implementation": "cpython",
+        "machine": "x86_64",
+        "native_builds": {},
+        "packages": {
+          "PyYAML": "6.0.3",
+          "matplotlib": "3.11.2",
+          "numpy": "2.5.5",
+          "psutil": "7.2.2",
+          "pyarrow": "26.0.1",
+          "rsmf": "0.2.1",
+          "scipy": "1.18.1",
+          "stim": "1.16.0",
+          "threadpoolctl": "3.8.0"
+        },
+        "python": "3.12.16",
+        "relay_source": null,
+        "system": "Linux"
+      },
+      "estimated_uncompressed_writer_row_bytes": 17792,
+      "expected_decoder_rows": 128,
+      "measurement_identity": {
+        "checkpoint_seconds": 1.0,
+        "compaction": false,
+        "cpu_model": "13th Gen Intel(R) Core(TM) i7-13700H",
+        "dimensions": {
+          "E": 8856,
+          "F": 5358,
+          "K": 12,
+          "M": 252,
+          "N": 2592
+        },
+        "execution": {
+          "cpus": 4,
+          "memory_limit": 1073741824,
+          "tuning": {
+            "decoder_microbatch_shots": 16,
+            "max_in_flight_tasks": 4,
+            "task_shots": 16
+          }
+        },
+        "installed": {
+          "machine": "x86_64",
+          "mero_package_sha256": "eec9e798f5f377d8e197a2f3442c3b8ec99077e7c9cf15dc9260add60b36e5ae",
+          "platform": "Linux",
+          "python": "3.12.16",
+          "python_abi": "cpython-312",
+          "simulator_commit": "ab548e71034f02f7458d0dd035e20768a6c8b319",
+          "simulator_package_sha256": "947cf3e63514a266154f7f6ae4af58a4a81ed8bc174ee0e70f86b8ffac36bf2e",
+          "versions": {
+            "mero-bp": "0.1.0.dev0",
+            "numpy": "2.5.5",
+            "psutil": "7.2.2",
+            "pyarrow": "26.0.1",
+            "qec-decoder-sim": "0.1.0",
+            "scipy": "1.18.1",
+            "stim": "1.16.0",
+            "threadpoolctl": "3.8.0"
+          }
+        },
+        "io_policy": {
+          "default_chunk_shots": 256,
+          "max_conversion_bytes": 16777216,
+          "max_output_bytes": 268435456
+        },
+        "memory_breakdown": {
+          "absolute_ring": 0,
+          "absolute_sum": 20736,
+          "c2v": 70848,
+          "check_offsets": 2024,
+          "edge_history": 70848,
+          "edge_variables": 35424,
+          "hard": 2592,
+          "marginal": 20736,
+          "mean_ring": 165888,
+          "mean_sum": 20736,
+          "observable_offsets": 104,
+          "observable_variables": 21432,
+          "offset_marginal_history": 20736,
+          "offset_negative_history": 20736,
+          "offset_phases": 120,
+          "offset_positive_history": 20736,
+          "offset_values": 20736,
+          "parameter_phases": 120,
+          "prefix": 48,
+          "prior": 20736,
+          "unpacked_observables": 12,
+          "unpacked_syndrome": 252,
+          "v2c": 70848,
+          "variable_edges": 35424,
+          "variable_offsets": 20744
+        },
+        "owned_workspace_bytes": 662616,
+        "parameters_sha256": "312744fcf57942315e416baa7bb5e7f12acd22d6ce0b6a1276a005701106cf52",
+        "point_id": "eb8fe4a11c1e9840211e2bc0571d24ff3a5ce119b4649e285c08a6675ff08a9f",
+        "storage_tuning": {
+          "row_group_bytes": 65536,
+          "segment_bytes": 262144,
+          "writer_buffer_bytes": 1048576
+        },
+        "view": "z_only",
+        "view_model_hash": "4f1258bfbc2843b1a5f59d2f8d8aad0a9e6dcfef5c6118ee9b0eece74ed6557d",
+        "weight_model_hash": "02570a6c5e39850b838e9855eefa13b06a84fe15486d48e0f6eeda35eea14dba"
+      },
+      "output_path": "/home/quantum_teresheys/workspace/MERO_BP_main_cluster_setup/mero-bp/runs/bb72_release_admitted",
+      "package_origin": "/home/quantum_teresheys/workspace/MERO_BP_main_cluster_setup/mero-bp/build/offline-release/lib/python3.12/site-packages/qec_decoder_sim/benchmark/api.py",
+      "point_policies": {
+        "2de473178356aa06e0fd01d40a36cf3428baad8c73bdce6d6f8bb49a373dbe9c": {
+          "cache_bytes": 262144,
+          "cpus": 4,
+          "max_in_flight_tasks": 4,
+          "memory_limit": 1073741824,
+          "microbatch_shots": {
+            "mero_bp:z_only": [
+              16
+            ]
+          },
+          "parent_bytes": 166068224,
+          "reasons": [
+            "CPU budget includes one coordinator",
+            "Worker count fits the CPU allocation",
+            "Memory reserves include a ten percent headroom and writer encoding"
+          ],
+          "resources": {
+            "cpu_limit": 4,
+            "cpu_sources": [
+              [
+                "process_affinity",
+                4
+              ]
+            ],
+            "memory_is_fallback": true,
+            "memory_limit": 2147483648,
+            "memory_sources": [
+              [
+                "host_available",
+                2505768960
+              ],
+              [
+                "unknown_allocation_fallback",
+                2147483648
+              ]
+            ]
+          },
+          "result_bytes": 67108864,
+          "scratch_bytes_per_worker": 92007326,
+          "task_profiles": [
+            {
+              "adapter": "mero_bp.integrations.qec_decoder_sim:create_decoder",
+              "batch_invariant": true,
+              "case_id": "mero_bp:z_only",
+              "metadata_bytes_per_shot": 5,
+              "model_bytes": 17210602,
+              "num_detectors": 252,
+              "num_metadata_fields": 2,
+              "num_observables": 12,
+              "scratch_bytes_per_shot": 1054058,
+              "writer_row_bytes": 139
+            }
+          ],
+          "task_shots": 16,
+          "worker_model_bytes": 151690474,
+          "workers": 3,
+          "writer_bytes": 1048576
+        }
+      },
+      "revision": "407bfe093052d608a46dfc593bb7f3cc0326b9fa",
+      "run_id": "d91c01f4f80c827666cb1961a0d27dc9f517c902a814c4b5f4bc3bfa23dff19c",
+      "staging_path": "/home/quantum_teresheys/workspace/MERO_BP_main_cluster_setup/mero-bp/runs/bb72_release_admitted"
+    }
+  },
+  "production_verified_native_store": {
+    "cases": [
+      {
+        "code_k": 12,
+        "code_n": 72,
+        "construction": "bb72",
+        "decoder": "mero_bp",
+        "decoder_case_id": "mero_bp:z_only",
+        "distance": 6,
+        "k": 3,
+        "memory_error_rate": 0.0234375,
+        "mode": "z_only",
+        "n": 128,
+        "noise_profile": "gong.ibm_circuit_noise.v1",
+        "nonconverged_count": null,
+        "observable_counts": [
+          {
+            "basis": "Z",
+            "k": 2,
+            "logical_id": "L0",
+            "memory_error_rate": 0.015625,
+            "observable_id": 0,
+            "support": [
+              8,
+              9,
+              10,
+              11,
+              24,
+              28
+            ]
+          },
+          {
+            "basis": "Z",
+            "k": 3,
+            "logical_id": "L1",
+            "memory_error_rate": 0.0234375,
+            "observable_id": 1,
+            "support": [
+              6,
+              9,
+              10,
+              11,
+              25,
+              29
+            ]
+          },
+          {
+            "basis": "Z",
+            "k": 1,
+            "logical_id": "L2",
+            "memory_error_rate": 0.0078125,
+            "observable_id": 2,
+            "support": [
+              12,
+              13,
+              16,
+              17,
+              30,
+              32
+            ]
+          },
+          {
+            "basis": "Z",
+            "k": 2,
+            "logical_id": "L3",
+            "memory_error_rate": 0.015625,
+            "observable_id": 3,
+            "support": [
+              12,
+              13,
+              14,
+              17,
+              31,
+              33
+            ]
+          },
+          {
+            "basis": "Z",
+            "k": 1,
+            "logical_id": "L4",
+            "memory_error_rate": 0.0078125,
+            "observable_id": 4,
+            "support": [
+              14,
+              15,
+              16,
+              17,
+              30,
+              34
+            ]
+          },
+          {
+            "basis": "Z",
+            "k": 0,
+            "logical_id": "L5",
+            "memory_error_rate": 0.0,
+            "observable_id": 5,
+            "support": [
+              12,
+              15,
+              16,
+              17,
+              31,
+              35
+            ]
+          },
+          {
+            "basis": "Z",
+            "k": 1,
+            "logical_id": "L6",
+            "memory_error_rate": 0.0078125,
+            "observable_id": 6,
+            "support": [
+              0,
+              4,
+              7,
+              8,
+              11,
+              18,
+              19,
+              25,
+              36,
+              37,
+              38,
+              42,
+              43,
+              44
+            ]
+          },
+          {
+            "basis": "Z",
+            "k": 1,
+            "logical_id": "L7",
+            "memory_error_rate": 0.0078125,
+            "observable_id": 7,
+            "support": [
+              9,
+              10,
+              24,
+              25,
+              36,
+              39,
+              42,
+              45
+            ]
+          },
+          {
+            "basis": "Z",
+            "k": 3,
+            "logical_id": "L8",
+            "memory_error_rate": 0.0234375,
+            "observable_id": 8,
+            "support": [
+              0,
+              5,
+              8,
+              11,
+              12,
+              13,
+              14,
+              17,
+              19,
+              25,
+              31,
+              36,
+              38,
+              42,
+              43,
+              48
+            ]
+          },
+          {
+            "basis": "Z",
+            "k": 2,
+            "logical_id": "L9",
+            "memory_error_rate": 0.015625,
+            "observable_id": 9,
+            "support": [
+              0,
+              5,
+              8,
+              9,
+              10,
+              14,
+              15,
+              16,
+              17,
+              19,
+              24,
+              25,
+              30,
+              36,
+              38,
+              39,
+              42,
+              49
+            ]
+          },
+          {
+            "basis": "Z",
+            "k": 1,
+            "logical_id": "L10",
+            "memory_error_rate": 0.0078125,
+            "observable_id": 10,
+            "support": [
+              0,
+              4,
+              6,
+              7,
+              8,
+              9,
+              12,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              30,
+              36,
+              37,
+              38,
+              39,
+              43,
+              50
+            ]
+          },
+          {
+            "basis": "Z",
+            "k": 2,
+            "logical_id": "L11",
+            "memory_error_rate": 0.015625,
+            "observable_id": 11,
+            "support": [
+              0,
+              5,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              19,
+              24,
+              30,
+              38,
+              39,
+              42,
+              43,
+              51
+            ]
+          }
+        ],
+        "p": 0.005,
+        "provider": "builtin.gong_bb_memory",
+        "rounds": 6,
+        "sample_set_id": "2de473178356aa06e0fd01d40a36cf3428baad8c73bdce6d6f8bb49a373dbe9c"
+      }
+    ],
+    "complete": true,
+    "decoder_rows": 128,
+    "progress_generation": 2,
+    "run_id": "d91c01f4f80c827666cb1961a0d27dc9f517c902a814c4b5f4bc3bfa23dff19c"
+  },
+  "schema_version": 1,
+  "scope": "bounded local verification on Intel Core i7-13700H, one standard BB72 point for measured admission"
+}

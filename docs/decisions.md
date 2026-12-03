@@ -34,3 +34,5 @@ D24 (Phase 3): Keep one flooding workspace and one common shot implementation fo
 D25 (Phase 4): Build the binding's exact-size owning arrays before releasing the GIL. Return read-only arrays and use a native single-shot layout to retain ownership across NumPy versions. Check result and staging bytes separately so bounded chunking works with borrowed, strided and packed inputs.
 
 D26 (Phase 5): Verify the pinned simulator by installed package bytes and report native preflight separately from measured admission. The runner supplies only a resource cap through the environment and restores it. Sampling identity, raw mechanism order and durable run ownership remain with the native APIs.
+
+D27 (Phase 6): Enable tested strict Release interprocedural optimization when supported. On the local paired probe it improved the surface public batch median by about 6%, with BB72 differences inside the observed timing spread. Measured admission ties the resource envelope to an exact wheel/model, and preserves additional space for runtime buffers and file cache.
