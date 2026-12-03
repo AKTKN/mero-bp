@@ -19,7 +19,7 @@ Use `configs/smoke_surface_minimal.yaml`, `smoke_bb72_minimal.yaml`, then `smoke
 
 The surface config uses schema version 1 and `stim.surface_code.rotated_memory_z`, with all four declared circuit-noise knobs equal to p. The BB config uses schema version 2, `builtin.gong_bb_memory`, `codes:[bb72]`, `rounds:nominal_distance`, memory basis Z, `gong.ibm_circuit_noise.v1` and hzh=false. The full BB provider includes both detector types; the selected view is projected by the simulator. Preserve all 12 BB logical observables.
 
-The default configured CPU budget is 2, which includes the coordinator on this native runtime and allows one worker. The user may set a larger outer budget explicitly once memory estimates are checked. Each MERO decoder remains one runtime thread. Do not confuse parallel compilation or agent count with decoder threads. Reuse the simulator's bounded task/microbatch and memory planning rather than choosing a batch size from all available RAM.
+The minimal configurations use a two-CPU budget including the coordinator. The figure configurations use the measured four-CPU budget including the coordinator, with 16-shot tasks and microbatches and at most four tasks in flight. The writer budget is 1 MiB with 64 KiB row groups and 256 KiB segment targets. Each MERO decode uses one runtime thread.
 
 Keep detector storage and final marginal storage off for the sweep. Lazy-read committed result batches, aggregate once, and release them; do not concatenate all batches for plotting. The core still supports requested final marginals for individual diagnostic calls. No full trajectories are required.
 

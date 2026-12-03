@@ -1,0 +1,1148 @@
+{
+  "complete": true,
+  "points": [
+    {
+      "case_id": "mero_bp:xyz",
+      "ci_reason": null,
+      "distance": 6,
+      "errors": 0,
+      "family": "BB72",
+      "iteration_max": 39,
+      "iteration_mean": 13.59375,
+      "iteration_min": 0,
+      "iteration_sum": 435,
+      "memory_error_rate": 0.0,
+      "metric": "logical_block_survival_per_round",
+      "mode": "xyz",
+      "p": 0.001,
+      "per_observable": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "per_round_ci_high": 0.01902952216877982,
+      "per_round_ci_low": 0.0,
+      "per_round_rate": 0.0,
+      "point_id": "772a722e0d23f564f2c170a6bf7cc9dcd6b49c2ab4d95ebac81de978393d38cd",
+      "raw_ci_high": 0.10888116067935288,
+      "raw_ci_low": 0.0,
+      "rounds": 6,
+      "sample_set_ids": [
+        "96b22a4cbb8f6b8f6b6997a11a95331ddb3b8c7430bddfcbd79006558a67b029"
+      ],
+      "shots": 32,
+      "unconverged": 0,
+      "valid_wrong": 0,
+      "view_model_hash": "a6cf69126a5e1a97efd6fbaa61319e9a666faca13dc3f9517eaab14e27016c14",
+      "weight_model_hash": "456937e328b47ef9a2b318406679ee0de6e6524a3851ee4cae5b8eddf44115b3"
+    },
+    {
+      "case_id": "mero_bp:xyz",
+      "ci_reason": null,
+      "distance": 6,
+      "errors": 0,
+      "family": "BB72",
+      "iteration_max": 263,
+      "iteration_mean": 34.21875,
+      "iteration_min": 7,
+      "iteration_sum": 1095,
+      "memory_error_rate": 0.0,
+      "metric": "logical_block_survival_per_round",
+      "mode": "xyz",
+      "p": 0.003,
+      "per_observable": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "per_round_ci_high": 0.01902952216877982,
+      "per_round_ci_low": 0.0,
+      "per_round_rate": 0.0,
+      "point_id": "1667c6f7d516ba43bf166e54edfeffe02e0b90e7bb0bb026e44892e03b792735",
+      "raw_ci_high": 0.10888116067935288,
+      "raw_ci_low": 0.0,
+      "rounds": 6,
+      "sample_set_ids": [
+        "5284dc46687bfc5ce0d4d22fd820b7c1d1ad7b29bb6e3a8ca6357ccde83452f5"
+      ],
+      "shots": 32,
+      "unconverged": 0,
+      "valid_wrong": 0,
+      "view_model_hash": "e4dcf3df10b51370444981ba6e18fd590d69ab7f48c4389e5979bfd0807c97d0",
+      "weight_model_hash": "31a87048710ff2c5fbca64d9fc0e7cca4cb5e4c267be200c85703559e9798265"
+    },
+    {
+      "case_id": "mero_bp:z_only",
+      "ci_reason": null,
+      "distance": 6,
+      "errors": 0,
+      "family": "BB72",
+      "iteration_max": 16,
+      "iteration_mean": 6.96875,
+      "iteration_min": 0,
+      "iteration_sum": 223,
+      "memory_error_rate": 0.0,
+      "metric": "logical_block_survival_per_round",
+      "mode": "z_only",
+      "p": 0.001,
+      "per_observable": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "per_round_ci_high": 0.01902952216877982,
+      "per_round_ci_low": 0.0,
+      "per_round_rate": 0.0,
+      "point_id": "772a722e0d23f564f2c170a6bf7cc9dcd6b49c2ab4d95ebac81de978393d38cd",
+      "raw_ci_high": 0.10888116067935288,
+      "raw_ci_low": 0.0,
+      "rounds": 6,
+      "sample_set_ids": [
+        "96b22a4cbb8f6b8f6b6997a11a95331ddb3b8c7430bddfcbd79006558a67b029"
+      ],
+      "shots": 32,
+      "unconverged": 0,
+      "valid_wrong": 0,
+      "view_model_hash": "240ecd7041d012c197aed8242c064feb2f8f30a690daa97cbd3a48ce8925b9a0",
+      "weight_model_hash": "b96e190251e449cfe82947b7fc5459f37c3c6d1eb25bdcb5d9f463779dd7f2b5"
+    },
+    {
+      "case_id": "mero_bp:z_only",
+      "ci_reason": null,
+      "distance": 6,
+      "errors": 0,
+      "family": "BB72",
+      "iteration_max": 143,
+      "iteration_mean": 14.1875,
+      "iteration_min": 2,
+      "iteration_sum": 454,
+      "memory_error_rate": 0.0,
+      "metric": "logical_block_survival_per_round",
+      "mode": "z_only",
+      "p": 0.003,
+      "per_observable": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "per_round_ci_high": 0.01902952216877982,
+      "per_round_ci_low": 0.0,
+      "per_round_rate": 0.0,
+      "point_id": "1667c6f7d516ba43bf166e54edfeffe02e0b90e7bb0bb026e44892e03b792735",
+      "raw_ci_high": 0.10888116067935288,
+      "raw_ci_low": 0.0,
+      "rounds": 6,
+      "sample_set_ids": [
+        "5284dc46687bfc5ce0d4d22fd820b7c1d1ad7b29bb6e3a8ca6357ccde83452f5"
+      ],
+      "shots": 32,
+      "unconverged": 0,
+      "valid_wrong": 0,
+      "view_model_hash": "d2c85c5bfe334dd764fc4371aa3fcc1a91302ecabd59e846370765c606e2c4dc",
+      "weight_model_hash": "0b69535d469b0ca41e81dc5f977e20888be3d77f494c41a6652c47766165b135"
+    },
+    {
+      "case_id": "mero_bp:xyz",
+      "ci_reason": null,
+      "distance": 3,
+      "errors": 0,
+      "family": "surface",
+      "iteration_max": 4,
+      "iteration_mean": 0.375,
+      "iteration_min": 0,
+      "iteration_sum": 12,
+      "memory_error_rate": 0.0,
+      "metric": "logical_bit_parity_per_round",
+      "mode": "xyz",
+      "p": 0.001,
+      "per_observable": [
+        0
+      ],
+      "per_round_ci_high": 0.03930208363295028,
+      "per_round_ci_low": 0.0,
+      "per_round_rate": 0.0,
+      "point_id": "0868072259066a17a36a67b1f67056caf6d0092e85b8c83df328d4966d3f0d55",
+      "raw_ci_high": 0.10888116067935288,
+      "raw_ci_low": 0.0,
+      "rounds": 3,
+      "sample_set_ids": [
+        "ed03c497abc8797851bd21c8159c0968afa1ce8ccf4bbc54d3d08c7c3ede0e7e"
+      ],
+      "shots": 32,
+      "unconverged": 0,
+      "valid_wrong": 0,
+      "view_model_hash": "b862f8cefc38d94b5859904c1eb577557f6f9f1b145563039d94b2f4d12d9e20",
+      "weight_model_hash": "081b9263b9051bc1778c1af60f726c4a899cf8ad9256d07614eb2dba3e38855b"
+    },
+    {
+      "case_id": "mero_bp:xyz",
+      "ci_reason": null,
+      "distance": 3,
+      "errors": 0,
+      "family": "surface",
+      "iteration_max": 14,
+      "iteration_mean": 1.71875,
+      "iteration_min": 0,
+      "iteration_sum": 55,
+      "memory_error_rate": 0.0,
+      "metric": "logical_bit_parity_per_round",
+      "mode": "xyz",
+      "p": 0.003,
+      "per_observable": [
+        0
+      ],
+      "per_round_ci_high": 0.03930208363295028,
+      "per_round_ci_low": 0.0,
+      "per_round_rate": 0.0,
+      "point_id": "bd83f0e63a603a6d783a3c8ef8c550fb155ed9e0e30ffd518def233f66b16458",
+      "raw_ci_high": 0.10888116067935288,
+      "raw_ci_low": 0.0,
+      "rounds": 3,
+      "sample_set_ids": [
+        "f4749093c21fe35489d69bd66d53c60f36fdf412eb2a57dcff9e029b32d76ba2"
+      ],
+      "shots": 32,
+      "unconverged": 0,
+      "valid_wrong": 0,
+      "view_model_hash": "25eb97e199466db8a5134d7aa0016c0ee77befb51da10a153e065ba978e857fd",
+      "weight_model_hash": "4fb0ab42ed61c6fb46361f8dfc04f1f5bd56bbbdf9ca2de330568855f3f88624"
+    },
+    {
+      "case_id": "mero_bp:z_only",
+      "ci_reason": null,
+      "distance": 3,
+      "errors": 0,
+      "family": "surface",
+      "iteration_max": 2,
+      "iteration_mean": 0.21875,
+      "iteration_min": 0,
+      "iteration_sum": 7,
+      "memory_error_rate": 0.0,
+      "metric": "logical_bit_parity_per_round",
+      "mode": "z_only",
+      "p": 0.001,
+      "per_observable": [
+        0
+      ],
+      "per_round_ci_high": 0.03930208363295028,
+      "per_round_ci_low": 0.0,
+      "per_round_rate": 0.0,
+      "point_id": "0868072259066a17a36a67b1f67056caf6d0092e85b8c83df328d4966d3f0d55",
+      "raw_ci_high": 0.10888116067935288,
+      "raw_ci_low": 0.0,
+      "rounds": 3,
+      "sample_set_ids": [
+        "ed03c497abc8797851bd21c8159c0968afa1ce8ccf4bbc54d3d08c7c3ede0e7e"
+      ],
+      "shots": 32,
+      "unconverged": 0,
+      "valid_wrong": 0,
+      "view_model_hash": "4d62c2d1995f8ccebc8b085901de5453e0ce1194a7e18ab3087088e8e4c8d036",
+      "weight_model_hash": "986d7860285ce8a08fe9d407c41cb7a60569a2f8b99b96c149e7c8ee0b77dcd7"
+    },
+    {
+      "case_id": "mero_bp:z_only",
+      "ci_reason": null,
+      "distance": 3,
+      "errors": 1,
+      "family": "surface",
+      "iteration_max": 2,
+      "iteration_mean": 0.59375,
+      "iteration_min": 0,
+      "iteration_sum": 19,
+      "memory_error_rate": 0.03125,
+      "metric": "logical_bit_parity_per_round",
+      "mode": "z_only",
+      "p": 0.003,
+      "per_observable": [
+        1
+      ],
+      "per_round_ci_high": 0.06125486424345494,
+      "per_round_ci_low": 0.00026376198228408653,
+      "per_round_rate": 0.010641544853892052,
+      "point_id": "bd83f0e63a603a6d783a3c8ef8c550fb155ed9e0e30ffd518def233f66b16458",
+      "raw_ci_high": 0.16217099418151149,
+      "raw_ci_low": 0.0007908685979525579,
+      "rounds": 3,
+      "sample_set_ids": [
+        "f4749093c21fe35489d69bd66d53c60f36fdf412eb2a57dcff9e029b32d76ba2"
+      ],
+      "shots": 32,
+      "unconverged": 0,
+      "valid_wrong": 1,
+      "view_model_hash": "e7895e93d05d94bf6a4e845d663e0f36dc2d115631ac9313680f821ac073c087",
+      "weight_model_hash": "0f1d4f5b270ff8e628703ccd931f26bab4d5410df846ef83155500d544a262e5"
+    }
+  ],
+  "runs": [
+    {
+      "complete": true,
+      "directory": "surface_smoke",
+      "environment": {
+        "implementation": "cpython",
+        "machine": "x86_64",
+        "native_builds": {},
+        "packages": {
+          "PyYAML": "6.0.3",
+          "matplotlib": "3.11.2",
+          "numpy": "2.5.5",
+          "psutil": "7.2.2",
+          "pyarrow": "26.0.1",
+          "rsmf": "0.2.1",
+          "scipy": "1.18.1",
+          "stim": "1.16.0",
+          "threadpoolctl": "3.8.0"
+        },
+        "python": "3.12.16",
+        "relay_source": null,
+        "system": "Linux"
+      },
+      "points": [
+        {
+          "artifacts": {
+            "circuit.stim": "434e204bfbaaf708a0e174a7ab0963c21139601c3ec89f83475f05fc51e67e96",
+            "mero_bp.xyz.weight.json": "081b9263b9051bc1778c1af60f726c4a899cf8ad9256d07614eb2dba3e38855b",
+            "mero_bp.z_only.weight.json": "986d7860285ce8a08fe9d407c41cb7a60569a2f8b99b96c149e7c8ee0b77dcd7",
+            "xyz.detector_map.json": "33d8962ae0756da1185681776194bd6e5ed7f4f5e821c6d39f04c11a8ff895d5",
+            "xyz.raw.dem": "99b59a314912c04f41dc1e133ef8ca73c4048c74bf4de620a415412afa98054b",
+            "z_circuit.stim": "74d19ad8739a0421c743a632f2e26f2829d7b649b924533897dd04c194383f13",
+            "z_only.detector_map.json": "5095c5e213c1be057489c7857c178518b0d911a26adda731b44acbaae5442747",
+            "z_only.raw.dem": "93aa621e74c8108183e13b87f48eb8ee3d547830e96a749b4086d9d088bcf9c0"
+          },
+          "distance": 3,
+          "noise": {
+            "after_clifford_depolarization": 0.001,
+            "after_reset_flip_probability": 0.001,
+            "before_measure_flip_probability": 0.001,
+            "before_round_data_depolarization": 0.001
+          },
+          "p": 0.001,
+          "point_id": "0868072259066a17a36a67b1f67056caf6d0092e85b8c83df328d4966d3f0d55",
+          "rounds": 3,
+          "sample_set_id": "ed03c497abc8797851bd21c8159c0968afa1ce8ccf4bbc54d3d08c7c3ede0e7e",
+          "sampling_identity": {
+            "backend": "dem",
+            "block_size": 256,
+            "root_seed": 20261203,
+            "sample_model_hash": "a5947e6e13eb71baf80318191c1f47f46d6dae31e4aeeddab6d832a94df886fd",
+            "seed_scheme_version": 1,
+            "stim_version": "1.16.0"
+          }
+        },
+        {
+          "artifacts": {
+            "circuit.stim": "a74ee70bbaa6e5ec78b52caebc43b5433708f49b0a31ae1ae56d2ea34867ab61",
+            "mero_bp.xyz.weight.json": "4fb0ab42ed61c6fb46361f8dfc04f1f5bd56bbbdf9ca2de330568855f3f88624",
+            "mero_bp.z_only.weight.json": "0f1d4f5b270ff8e628703ccd931f26bab4d5410df846ef83155500d544a262e5",
+            "xyz.detector_map.json": "33d8962ae0756da1185681776194bd6e5ed7f4f5e821c6d39f04c11a8ff895d5",
+            "xyz.raw.dem": "cbd728e17874a7f462f0e61f53faaa6382882bd007d12d3ce7ef3d18d2b0006a",
+            "z_circuit.stim": "d6e29762d3b9570f875676d2eca75443acad78ce690f706fabd9b216d4343146",
+            "z_only.detector_map.json": "5095c5e213c1be057489c7857c178518b0d911a26adda731b44acbaae5442747",
+            "z_only.raw.dem": "c2b61981aed3f46b1200a0bfc5555206950300cd6d4d671e00fba084e6e5ff9d"
+          },
+          "distance": 3,
+          "noise": {
+            "after_clifford_depolarization": 0.003,
+            "after_reset_flip_probability": 0.003,
+            "before_measure_flip_probability": 0.003,
+            "before_round_data_depolarization": 0.003
+          },
+          "p": 0.003,
+          "point_id": "bd83f0e63a603a6d783a3c8ef8c550fb155ed9e0e30ffd518def233f66b16458",
+          "rounds": 3,
+          "sample_set_id": "f4749093c21fe35489d69bd66d53c60f36fdf412eb2a57dcff9e029b32d76ba2",
+          "sampling_identity": {
+            "backend": "dem",
+            "block_size": 256,
+            "root_seed": 20261203,
+            "sample_model_hash": "fb7630dc87311d64f303c570f0b9422e542973a97cba19776dba5a8067374bcd",
+            "seed_scheme_version": 1,
+            "stim_version": "1.16.0"
+          }
+        }
+      ],
+      "progress_generation": 1,
+      "replica": null,
+      "revision": "407bfe093052d608a46dfc593bb7f3cc0326b9fa",
+      "run_id": "02359301144f874a79aa8a1254936211f1bdb4a9bc955eaca2daf4efa7844f4d",
+      "science_id": "ddad8d488d81cebd1dfec1ef4c41e47f2b0578037e3dc9ee33a44d050ab43a1f",
+      "source_hashes": {
+        "__init__.py": "f69d3d5fd51c60b827134c64b7a8703c74cb92f4e33f19623b7636e820c15e15",
+        "__main__.py": "6cd426f77b3edb832a678c1e3d6efe89c9a67ee454bc5eb28b04080fbe1a6c31",
+        "adapters/__init__.py": "fec9e34072d59987c25cbf35e2694a0cf4466ac63d9f99b8d4f69e6a65b14c33",
+        "adapters/_paper_relay_vendor/__init__.py": "4346745fb030fe314a6a97dc4f3b6ffd53b10d39bbff92b79246819e896b7f53",
+        "adapters/_paper_relay_vendor/beliefmatching_checks.py": "4e9add487f42da62b5750b64f6265e5afcf8f929e07cdf79bd4339c82115ff43",
+        "adapters/_paper_relay_vendor/relay_priors.py": "4764034b4309134692adb445b2830216e6e9190526e9142c81675ff3f04a6eed",
+        "adapters/chromobius.py": "b4e4c6cc9208c979750ac4dbeab07566b4f4718134cd8cdd4bb69cad893a2773",
+        "adapters/paper_relay.py": "1914773036a43e46aa2b1beae61c511798eae65ed36bf209788b617bccfd0ab2",
+        "adapters/pymatching.py": "c1c2b4b3648e91233b28d298a189d8c613d6289681959b91f94b22fc28336dd6",
+        "adapters/relay.py": "a1a8c86405d09619eac5e39fcb899631daa98675acd480ac4b9fb3ed63bee51c",
+        "api.py": "09209cb3061b7b5f52acdffad3207353a17b95e15567c934bd9e0cc9b2fc494e",
+        "config.py": "ffe48a05ab666c109aaca4c9fc0c64ac22fc0b913098933327c3da95f3fc1cbd",
+        "dem.py": "964f1054d476913b69f999ce2dff15fe1621438ab9f546b81dcf4393600e3561",
+        "deployment.py": "834b5803c65cb83c22a7b1368d9dad492e8a29dcf9ade8eb2a902a1f810aadc8",
+        "mero_bp.integrations.qec_decoder_sim:create_decoder": "db87f35692e5ae732846ebb81740eb502b8f39aa46316930b609df28c9982254",
+        "models.py": "a3ba82d966a9980e0ea54adafcdb381d08dbe9e3c6ef85c548c43c5f6e4e8d05",
+        "prepare.py": "0c05722c5feac054e2fe105e98cf0d3445a3139a7af9cc05605f874d1084fa61",
+        "providers/__init__.py": "e4d8e4b497c6653fd5979f448beb1b8e64cc874232a222984cde3e0c4a86a910",
+        "providers/_color_vendor/__init__.py": "65d8f267fbc8546b40b59083335dbd134a847d3a83f6b3d16dd474cbba01fa62",
+        "providers/_color_vendor/_superdense_planar_color_code_circuits.py": "0b2eb17f5012863ce3657d6a8c83236585d04c18c98b75bea0210912e00d5068",
+        "providers/_color_vendor/gen/__init__.py": "00ec75fef4cdddc628ba14b037c0602763285d798b3b4ab0d91f3574387e94fc",
+        "providers/_color_vendor/gen/_core/__init__.py": "14d74a35ec3f2465761335a345583a3aa4546d9ef054131dc1d0d834e35e3848",
+        "providers/_color_vendor/gen/_core/_builder.py": "fb88dbf9ba85ba8cf82fc0c26695d1e818c73c3d57cbb53e90b6e1e65f671cdb",
+        "providers/_color_vendor/gen/_core/_keyed_pauli_string.py": "402ffae84f24f060bf02e834ff34cbcf1be662c0f1a4b93486b9b3cbec874d11",
+        "providers/_color_vendor/gen/_core/_measurement_tracker.py": "9f09c7d9aa0f123dbb768ccb545eea92ec9db79c1836a7dc88344d32b153cd93",
+        "providers/_color_vendor/gen/_core/_noise.py": "436595b1d90e8447e24ca0361c091f084beada1e053943c8be4d0c077595c996",
+        "providers/_color_vendor/gen/_core/_patch.py": "182b3dd86b93ce81211d34d6f0681d39ba1e8cee9ab071710f54cd012644e2da",
+        "providers/_color_vendor/gen/_core/_pauli_string.py": "3399afa94dd3d5523f2740d38c2af154322c22659fa7cab7396eaf38dc0738db",
+        "providers/_color_vendor/gen/_core/_stabilizer_code.py": "82908b263ab2565171051f3b15b56d0481121c195239f315859a66253684b8db",
+        "providers/_color_vendor/gen/_core/_tile.py": "417e91e835919511c58cebc56b96ddfcbf4d43769225ade25d1f980bcbedc89a",
+        "providers/_color_vendor/gen/_core/_util.py": "a2a9ef8d869da660989c2f036e4fbb9697a93e6c279e0dcdda63d4f4d537281f",
+        "providers/_color_vendor/gen/_flows/__init__.py": "7c574092b870422c82c310788c039d5e3e4cef6b36e029d04873dd522d3b3b6b",
+        "providers/_color_vendor/gen/_flows/_chunk.py": "bf35d9fa6e1e6393ea0f1378304d840013180b40a15579e89b8d26966ebd4643",
+        "providers/_color_vendor/gen/_flows/_chunk_interface.py": "930ea9349ee26a2de819846128128e752c4ba312348b2ec5c9abeeedcf9ab306",
+        "providers/_color_vendor/gen/_flows/_chunk_loop.py": "87d3c53d6ab1801120b55adeb865e4696617ff548eefb8e5b246e8407f1e90f5",
+        "providers/_color_vendor/gen/_flows/_chunk_reflow.py": "a6da1477386a3370a6835c9323b66f15f87e053e10b975c96c7dcde3726203b2",
+        "providers/_color_vendor/gen/_flows/_circuit_util.py": "804f49ab02b6a9dad98d4ba90154331094240c07fdc0fea418cd9d18e7a55550",
+        "providers/_color_vendor/gen/_flows/_flow.py": "09b842ec9da274ba12c1b0e0ac0c5976a653d2daef0c5ba57b311be1e149e6c5",
+        "providers/_color_vendor/gen/_flows/_flow_util.py": "abf63b40f1ec02b912253c29a306109d5b3ce91178aef1e0c0001edbdbdf7fcc",
+        "providers/_color_vendor/gen/_flows/_test_util.py": "c4e15e0bee499634b9620c879fe13e355f75b812fa99be2f475cc4e53cb28ec5",
+        "providers/_color_vendor/gen/_util.py": "14361a32c4e253bc55914dff8855077210364ce81179227a6ffdd9edde2ed91e",
+        "providers/_color_vendor/gen/_viz_circuit_html.py": "2f5ccdaa12ddb0c3f7158afb0f05b5d1253344938c1875c75d197b89a2de49d4",
+        "providers/_color_vendor/gen/_viz_patch_svg.py": "83eccf749f9b84d821a933c5db500f6c57975192229bb7f2ee1f71a1a41258ed",
+        "providers/gong_bb.py": "2abfabf0f58621dad3f72e8abb5d558a7b54bf1dbc5726339134f0bfd84e563e",
+        "providers/relay_paper.py": "45bb013dd813bd37c430e9f0202f9b3d0824b643bbbaa45075564e4ca332a0b1",
+        "providers/stim_surface.py": "d7a7552528ba0b2b5df67dd685e04a8edcfdc4882c589af5854967172589fe46",
+        "providers/superdense_color.py": "283711db8a48677b5ebf1fe9f7824dd5ea5830552217f464a7330dc009325e12",
+        "runtime/__init__.py": "3e054e8350d80218dd37d8bc43d3b75f20649f8392ef041c7fe3e58a1434812f",
+        "runtime/observations.py": "dff3c8310fc55164dc51cbd68755f8a3a04656b7fce3c1e96cbe872ca52b0f8f",
+        "runtime/pbs.py": "856c77463b5905515adce7c053cb1dd201d8a2651523981386eba1c10e60c837",
+        "runtime/resources.py": "0336b37e44ebc97114c2cb80384a9d384857bd1631bd8014bad16e23fb44332b",
+        "runtime/scratch.py": "e28d87ed9bb68f4ba913907830197ad29efe12b62044efe6fa2bc02eb7199f11",
+        "runtime/tuning.py": "80d707bdc937b446e28c76b1d3cefedaa4640245b231b5ba05b3408968e2b4fe",
+        "runtime/workers.py": "9c4e783618d0c8f8ce848b6d3eeb2c4846fced9e1cbb439862a34f6aa6490e97",
+        "sampling.py": "b62101a84beeb8f7cec485c5dc51cd3170408585a61dbfac682b7f02a9dc0066",
+        "serial.py": "31c9c3a9d4af64dd71a2ed063fe3ee775760784e27dd33f5b0e723f3cf52b633",
+        "statistics.py": "2801f457c46e54291bb38c3e06f8058a556175b212a6d1217142eed39eac8b7c",
+        "storage/__init__.py": "21f0368f5cdc5f374da1d7747bbc394dcd0f6aeb7d100f32516304d02e7603e7",
+        "storage/codec.py": "eee24e0e135a0787dd88b11fb06487ab27c77fe5517b716e0dbbb2931da3be0b",
+        "storage/coordinator.py": "4d13d03cc2c56d7c0260566d8faff9da2c600f7fd279c151cb8bb62f28043844"
+      }
+    },
+    {
+      "complete": true,
+      "directory": "bb72_smoke",
+      "environment": {
+        "implementation": "cpython",
+        "machine": "x86_64",
+        "native_builds": {},
+        "packages": {
+          "PyYAML": "6.0.3",
+          "matplotlib": "3.11.2",
+          "numpy": "2.5.5",
+          "psutil": "7.2.2",
+          "pyarrow": "26.0.1",
+          "rsmf": "0.2.1",
+          "scipy": "1.18.1",
+          "stim": "1.16.0",
+          "threadpoolctl": "3.8.0"
+        },
+        "python": "3.12.16",
+        "relay_source": null,
+        "system": "Linux"
+      },
+      "points": [
+        {
+          "artifacts": {
+            "circuit.stim": "a23732eb17c4f2b1f597dd54a81c09ad13289f6bcbde25ffd82bc389f7643936",
+            "circuit_metadata.json": "3efe6b836bf399ae8d47caa5cd2030e677902f88db4493bc745d3356bb532c92",
+            "mero_bp.xyz.weight.json": "31a87048710ff2c5fbca64d9fc0e7cca4cb5e4c267be200c85703559e9798265",
+            "mero_bp.z_only.weight.json": "0b69535d469b0ca41e81dc5f977e20888be3d77f494c41a6652c47766165b135",
+            "sampling.raw.dem": "563eebf9232e47c2939f332a9e2191f26926c5e014b5abffdf0e19e425d7a4e8",
+            "xyz.detector_map.json": "bc62ced930103c3fc98c572f45c377806f962220bbbf6f360e1320c839647300",
+            "z_circuit.stim": "fd9aad782173efdceb97d95ab4b0161470f6d6eca47d6c8cc1bd869fe138369e",
+            "z_only.detector_map.json": "14394d60fe12b41a109ede53eed794ca8ff2886de4b8d56a7b1cb7f28b27e4d8",
+            "z_only.raw.dem": "9e1374779e2abf1755722655b7b2147c5dc4d3a90599fbc57089977b07527843"
+          },
+          "construction": "bb72",
+          "distance": 6,
+          "k": 12,
+          "n": 72,
+          "noise_profile": "gong.ibm_circuit_noise.v1",
+          "observable_table": [
+            {
+              "basis": "Z",
+              "logical_id": "L0",
+              "observable_id": 0,
+              "support": [
+                8,
+                9,
+                10,
+                11,
+                24,
+                28
+              ]
+            },
+            {
+              "basis": "Z",
+              "logical_id": "L1",
+              "observable_id": 1,
+              "support": [
+                6,
+                9,
+                10,
+                11,
+                25,
+                29
+              ]
+            },
+            {
+              "basis": "Z",
+              "logical_id": "L2",
+              "observable_id": 2,
+              "support": [
+                12,
+                13,
+                16,
+                17,
+                30,
+                32
+              ]
+            },
+            {
+              "basis": "Z",
+              "logical_id": "L3",
+              "observable_id": 3,
+              "support": [
+                12,
+                13,
+                14,
+                17,
+                31,
+                33
+              ]
+            },
+            {
+              "basis": "Z",
+              "logical_id": "L4",
+              "observable_id": 4,
+              "support": [
+                14,
+                15,
+                16,
+                17,
+                30,
+                34
+              ]
+            },
+            {
+              "basis": "Z",
+              "logical_id": "L5",
+              "observable_id": 5,
+              "support": [
+                12,
+                15,
+                16,
+                17,
+                31,
+                35
+              ]
+            },
+            {
+              "basis": "Z",
+              "logical_id": "L6",
+              "observable_id": 6,
+              "support": [
+                0,
+                4,
+                7,
+                8,
+                11,
+                18,
+                19,
+                25,
+                36,
+                37,
+                38,
+                42,
+                43,
+                44
+              ]
+            },
+            {
+              "basis": "Z",
+              "logical_id": "L7",
+              "observable_id": 7,
+              "support": [
+                9,
+                10,
+                24,
+                25,
+                36,
+                39,
+                42,
+                45
+              ]
+            },
+            {
+              "basis": "Z",
+              "logical_id": "L8",
+              "observable_id": 8,
+              "support": [
+                0,
+                5,
+                8,
+                11,
+                12,
+                13,
+                14,
+                17,
+                19,
+                25,
+                31,
+                36,
+                38,
+                42,
+                43,
+                48
+              ]
+            },
+            {
+              "basis": "Z",
+              "logical_id": "L9",
+              "observable_id": 9,
+              "support": [
+                0,
+                5,
+                8,
+                9,
+                10,
+                14,
+                15,
+                16,
+                17,
+                19,
+                24,
+                25,
+                30,
+                36,
+                38,
+                39,
+                42,
+                49
+              ]
+            },
+            {
+              "basis": "Z",
+              "logical_id": "L10",
+              "observable_id": 10,
+              "support": [
+                0,
+                4,
+                6,
+                7,
+                8,
+                9,
+                12,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                30,
+                36,
+                37,
+                38,
+                39,
+                43,
+                50
+              ]
+            },
+            {
+              "basis": "Z",
+              "logical_id": "L11",
+              "observable_id": 11,
+              "support": [
+                0,
+                5,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                19,
+                24,
+                30,
+                38,
+                39,
+                42,
+                43,
+                51
+              ]
+            }
+          ],
+          "p": 0.003,
+          "parameters": {
+            "code": "bb72",
+            "hzh": false,
+            "memory_basis": "Z",
+            "noise_profile": "gong.ibm_circuit_noise.v1",
+            "p": 0.003,
+            "rounds": 6
+          },
+          "point_id": "1667c6f7d516ba43bf166e54edfeffe02e0b90e7bb0bb026e44892e03b792735",
+          "provider": "builtin.gong_bb_memory",
+          "provider_provenance": {
+            "license_notice": "qec_decoder_sim.benchmark.providers/GONG_LICENSE.txt",
+            "local_modules_sha256": {
+              "qec_decoder_sim.benchmark.providers.gong_bb": "2abfabf0f58621dad3f72e8abb5d558a7b54bf1dbc5726339134f0bfd84e563e",
+              "qec_decoder_sim.circuits._bbcode_circuit_builder": "19be93894b50c6b73b9ca358f9229ac2baac04fabdb636c58924e913f6db8555",
+              "qec_decoder_sim.codes.code_factory": "b09b53960d8ffbf2b7af9ccbbf73d49c9ccc0dab717fdde4f036846c6debdb61",
+              "qec_decoder_sim.codes.gf2": "64c9907a3e09ce532d115ed5e1a7e902e84561d54c9b816991e24fdeb184e321"
+            },
+            "recipe": {
+              "boundary": "first_encoding_extraction_included_then_ideal_data_readout",
+              "hzh": false,
+              "l": 6,
+              "m": 6,
+              "memory_basis": "Z",
+              "noise_profile": "gong.ibm_circuit_noise.v1",
+              "ordered_a_blocks": [
+                "x^3",
+                "y",
+                "y^2"
+              ],
+              "ordered_b_blocks": [
+                "y^3",
+                "x",
+                "x^2"
+              ],
+              "view_policy": "annotation_projection_preserve_repeats.v1"
+            },
+            "repository": "gongaa/SlidingWindowDecoder",
+            "source_commit": "05d6b1f478f2b044effdc7477278647dfb99db07",
+            "source_license": "MIT",
+            "source_sha256": {
+              "src/build_circuit.py": "ba0e867dd6d59035fc41fc2e35b5158a69001c3616e4b62d8f86c4a5abacdb74",
+              "src/codes_q.py": "7b201d6fb3d7337105406bf436f340bbf321b86d40d8341627121fa1fbf82166"
+            }
+          },
+          "provider_version": 1,
+          "rounds": 6,
+          "sample_set_id": "5284dc46687bfc5ce0d4d22fd820b7c1d1ad7b29bb6e3a8ca6357ccde83452f5",
+          "sampling_identity": {
+            "backend": "dem",
+            "block_size": 256,
+            "root_seed": 20261203,
+            "sample_model_hash": "527615e8d38d2799bd503269f95505210b47e52134b13400e99c1f16fd27e417",
+            "seed_scheme_version": 1,
+            "stim_version": "1.16.0"
+          }
+        },
+        {
+          "artifacts": {
+            "circuit.stim": "79addbf08444647f8ea7e48594ed627553db47bb20f1e74354be2a0936761b11",
+            "circuit_metadata.json": "a32c96afdfc01805550af125a7ae74ce24a26da77c0cdafcf92bebce657023bd",
+            "mero_bp.xyz.weight.json": "456937e328b47ef9a2b318406679ee0de6e6524a3851ee4cae5b8eddf44115b3",
+            "mero_bp.z_only.weight.json": "b96e190251e449cfe82947b7fc5459f37c3c6d1eb25bdcb5d9f463779dd7f2b5",
+            "sampling.raw.dem": "f913999e68b3607a3105f29bd53aeaf9e1fe96ec9003c7687b2730ff4a2632fe",
+            "xyz.detector_map.json": "bc62ced930103c3fc98c572f45c377806f962220bbbf6f360e1320c839647300",
+            "z_circuit.stim": "bfede2b1232484da7d91fb02485bdd56f5f75251722386b7acba1bdcec633717",
+            "z_only.detector_map.json": "14394d60fe12b41a109ede53eed794ca8ff2886de4b8d56a7b1cb7f28b27e4d8",
+            "z_only.raw.dem": "0f8ab5c4fbda3a39c8fe775f7a0eca66aa8e6dee91435f333c3f58b2b56aa795"
+          },
+          "construction": "bb72",
+          "distance": 6,
+          "k": 12,
+          "n": 72,
+          "noise_profile": "gong.ibm_circuit_noise.v1",
+          "observable_table": [
+            {
+              "basis": "Z",
+              "logical_id": "L0",
+              "observable_id": 0,
+              "support": [
+                8,
+                9,
+                10,
+                11,
+                24,
+                28
+              ]
+            },
+            {
+              "basis": "Z",
+              "logical_id": "L1",
+              "observable_id": 1,
+              "support": [
+                6,
+                9,
+                10,
+                11,
+                25,
+                29
+              ]
+            },
+            {
+              "basis": "Z",
+              "logical_id": "L2",
+              "observable_id": 2,
+              "support": [
+                12,
+                13,
+                16,
+                17,
+                30,
+                32
+              ]
+            },
+            {
+              "basis": "Z",
+              "logical_id": "L3",
+              "observable_id": 3,
+              "support": [
+                12,
+                13,
+                14,
+                17,
+                31,
+                33
+              ]
+            },
+            {
+              "basis": "Z",
+              "logical_id": "L4",
+              "observable_id": 4,
+              "support": [
+                14,
+                15,
+                16,
+                17,
+                30,
+                34
+              ]
+            },
+            {
+              "basis": "Z",
+              "logical_id": "L5",
+              "observable_id": 5,
+              "support": [
+                12,
+                15,
+                16,
+                17,
+                31,
+                35
+              ]
+            },
+            {
+              "basis": "Z",
+              "logical_id": "L6",
+              "observable_id": 6,
+              "support": [
+                0,
+                4,
+                7,
+                8,
+                11,
+                18,
+                19,
+                25,
+                36,
+                37,
+                38,
+                42,
+                43,
+                44
+              ]
+            },
+            {
+              "basis": "Z",
+              "logical_id": "L7",
+              "observable_id": 7,
+              "support": [
+                9,
+                10,
+                24,
+                25,
+                36,
+                39,
+                42,
+                45
+              ]
+            },
+            {
+              "basis": "Z",
+              "logical_id": "L8",
+              "observable_id": 8,
+              "support": [
+                0,
+                5,
+                8,
+                11,
+                12,
+                13,
+                14,
+                17,
+                19,
+                25,
+                31,
+                36,
+                38,
+                42,
+                43,
+                48
+              ]
+            },
+            {
+              "basis": "Z",
+              "logical_id": "L9",
+              "observable_id": 9,
+              "support": [
+                0,
+                5,
+                8,
+                9,
+                10,
+                14,
+                15,
+                16,
+                17,
+                19,
+                24,
+                25,
+                30,
+                36,
+                38,
+                39,
+                42,
+                49
+              ]
+            },
+            {
+              "basis": "Z",
+              "logical_id": "L10",
+              "observable_id": 10,
+              "support": [
+                0,
+                4,
+                6,
+                7,
+                8,
+                9,
+                12,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                30,
+                36,
+                37,
+                38,
+                39,
+                43,
+                50
+              ]
+            },
+            {
+              "basis": "Z",
+              "logical_id": "L11",
+              "observable_id": 11,
+              "support": [
+                0,
+                5,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                19,
+                24,
+                30,
+                38,
+                39,
+                42,
+                43,
+                51
+              ]
+            }
+          ],
+          "p": 0.001,
+          "parameters": {
+            "code": "bb72",
+            "hzh": false,
+            "memory_basis": "Z",
+            "noise_profile": "gong.ibm_circuit_noise.v1",
+            "p": 0.001,
+            "rounds": 6
+          },
+          "point_id": "772a722e0d23f564f2c170a6bf7cc9dcd6b49c2ab4d95ebac81de978393d38cd",
+          "provider": "builtin.gong_bb_memory",
+          "provider_provenance": {
+            "license_notice": "qec_decoder_sim.benchmark.providers/GONG_LICENSE.txt",
+            "local_modules_sha256": {
+              "qec_decoder_sim.benchmark.providers.gong_bb": "2abfabf0f58621dad3f72e8abb5d558a7b54bf1dbc5726339134f0bfd84e563e",
+              "qec_decoder_sim.circuits._bbcode_circuit_builder": "19be93894b50c6b73b9ca358f9229ac2baac04fabdb636c58924e913f6db8555",
+              "qec_decoder_sim.codes.code_factory": "b09b53960d8ffbf2b7af9ccbbf73d49c9ccc0dab717fdde4f036846c6debdb61",
+              "qec_decoder_sim.codes.gf2": "64c9907a3e09ce532d115ed5e1a7e902e84561d54c9b816991e24fdeb184e321"
+            },
+            "recipe": {
+              "boundary": "first_encoding_extraction_included_then_ideal_data_readout",
+              "hzh": false,
+              "l": 6,
+              "m": 6,
+              "memory_basis": "Z",
+              "noise_profile": "gong.ibm_circuit_noise.v1",
+              "ordered_a_blocks": [
+                "x^3",
+                "y",
+                "y^2"
+              ],
+              "ordered_b_blocks": [
+                "y^3",
+                "x",
+                "x^2"
+              ],
+              "view_policy": "annotation_projection_preserve_repeats.v1"
+            },
+            "repository": "gongaa/SlidingWindowDecoder",
+            "source_commit": "05d6b1f478f2b044effdc7477278647dfb99db07",
+            "source_license": "MIT",
+            "source_sha256": {
+              "src/build_circuit.py": "ba0e867dd6d59035fc41fc2e35b5158a69001c3616e4b62d8f86c4a5abacdb74",
+              "src/codes_q.py": "7b201d6fb3d7337105406bf436f340bbf321b86d40d8341627121fa1fbf82166"
+            }
+          },
+          "provider_version": 1,
+          "rounds": 6,
+          "sample_set_id": "96b22a4cbb8f6b8f6b6997a11a95331ddb3b8c7430bddfcbd79006558a67b029",
+          "sampling_identity": {
+            "backend": "dem",
+            "block_size": 256,
+            "root_seed": 20261203,
+            "sample_model_hash": "a556b8baa4c2b03ac9a375fa75e2b9651ad98c923230198ed97a43204d0d0c0c",
+            "seed_scheme_version": 1,
+            "stim_version": "1.16.0"
+          }
+        }
+      ],
+      "progress_generation": 1,
+      "replica": null,
+      "revision": "407bfe093052d608a46dfc593bb7f3cc0326b9fa",
+      "run_id": "15aca371aa6da62a36b83487eaf50ad343a362fd58d6706f992e3dfe03025123",
+      "science_id": "aafc47390e87d94fedfbf2f9202c9306c86829d20f8f534335dfa46d38ce3408",
+      "source_hashes": {
+        "__init__.py": "f69d3d5fd51c60b827134c64b7a8703c74cb92f4e33f19623b7636e820c15e15",
+        "__main__.py": "6cd426f77b3edb832a678c1e3d6efe89c9a67ee454bc5eb28b04080fbe1a6c31",
+        "adapters/__init__.py": "fec9e34072d59987c25cbf35e2694a0cf4466ac63d9f99b8d4f69e6a65b14c33",
+        "adapters/_paper_relay_vendor/__init__.py": "4346745fb030fe314a6a97dc4f3b6ffd53b10d39bbff92b79246819e896b7f53",
+        "adapters/_paper_relay_vendor/beliefmatching_checks.py": "4e9add487f42da62b5750b64f6265e5afcf8f929e07cdf79bd4339c82115ff43",
+        "adapters/_paper_relay_vendor/relay_priors.py": "4764034b4309134692adb445b2830216e6e9190526e9142c81675ff3f04a6eed",
+        "adapters/chromobius.py": "b4e4c6cc9208c979750ac4dbeab07566b4f4718134cd8cdd4bb69cad893a2773",
+        "adapters/paper_relay.py": "1914773036a43e46aa2b1beae61c511798eae65ed36bf209788b617bccfd0ab2",
+        "adapters/pymatching.py": "c1c2b4b3648e91233b28d298a189d8c613d6289681959b91f94b22fc28336dd6",
+        "adapters/relay.py": "a1a8c86405d09619eac5e39fcb899631daa98675acd480ac4b9fb3ed63bee51c",
+        "api.py": "09209cb3061b7b5f52acdffad3207353a17b95e15567c934bd9e0cc9b2fc494e",
+        "config.py": "ffe48a05ab666c109aaca4c9fc0c64ac22fc0b913098933327c3da95f3fc1cbd",
+        "dem.py": "964f1054d476913b69f999ce2dff15fe1621438ab9f546b81dcf4393600e3561",
+        "deployment.py": "834b5803c65cb83c22a7b1368d9dad492e8a29dcf9ade8eb2a902a1f810aadc8",
+        "mero_bp.integrations.qec_decoder_sim:create_decoder": "db87f35692e5ae732846ebb81740eb502b8f39aa46316930b609df28c9982254",
+        "models.py": "a3ba82d966a9980e0ea54adafcdb381d08dbe9e3c6ef85c548c43c5f6e4e8d05",
+        "prepare.py": "0c05722c5feac054e2fe105e98cf0d3445a3139a7af9cc05605f874d1084fa61",
+        "providers/__init__.py": "e4d8e4b497c6653fd5979f448beb1b8e64cc874232a222984cde3e0c4a86a910",
+        "providers/_color_vendor/__init__.py": "65d8f267fbc8546b40b59083335dbd134a847d3a83f6b3d16dd474cbba01fa62",
+        "providers/_color_vendor/_superdense_planar_color_code_circuits.py": "0b2eb17f5012863ce3657d6a8c83236585d04c18c98b75bea0210912e00d5068",
+        "providers/_color_vendor/gen/__init__.py": "00ec75fef4cdddc628ba14b037c0602763285d798b3b4ab0d91f3574387e94fc",
+        "providers/_color_vendor/gen/_core/__init__.py": "14d74a35ec3f2465761335a345583a3aa4546d9ef054131dc1d0d834e35e3848",
+        "providers/_color_vendor/gen/_core/_builder.py": "fb88dbf9ba85ba8cf82fc0c26695d1e818c73c3d57cbb53e90b6e1e65f671cdb",
+        "providers/_color_vendor/gen/_core/_keyed_pauli_string.py": "402ffae84f24f060bf02e834ff34cbcf1be662c0f1a4b93486b9b3cbec874d11",
+        "providers/_color_vendor/gen/_core/_measurement_tracker.py": "9f09c7d9aa0f123dbb768ccb545eea92ec9db79c1836a7dc88344d32b153cd93",
+        "providers/_color_vendor/gen/_core/_noise.py": "436595b1d90e8447e24ca0361c091f084beada1e053943c8be4d0c077595c996",
+        "providers/_color_vendor/gen/_core/_patch.py": "182b3dd86b93ce81211d34d6f0681d39ba1e8cee9ab071710f54cd012644e2da",
+        "providers/_color_vendor/gen/_core/_pauli_string.py": "3399afa94dd3d5523f2740d38c2af154322c22659fa7cab7396eaf38dc0738db",
+        "providers/_color_vendor/gen/_core/_stabilizer_code.py": "82908b263ab2565171051f3b15b56d0481121c195239f315859a66253684b8db",
+        "providers/_color_vendor/gen/_core/_tile.py": "417e91e835919511c58cebc56b96ddfcbf4d43769225ade25d1f980bcbedc89a",
+        "providers/_color_vendor/gen/_core/_util.py": "a2a9ef8d869da660989c2f036e4fbb9697a93e6c279e0dcdda63d4f4d537281f",
+        "providers/_color_vendor/gen/_flows/__init__.py": "7c574092b870422c82c310788c039d5e3e4cef6b36e029d04873dd522d3b3b6b",
+        "providers/_color_vendor/gen/_flows/_chunk.py": "bf35d9fa6e1e6393ea0f1378304d840013180b40a15579e89b8d26966ebd4643",
+        "providers/_color_vendor/gen/_flows/_chunk_interface.py": "930ea9349ee26a2de819846128128e752c4ba312348b2ec5c9abeeedcf9ab306",
+        "providers/_color_vendor/gen/_flows/_chunk_loop.py": "87d3c53d6ab1801120b55adeb865e4696617ff548eefb8e5b246e8407f1e90f5",
+        "providers/_color_vendor/gen/_flows/_chunk_reflow.py": "a6da1477386a3370a6835c9323b66f15f87e053e10b975c96c7dcde3726203b2",
+        "providers/_color_vendor/gen/_flows/_circuit_util.py": "804f49ab02b6a9dad98d4ba90154331094240c07fdc0fea418cd9d18e7a55550",
+        "providers/_color_vendor/gen/_flows/_flow.py": "09b842ec9da274ba12c1b0e0ac0c5976a653d2daef0c5ba57b311be1e149e6c5",
+        "providers/_color_vendor/gen/_flows/_flow_util.py": "abf63b40f1ec02b912253c29a306109d5b3ce91178aef1e0c0001edbdbdf7fcc",
+        "providers/_color_vendor/gen/_flows/_test_util.py": "c4e15e0bee499634b9620c879fe13e355f75b812fa99be2f475cc4e53cb28ec5",
+        "providers/_color_vendor/gen/_util.py": "14361a32c4e253bc55914dff8855077210364ce81179227a6ffdd9edde2ed91e",
+        "providers/_color_vendor/gen/_viz_circuit_html.py": "2f5ccdaa12ddb0c3f7158afb0f05b5d1253344938c1875c75d197b89a2de49d4",
+        "providers/_color_vendor/gen/_viz_patch_svg.py": "83eccf749f9b84d821a933c5db500f6c57975192229bb7f2ee1f71a1a41258ed",
+        "providers/gong_bb.py": "2abfabf0f58621dad3f72e8abb5d558a7b54bf1dbc5726339134f0bfd84e563e",
+        "providers/relay_paper.py": "45bb013dd813bd37c430e9f0202f9b3d0824b643bbbaa45075564e4ca332a0b1",
+        "providers/stim_surface.py": "d7a7552528ba0b2b5df67dd685e04a8edcfdc4882c589af5854967172589fe46",
+        "providers/superdense_color.py": "283711db8a48677b5ebf1fe9f7824dd5ea5830552217f464a7330dc009325e12",
+        "runtime/__init__.py": "3e054e8350d80218dd37d8bc43d3b75f20649f8392ef041c7fe3e58a1434812f",
+        "runtime/observations.py": "dff3c8310fc55164dc51cbd68755f8a3a04656b7fce3c1e96cbe872ca52b0f8f",
+        "runtime/pbs.py": "856c77463b5905515adce7c053cb1dd201d8a2651523981386eba1c10e60c837",
+        "runtime/resources.py": "0336b37e44ebc97114c2cb80384a9d384857bd1631bd8014bad16e23fb44332b",
+        "runtime/scratch.py": "e28d87ed9bb68f4ba913907830197ad29efe12b62044efe6fa2bc02eb7199f11",
+        "runtime/tuning.py": "80d707bdc937b446e28c76b1d3cefedaa4640245b231b5ba05b3408968e2b4fe",
+        "runtime/workers.py": "9c4e783618d0c8f8ce848b6d3eeb2c4846fced9e1cbb439862a34f6aa6490e97",
+        "sampling.py": "b62101a84beeb8f7cec485c5dc51cd3170408585a61dbfac682b7f02a9dc0066",
+        "serial.py": "31c9c3a9d4af64dd71a2ed063fe3ee775760784e27dd33f5b0e723f3cf52b633",
+        "statistics.py": "2801f457c46e54291bb38c3e06f8058a556175b212a6d1217142eed39eac8b7c",
+        "storage/__init__.py": "21f0368f5cdc5f374da1d7747bbc394dcd0f6aeb7d100f32516304d02e7603e7",
+        "storage/codec.py": "eee24e0e135a0787dd88b11fb06487ab27c77fe5517b716e0dbbb2931da3be0b",
+        "storage/coordinator.py": "4d13d03cc2c56d7c0260566d8faff9da2c600f7fd279c151cb8bb62f28043844"
+      }
+    }
+  ],
+  "schema_version": 1
+}

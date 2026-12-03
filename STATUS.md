@@ -6,7 +6,7 @@ The specification, prompts, build scaffold and data-only conformance fixtures ar
 
 ## Current task
 
-Run the fixed standard surface and BB72 figure sweeps with the audited offline wheel.
+Finish independent acceptance audit of the installed wheel and generated figures.
 
 ## Phase ledger
 
@@ -19,7 +19,7 @@ Run the fixed standard surface and BB72 figure sweeps with the audited offline w
 | 4 | Python API, single/batch/detail paths | LOCAL_VERIFIED | [Evidence](docs/phase_results/phase_04.md) | See Git log | PUSH_BLOCKED |
 | 5 | Native qec-decoder-sim integration | LOCAL_VERIFIED | [Evidence](docs/phase_results/phase_05.md) | See Git log | PUSH_BLOCKED |
 | 6 | Correctness-preserving optimization | LOCAL_VERIFIED | [Evidence](docs/phase_results/phase_06.md) | See Git log | PUSH_BLOCKED |
-| 7 | Surface/BB72 smoke experiments and rsmf figures | NOT_STARTED | — | — | — |
+| 7 | Surface/BB72 smoke experiments and rsmf figures | LOCAL_VERIFIED | [Evidence](docs/phase_results/phase_07.md) | See Git log | PUSH_BLOCKED |
 | 8 | Independent audit and user review | NOT_STARTED | — | — | — |
 
 ## Parent-maintained handoff

@@ -321,6 +321,7 @@ def plot(summary: dict, pdf: Path):
         grid = sorted({point["p"] for points in series.values() for point in points})
         ax.xaxis.set_major_locator(ticker.FixedLocator(grid))
         ax.xaxis.set_major_formatter(ticker.FuncFormatter(lambda p, _: f"{p:g}"))
+        ax.xaxis.set_minor_formatter(ticker.NullFormatter())
         ax.set_xlim(grid[0] * 0.87, grid[-1] * 1.15)
         ax.set_xlabel(r"Physical error probability $p$")
         ax.grid(axis="y", which="major", alpha=0.23)

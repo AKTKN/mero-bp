@@ -22,14 +22,22 @@ decoders:
     parameters: {}
     metadata: [mero_bp.iterations, mero_bp.converged]
 execution:
-  cpus: 2
-  memory_limit: auto
+  cpus: 4
+  memory_limit: 1GiB
+  tuning:
+    task_shots: 16
+    decoder_microbatch_shots: 16
+    max_in_flight_tasks: 4
 storage:
   path: ../runs/bb72_figure_smoke
   format: parquet
   scratch_directory: auto
-  checkpoint_interval: auto
-  compaction: auto
+  checkpoint_interval: 1s
+  compaction: false
+  tuning:
+    writer_buffer_bytes: 1MiB
+    row_group_bytes: 64KiB
+    segment_bytes: 256KiB
   save_detectors: false
 analysis:
   metric: logical_block_survival_per_round
