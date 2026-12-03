@@ -10,6 +10,14 @@ option(MERO_BUILD_PYTHON "Build the Python extension" OFF)
 option(MERO_BUILD_TESTS "Build standalone C++ tests" ON)
 option(MERO_ENABLE_SANITIZERS "Enable address/undefined sanitizers" OFF)
 
+if(NOT MERO_ENABLE_SANITIZERS AND NOT DEFINED CMAKE_INTERPROCEDURAL_OPTIMIZATION_RELEASE)
+  include(CheckIPOSupported)
+  check_ipo_supported(RESULT MERO_IPO_SUPPORTED LANGUAGES CXX)
+  if(MERO_IPO_SUPPORTED)
+    set(CMAKE_INTERPROCEDURAL_OPTIMIZATION_RELEASE ON)
+  endif()
+endif()
+
 set(MERO_CORE_SOURCES
   cpp/src/graph.cpp
   cpp/src/parameters.cpp

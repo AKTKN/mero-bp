@@ -101,7 +101,7 @@ def build(mero_revision: str, simulator_checkout: Path, output: Path, jobs: int)
         "platform": platform.platform(),
         "libc": list(platform.libc_ver()),
         "compiler": subprocess.check_output([compiler, "--version"], text=True).splitlines()[0],
-        "cxx": "C++17, Release, strict floating point, no FMA contraction",
+        "cxx": "C++17, Release, strict floating point, IPO when supported, no FMA contraction",
         "cxxflags_environment": os.environ.get("CXXFLAGS", ""),
         "host_specific_isa_flags_added_by_mero": False,
         "wheels": {wheel.name: sha256(wheel) for wheel in sorted(output.glob("*.whl"))},
