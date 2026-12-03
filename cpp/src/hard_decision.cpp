@@ -20,10 +20,6 @@ std::uint8_t parity(const std::uint32_t* indices, std::uint64_t begin, std::uint
 
 }  // namespace
 
-std::uint8_t hard_bit(double marginal) {
-    return marginal <= 0.0;
-}
-
 void hard_decisions(const double* marginal, std::size_t length, std::uint8_t* bits) {
     for (std::size_t column = 0; column < length; ++column) {
         bits[column] = hard_bit(marginal[column]);

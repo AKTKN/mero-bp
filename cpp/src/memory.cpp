@@ -81,21 +81,33 @@ HistoryStatistics MarginalHistory::statistics(std::size_t variable) const {
             absolute_sum_[variable] * absolute_reciprocal_};
 }
 
-void MarginalHistory::record(std::uint64_t iteration, std::size_t variable, double marginal) {
-    const auto mean_index = ((iteration - 1) % parameters_.mean_window) * variables_ + variable;
+double MarginalHistory::strength(std::uint64_t iteration, std::size_t variable, double prior) const {
+    return memory_strength(iteration, prior, statistics(variable), parameters_);
+}
+
+void MarginalHistory::begin_iteration(std::uint64_t iteration) {
+    mean_base_ = ((iteration - 1) % parameters_.mean_window) * variables_;
+    absolute_base_ = mean_base_;
+    if (!absolute_ring_.empty()) {
+        absolute_base_ = ((iteration - 1) % parameters_.absolute_window) * variables_;
+    }
+    recompute_ = iteration % parameters_.recompute_interval == 0;
+}
+
+void MarginalHistory::record(std::size_t variable, double marginal) {
+    const auto mean_index = mean_base_ + variable;
     const double old_mean = mean_ring_[mean_index];
     double old_absolute = old_mean;
     mean_ring_[mean_index] = marginal;
     if (!absolute_ring_.empty()) {
-        const auto absolute_index =
-            ((iteration - 1) % parameters_.absolute_window) * variables_ + variable;
+        const auto absolute_index = absolute_base_ + variable;
         old_absolute = absolute_ring_[absolute_index];
         absolute_ring_[absolute_index] = marginal;
     }
 
     double mean = 0.0;
     double absolute = 0.0;
-    if (iteration % parameters_.recompute_interval == 0) {
+    if (recompute_) {
         const auto& retained_absolute = absolute_ring_.empty() ? mean_ring_ : absolute_ring_;
         for (std::size_t slot = 0; slot < parameters_.mean_window; ++slot) {
             mean = mean + mean_ring_[slot * variables_ + variable];

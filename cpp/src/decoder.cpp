@@ -132,11 +132,11 @@ ShotStatus Decoder::decode_shot(const std::uint8_t* syndrome, std::uint64_t shot
         const auto* edges = graph_.variable_edges().data();
         for (std::uint64_t iteration = 1; iteration <= parameters_.max_iterations; ++iteration) {
             state.offsets.begin_iteration(iteration, prior_.data(), shot_key);
+            state.history.begin_iteration(iteration);
             check_update(graph_, syndrome, state.v2c.data(), parameters_.llr_clip, state.c2v.data());
             for (std::size_t variable = 0; variable < graph_.num_variables(); ++variable) {
                 const double old_marginal = state.marginal[variable];
-                const auto gamma = memory_strength(iteration, prior_[variable],
-                                                   state.history.statistics(variable), parameters_.memory);
+                const auto gamma = state.history.strength(iteration, variable, prior_[variable]);
                 const auto degree = offsets[variable + 1] - offsets[variable];
                 double positive;
                 double negative;
@@ -145,10 +145,10 @@ ShotStatus Decoder::decode_shot(const std::uint8_t* syndrome, std::uint64_t shot
                                 state.prefix.data(), prior_[variable], old_marginal, gamma,
                                 state.offsets.value(variable), parameters_.memory.destination_history_weight,
                                 parameters_.llr_clip, state.marginal[variable], positive, negative);
-                state.history.record(iteration, variable, state.marginal[variable]);
+                state.history.record(variable, state.marginal[variable]);
+                state.hard[variable] = hard_bit(state.marginal[variable]);
                 state.offsets.record(variable, state.marginal[variable], positive, negative);
             }
-            hard_decisions(state.marginal.data(), state.marginal.size(), state.hard.data());
             completed = static_cast<std::uint32_t>(iteration);
             if (probe) {
                 probe(completed, state.marginal.data(), state.v2c.data(),

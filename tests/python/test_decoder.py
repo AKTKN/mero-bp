@@ -435,3 +435,12 @@ def test_gil_release_and_same_instance_guard(historical_data):
     parallel = [future.result() for future in concurrent(decoder, second)]
     assert [result.iterations for result in parallel] == [860, 860]
     np.testing.assert_array_equal(parallel[0].estimated_observables, parallel[1].estimated_observables)
+
+
+def test_malformed_sparse_offsets_rejected_before_sort():
+    from scipy.sparse import csr_matrix
+
+    malformed = csr_matrix(np.array([[1, 0]], dtype=np.uint8))
+    malformed.indptr[-1] = -1
+    with pytest.raises(ValueError, match="offsets"):
+        MeroBPDecoder(malformed, np.array([[1, 0]], dtype=np.uint8), [0.1, 0.2])

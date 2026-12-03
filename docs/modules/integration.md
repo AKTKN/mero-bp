@@ -16,7 +16,7 @@ The native loader uses `DecoderRequirements(decomposed=False)` and `dem_matrices
 
 ## Verification and resources
 
-`tests/integration/test_native.py` exercises the real loader, prior cost, core equivalence, malformed workspace limits, both standard minimal configurations, serial and process replay, partial resume coverage and PBS preflight. Use the pinned simulator environment and run `python -m pytest -q tests/integration/test_native.py` from the repository root.
+`tests/integration/test_native.py` exercises the real loader, prior cost, core equivalence, malformed workspace limits, both standard minimal configurations, serial and process replay, partial resume coverage and PBS preflight. It also checks both native admission limits under a slow sink, a worker crash and retry, coordinator death around durable publication, CLI SIGTERM drain, writer exclusion and native compaction. `tests/integration/test_analyze.py` compares metric functions to the pinned upstream analyzer and exercises coverage and count reduction over actual native replicas. Run both with `python -m pytest -q tests/integration` in the pinned environment from the repository root.
 
 ## Implementation record
 

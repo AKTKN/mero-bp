@@ -83,9 +83,20 @@ def _csr_matrix(matrix, name):
         raise TypeError(f"{name} must be a NumPy array or SciPy CSR/CSC sparse matrix")
     _check_shape(matrix.shape, name)
 
-    if matrix.indptr.dtype.kind != "i" or matrix.indices.dtype.kind != "i":
+    pointers, indices, data = matrix.indptr, matrix.indices, matrix.data
+    major = matrix.shape[0] if matrix.format == "csr" else matrix.shape[1]
+    minor = matrix.shape[1] if matrix.format == "csr" else matrix.shape[0]
+    if pointers.dtype.kind != "i" or indices.dtype.kind != "i":
         raise TypeError(f"{name} sparse indices and offsets must be signed integer arrays")
-    _binary(matrix.data, name)
+    if pointers.shape != (major + 1,) or indices.ndim != 1 or data.shape != indices.shape:
+        raise ValueError(f"{name} has inconsistent CSR/CSC buffer shapes")
+    entries = int(pointers[-1])
+    if pointers[0] != 0 or not 0 <= entries <= indices.size or np.any(pointers[1:] < pointers[:-1]):
+        raise ValueError(f"{name} has invalid CSR/CSC offsets")
+    live_indices = indices[:entries]
+    if np.any(live_indices < 0) or np.any(live_indices >= minor):
+        raise ValueError(f"{name} has out-of-range CSR/CSC indices")
+    _binary(data[:entries], name)
     working = matrix.copy()
     working.check_format(full_check=True)
     working.has_sorted_indices = False

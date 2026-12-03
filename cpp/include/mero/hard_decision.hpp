@@ -7,7 +7,9 @@ namespace mero {
 
 class Graph;
 
-std::uint8_t hard_bit(double marginal);
+constexpr std::uint8_t hard_bit(double marginal) noexcept {
+    return marginal <= 0.0;
+}
 void hard_decisions(const double* marginal, std::size_t length, std::uint8_t* bits);
 double correction_weight(const double* prior, const std::uint8_t* bits, std::size_t length);
 std::size_t packed_width(std::size_t bits);

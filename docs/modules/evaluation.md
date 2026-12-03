@@ -1,25 +1,7 @@
-# Smoke analysis and figures
+# Streaming evaluation and smoke figures
 
-Status: planned; update with actual symbols and tests during implementation.
+`python -m mero_bp.benchmark.analyze RUN ...` uses the pinned native lazy reader and the native endpoint mismatch counts. It processes one committed batch at a time, adding Python integer shot, error, convergence, per-observable and iteration statistics. Both converged and unconverged rows contribute to the endpoint denominator. Native summaries and generation are checked against the streamed results. Duplicate run paths, sample/case coverage and campaign replica indices are rejected before pooling those rows.
 
-## Files and ownership
+The analyzer recognizes the standard rotated surface and Gong BB72 Z-memory configurations. Surface data use the parity transform, and BB72 data use block survival across all twelve observables. Both transform two-sided exact 95% Clopper–Pearson bounds. Zero-error points use the transformed upper bound with a limit glyph.
 
-python/mero_bp/benchmark/run.py and analysis.py with thin scripts/run_smoke.py and scripts/analyze_smoke.py entry points planned in Phases5/7. Parent assigns file ownership before concurrent edits.
-
-## Interface
-
-Native ExperimentSpec/run/open_run; lazy committed batches; compact aggregate CSV/JSON; rsmf vector PDF and rasterized PNG.
-
-## Invariants
-
-Reuse native sampler/runtime/storage. Separate endpoint mismatch from MERO convergence. Preserve surface parity and BB block-survival per-round transforms with exact binomial intervals and zero-event limits.
-
-## Verification and resources
-
-Counts/range completeness, synthetic metric/CI tests, upstream convention cross-check, native data hashes and actual visual inspection. Stream batches; retain no full marginal/message trajectories.
-
-## Implementation record
-
-Record actual public symbols, buffers/lifetimes, executed test names and the relevant docs/phase_results record here. Add measured performance changes only after the corresponding parity tests pass.
-
-Cluster analysis retains batch-local arrays and fixed counts/histograms, reads the MERO convergence namespace and rejects duplicate replica coverage. Do not copy all-shot truth/seen arrays from older examples. See modules/cluster.md and cluster_execution.md.
+The output JSON includes compact sufficient counts, native sample and case identities, physical settings, model and artifact hashes, and run generations. A CSV holds the point-level aggregates. Ragged all-shot arrays do not enter the analyzer. `--plot-only` uses saved JSON and calls rsmf and pdftocairo. See [normalization and rendering](../smoke_and_evaluation.md).

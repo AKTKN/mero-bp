@@ -22,7 +22,13 @@ public:
     static std::size_t planned_bytes(std::size_t variables, const MemoryParameters& parameters);
     void reset(const double* prior);
     HistoryStatistics statistics(std::size_t variable) const;
-    void record(std::uint64_t iteration, std::size_t variable, double marginal);
+    double strength(std::uint64_t iteration, std::size_t variable, double prior) const;
+    void begin_iteration(std::uint64_t iteration);
+    void record(std::size_t variable, double marginal);
+    void record(std::uint64_t iteration, std::size_t variable, double marginal) {
+        begin_iteration(iteration);
+        record(variable, marginal);
+    }
 
     const std::vector<double>& mean_ring() const { return mean_ring_; }
     const std::vector<double>& absolute_ring() const { return absolute_ring_; }
@@ -36,6 +42,9 @@ private:
     MemoryParameters parameters_;
     double mean_reciprocal_;
     double absolute_reciprocal_;
+    std::size_t mean_base_ = 0;
+    std::size_t absolute_base_ = 0;
+    bool recompute_ = false;
     std::vector<double> mean_ring_;
     std::vector<double> absolute_ring_;
     std::vector<double> mean_sum_;
