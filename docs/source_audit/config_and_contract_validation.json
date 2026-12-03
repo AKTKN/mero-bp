@@ -1,0 +1,408 @@
+{
+  "selected_branch": "main",
+  "selected_commit": "ab548e71034f02f7458d0dd035e20768a6c8b319",
+  "module_origin": "/workspace/scratch/e567e529b51f/research_qec_sim/repo_main_20261204/src/qec_decoder_sim/benchmark",
+  "versions": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "stim": "1.16.0"
+  },
+  "result": "passed",
+  "performed": [
+    "All four setup YAMLs parsed using pinned main ExperimentSpec",
+    "Highest-p native surface and BB72 circuit generation, raw-only strict DEM extraction and prior-domain checks",
+    "Supported execution/storage tuning keys parsed; science identity unchanged",
+    "MERO-shaped native descriptor, schema, owned immutable arrays and pickle round-trip validated",
+    "Confirmed native statistics convergence key limitation with controlled two-row endpoint",
+    "Native sampler 513-shot test across three blocks: cache/order invariant, bounded cache, final partial block"
+  ],
+  "not_performed": [
+    "MERO factory import or compilation",
+    "MERO decode",
+    "Native preflight or benchmark run",
+    "Figure rendering",
+    "Cluster memory or I/O load tests"
+  ],
+  "configs": [
+    {
+      "file": "configs/smoke_bb72.yaml",
+      "sha256": "f3b80fcded2840df2d874bf1cd8c2c88f15e13dd3d64f98eed5b039d7b90f842",
+      "schema_version": 2,
+      "generator": "builtin.gong_bb_memory",
+      "physical_points": 4,
+      "decoder_view_cases": 1,
+      "total_decoder_rows": 4096,
+      "shots_per_point": 1024,
+      "sampling": {
+        "shots_per_point": 1024,
+        "root_seed": 20261203,
+        "backend": "dem",
+        "block_size": 256,
+        "seed_scheme_version": 1
+      },
+      "cases": [
+        {
+          "id": "mero_bp:z_only",
+          "decoder": "mero_bp",
+          "adapter": "mero_bp.integrations.qec_decoder_sim:create_decoder",
+          "mode": "z_only",
+          "parameters": {},
+          "metadata": [
+            "mero_bp.iterations",
+            "mero_bp.converged"
+          ]
+        }
+      ],
+      "declared_analysis": {
+        "metric": "logical_block_survival_per_round",
+        "confidence_level": 0.95,
+        "interval": "clopper_pearson"
+      },
+      "checked_highest_p_models": [
+        {
+          "p": 0.005,
+          "distance": 6,
+          "rounds": 6,
+          "mode": "z_only",
+          "H_shape": [
+            252,
+            2592
+          ],
+          "O_shape": [
+            12,
+            2592
+          ],
+          "edges": 8856,
+          "observable_edges": 5358,
+          "prior_min": 0.0013351158677136182,
+          "prior_max": 0.017749056742400383,
+          "model_hash": "4f1258bfbc2843b1a5f59d2f8d8aad0a9e6dcfef5c6118ee9b0eece74ed6557d",
+          "raw_only": true
+        }
+      ]
+    },
+    {
+      "file": "configs/smoke_bb72_minimal.yaml",
+      "sha256": "d0dedd39deaedbeb83e266c3d533b7a76e21a30df63cfa6c7bd23179f58fd486",
+      "schema_version": 2,
+      "generator": "builtin.gong_bb_memory",
+      "physical_points": 2,
+      "decoder_view_cases": 2,
+      "total_decoder_rows": 128,
+      "shots_per_point": 32,
+      "sampling": {
+        "shots_per_point": 32,
+        "root_seed": 20261203,
+        "backend": "dem",
+        "block_size": 256,
+        "seed_scheme_version": 1
+      },
+      "cases": [
+        {
+          "id": "mero_bp:xyz",
+          "decoder": "mero_bp",
+          "adapter": "mero_bp.integrations.qec_decoder_sim:create_decoder",
+          "mode": "xyz",
+          "parameters": {},
+          "metadata": [
+            "mero_bp.iterations",
+            "mero_bp.converged"
+          ]
+        },
+        {
+          "id": "mero_bp:z_only",
+          "decoder": "mero_bp",
+          "adapter": "mero_bp.integrations.qec_decoder_sim:create_decoder",
+          "mode": "z_only",
+          "parameters": {},
+          "metadata": [
+            "mero_bp.iterations",
+            "mero_bp.converged"
+          ]
+        }
+      ],
+      "declared_analysis": {
+        "metric": "logical_block_survival_per_round",
+        "confidence_level": 0.95,
+        "interval": "clopper_pearson"
+      },
+      "checked_highest_p_models": [
+        {
+          "p": 0.003,
+          "distance": 6,
+          "rounds": 6,
+          "mode": "xyz",
+          "H_shape": [
+            432,
+            16164
+          ],
+          "O_shape": [
+            12,
+            16164
+          ],
+          "edges": 91116,
+          "observable_edges": 30863,
+          "prior_min": 0.00020028056129117733,
+          "prior_max": 0.009531817638968168,
+          "model_hash": "e4dcf3df10b51370444981ba6e18fd590d69ab7f48c4389e5979bfd0807c97d0",
+          "raw_only": true
+        },
+        {
+          "p": 0.003,
+          "distance": 6,
+          "rounds": 6,
+          "mode": "z_only",
+          "H_shape": [
+            252,
+            2592
+          ],
+          "O_shape": [
+            12,
+            2592
+          ],
+          "edges": 8856,
+          "observable_edges": 5358,
+          "prior_min": 0.0008006410260524976,
+          "prior_max": 0.010709412755021231,
+          "model_hash": "d2c85c5bfe334dd764fc4371aa3fcc1a91302ecabd59e846370765c606e2c4dc",
+          "raw_only": true
+        }
+      ]
+    },
+    {
+      "file": "configs/smoke_surface.yaml",
+      "sha256": "92b1eaabe964268b148bd1796af9db5ae89808f765930a1817e810bee2145f63",
+      "schema_version": 1,
+      "generator": "stim.surface_code.rotated_memory_z",
+      "physical_points": 8,
+      "decoder_view_cases": 1,
+      "total_decoder_rows": 8192,
+      "shots_per_point": 1024,
+      "sampling": {
+        "shots_per_point": 1024,
+        "root_seed": 20261203,
+        "backend": "dem",
+        "block_size": 256,
+        "seed_scheme_version": 1
+      },
+      "cases": [
+        {
+          "id": "mero_bp:z_only",
+          "decoder": "mero_bp",
+          "adapter": "mero_bp.integrations.qec_decoder_sim:create_decoder",
+          "mode": "z_only",
+          "parameters": {},
+          "metadata": [
+            "mero_bp.iterations",
+            "mero_bp.converged"
+          ]
+        }
+      ],
+      "declared_analysis": null,
+      "checked_highest_p_models": [
+        {
+          "p": 0.005,
+          "distance": 3,
+          "rounds": 3,
+          "mode": "z_only",
+          "H_shape": [
+            16,
+            55
+          ],
+          "O_shape": [
+            1,
+            55
+          ],
+          "edges": 94,
+          "observable_edges": 8,
+          "prior_min": 0.0026666666666667954,
+          "prior_max": 0.02415763594391253,
+          "model_hash": "fe572f660d87d173fad49f7c1a194666a72b3878e229bdea5e188aacbfbf41fa",
+          "raw_only": true
+        },
+        {
+          "p": 0.005,
+          "distance": 5,
+          "rounds": 5,
+          "mode": "z_only",
+          "H_shape": [
+            72,
+            301
+          ],
+          "O_shape": [
+            1,
+            301
+          ],
+          "edges": 566,
+          "observable_edges": 18,
+          "prior_min": 0.0026666666666667954,
+          "prior_max": 0.025428245325475822,
+          "model_hash": "e3093d0c853f81e6fc7544366d95268ebb6c02b5d5387710c810fa4ae2b0e04a",
+          "raw_only": true
+        }
+      ]
+    },
+    {
+      "file": "configs/smoke_surface_minimal.yaml",
+      "sha256": "b539f3c891ba07d0af0592d4f4b6ebf2f4c54dcce952a3107987b1a3e0c0d013",
+      "schema_version": 1,
+      "generator": "stim.surface_code.rotated_memory_z",
+      "physical_points": 2,
+      "decoder_view_cases": 2,
+      "total_decoder_rows": 128,
+      "shots_per_point": 32,
+      "sampling": {
+        "shots_per_point": 32,
+        "root_seed": 20261203,
+        "backend": "dem",
+        "block_size": 256,
+        "seed_scheme_version": 1
+      },
+      "cases": [
+        {
+          "id": "mero_bp:xyz",
+          "decoder": "mero_bp",
+          "adapter": "mero_bp.integrations.qec_decoder_sim:create_decoder",
+          "mode": "xyz",
+          "parameters": {},
+          "metadata": [
+            "mero_bp.iterations",
+            "mero_bp.converged"
+          ]
+        },
+        {
+          "id": "mero_bp:z_only",
+          "decoder": "mero_bp",
+          "adapter": "mero_bp.integrations.qec_decoder_sim:create_decoder",
+          "mode": "z_only",
+          "parameters": {},
+          "metadata": [
+            "mero_bp.iterations",
+            "mero_bp.converged"
+          ]
+        }
+      ],
+      "declared_analysis": null,
+      "checked_highest_p_models": [
+        {
+          "p": 0.003,
+          "distance": 3,
+          "rounds": 3,
+          "mode": "xyz",
+          "H_shape": [
+            24,
+            219
+          ],
+          "O_shape": [
+            1,
+            219
+          ],
+          "edges": 564,
+          "observable_edges": 35,
+          "prior_min": 0.00020028056129117733,
+          "prior_max": 0.016169915755158405,
+          "model_hash": "25eb97e199466db8a5134d7aa0016c0ee77befb51da10a153e065ba978e857fd",
+          "raw_only": true
+        },
+        {
+          "p": 0.003,
+          "distance": 3,
+          "rounds": 3,
+          "mode": "z_only",
+          "H_shape": [
+            16,
+            55
+          ],
+          "O_shape": [
+            1,
+            55
+          ],
+          "edges": 94,
+          "observable_edges": 8,
+          "prior_min": 0.0015999999999997982,
+          "prior_max": 0.01461590880358505,
+          "model_hash": "e7895e93d05d94bf6a4e845d663e0f36dc2d115631ac9313680f821ac073c087",
+          "raw_only": true
+        }
+      ]
+    }
+  ],
+  "config_tuning_parse": {
+    "result": "passed",
+    "science_id_unchanged": true,
+    "execution": {
+      "cpus": 2,
+      "memory_limit": 2147483648,
+      "tuning": {
+        "task_shots": 256,
+        "decoder_microbatch_shots": 16,
+        "max_in_flight_tasks": 2
+      }
+    },
+    "storage": {
+      "format": "parquet",
+      "checkpoint_interval": 600.0,
+      "compaction": false,
+      "save_detectors": false,
+      "tuning": {
+        "row_group_bytes": 4194304,
+        "segment_bytes": 134217728,
+        "writer_buffer_bytes": 33554432
+      }
+    }
+  },
+  "native_result_contract": {
+    "result": "passed",
+    "descriptor": {
+      "correction_weight": {
+        "formula": "prior_log_odds_sum",
+        "variable_domain": "dem_mechanism",
+        "probability_source": "raw_dem",
+        "model_hash": "audit-weight-hash",
+        "log_base": "e"
+      },
+      "metadata_schema": {
+        "fields": [
+          {
+            "name": "mero_bp.iterations",
+            "dtype": "uint32",
+            "trailing_shape": [],
+            "description": "",
+            "unit": null
+          },
+          {
+            "name": "mero_bp.converged",
+            "dtype": "bool",
+            "trailing_shape": [],
+            "description": "",
+            "unit": null
+          }
+        ],
+        "version": 1
+      },
+      "dem_kind": "raw",
+      "batch_invariant": true
+    },
+    "owned_immutable_pickle_arrays": true,
+    "nonconverged_native_summary": null,
+    "nonconverged_mero_metadata": 1,
+    "explanation": "Native count_batch only recognizes relay_bp.converged; MERO analyzer must use mero_bp.converged."
+  },
+  "sampling_contract": {
+    "result": "passed",
+    "block_size": 256,
+    "shots": 513,
+    "order_and_cache_invariant": true,
+    "last_block_count": 1,
+    "cached_bytes": 514,
+    "cache_limit": 1024,
+    "native_shot_id_domain": "nonnegative signed int64; IDs are not decoder arguments"
+  },
+  "strict_dem_options": {
+    "ignore_decomposition_failures": false,
+    "approximate_disjoint_errors": false,
+    "allow_gauge_detectors": false,
+    "flatten_loops": false
+  }
+}

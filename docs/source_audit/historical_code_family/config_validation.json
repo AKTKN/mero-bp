@@ -1,0 +1,98 @@
+{
+  "commit": "81672c938bb7dc2c7fd3cfa9223eb44c83d3a3ae",
+  "branch": "feat/code-family-extension",
+  "module_origin": "/workspace/scratch/e567e529b51f/research_qec_sim/repo_code_family/src/qec_decoder_sim/benchmark/__init__.py",
+  "stim_version": "1.16.0",
+  "performed": [
+    "native config parsing",
+    "native provider circuit construction",
+    "strict raw-only model preparation",
+    "native sparse DEM conversion"
+  ],
+  "not_performed": [
+    "MERO decode",
+    "simulation"
+  ],
+  "fixtures": [
+    {
+      "config": "surface_minimal.yaml",
+      "num_points": 2,
+      "num_cases": 2,
+      "generator": "stim.surface_code.rotated_memory_z",
+      "rounds": 3,
+      "num_circuit_qubit_ids": 26,
+      "views": {
+        "xyz": {
+          "H": [
+            24,
+            219
+          ],
+          "O": [
+            1,
+            219
+          ],
+          "E": 564,
+          "pmin": 6.669779853440971e-05,
+          "pmax": 0.005440965990232126,
+          "model_hash": "b862f8cefc38d94b5859904c1eb577557f6f9f1b145563039d94b2f4d12d9e20",
+          "decomposed_dem": false
+        },
+        "z_only": {
+          "H": [
+            16,
+            55
+          ],
+          "O": [
+            1,
+            55
+          ],
+          "E": 94,
+          "pmin": 0.0005333333333331479,
+          "pmax": 0.004912784898310882,
+          "model_hash": "4d62c2d1995f8ccebc8b085901de5453e0ce1194a7e18ab3087088e8e4c8d036",
+          "decomposed_dem": false
+        }
+      }
+    },
+    {
+      "config": "bb72_minimal.yaml",
+      "num_points": 2,
+      "num_cases": 2,
+      "generator": "builtin.gong_bb_memory",
+      "rounds": 6,
+      "num_circuit_qubit_ids": 144,
+      "views": {
+        "xyz": {
+          "H": [
+            432,
+            16164
+          ],
+          "O": [
+            12,
+            16164
+          ],
+          "E": 91116,
+          "pmin": 6.669779853440971e-05,
+          "pmax": 0.0031924080676407063,
+          "model_hash": "a6cf69126a5e1a97efd6fbaa61319e9a666faca13dc3f9517eaab14e27016c14",
+          "decomposed_dem": false
+        },
+        "z_only": {
+          "H": [
+            252,
+            2592
+          ],
+          "O": [
+            12,
+            2592
+          ],
+          "E": 8856,
+          "pmin": 0.0002667378157289138,
+          "pmax": 0.003589907157562763,
+          "model_hash": "240ecd7041d012c197aed8242c064feb2f8f30a690daa97cbd3a48ce8925b9a0",
+          "decomposed_dem": false
+        }
+      }
+    }
+  ]
+}

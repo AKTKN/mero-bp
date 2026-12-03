@@ -1,0 +1,92 @@
+{
+  "previous_branch": "feat/code-family-extension",
+  "previous_commit": "81672c938bb7dc2c7fd3cfa9223eb44c83d3a3ae",
+  "selected_branch": "main",
+  "selected_commit": "ab548e71034f02f7458d0dd035e20768a6c8b319",
+  "unchanged_audited_files": [
+    "src/qec_decoder_sim/benchmark/__init__.py",
+    "src/qec_decoder_sim/benchmark/models.py",
+    "src/qec_decoder_sim/benchmark/dem.py",
+    "src/qec_decoder_sim/benchmark/providers/stim_surface.py",
+    "src/qec_decoder_sim/benchmark/providers/gong_bb.py",
+    "src/qec_decoder_sim/benchmark/sampling.py",
+    "src/qec_decoder_sim/benchmark/serial.py",
+    "src/qec_decoder_sim/benchmark/statistics.py",
+    "src/qec_decoder_sim/benchmark/storage/codec.py",
+    "examples/surface_memory_z/external_client.py",
+    "examples/relay_color/external_client.py",
+    "examples/surface_memory_z/small.yaml",
+    "examples/bb_memory_z/baseline_10k.yaml",
+    "examples/surface_memory_z/analyze.py",
+    "examples/code_family/analyze.py",
+    "tests/benchmark/test_dem.py",
+    "tests/benchmark/test_adapters.py",
+    "tests/benchmark/test_models.py",
+    "requirements/benchmark-baseline.txt",
+    "src/qec_decoder_sim/benchmark/storage/coordinator.py"
+  ],
+  "changed_audited_files": [
+    {
+      "path": "README.md",
+      "kind": "modified"
+    },
+    {
+      "path": "pyproject.toml",
+      "kind": "modified"
+    },
+    {
+      "path": "src/qec_decoder_sim/benchmark/adapters/__init__.py",
+      "kind": "modified"
+    },
+    {
+      "path": "src/qec_decoder_sim/benchmark/config.py",
+      "kind": "modified"
+    },
+    {
+      "path": "src/qec_decoder_sim/benchmark/prepare.py",
+      "kind": "modified"
+    },
+    {
+      "path": "src/qec_decoder_sim/benchmark/providers/__init__.py",
+      "kind": "modified"
+    },
+    {
+      "path": "src/qec_decoder_sim/benchmark/api.py",
+      "kind": "modified"
+    },
+    {
+      "path": "src/qec_decoder_sim/benchmark/adapters/relay.py",
+      "kind": "modified"
+    },
+    {
+      "path": "src/qec_decoder_sim/benchmark/runtime/workers.py",
+      "kind": "modified"
+    },
+    {
+      "path": "src/qec_decoder_sim/benchmark/runtime/resources.py",
+      "kind": "modified"
+    },
+    {
+      "path": "src/qec_decoder_sim/benchmark/__main__.py",
+      "kind": "modified"
+    },
+    {
+      "path": "src/qec_decoder_sim/benchmark/deployment.py",
+      "kind": "added"
+    },
+    {
+      "path": "src/qec_decoder_sim/benchmark/runtime/pbs.py",
+      "kind": "added"
+    },
+    {
+      "path": "src/qec_decoder_sim/benchmark/runtime/scratch.py",
+      "kind": "added"
+    },
+    {
+      "path": "src/qec_decoder_sim/benchmark/runtime/observations.py",
+      "kind": "added"
+    }
+  ],
+  "removed_audited_files": [],
+  "changed_benchmark_file_count": 20
+}

@@ -1,0 +1,17 @@
+{
+  "result": "passed",
+  "scope": "Independent recheck of concrete review fixes, no simulation",
+  "source_hashes": {
+    "plan_cluster": "4f5f51454e0229fe9955ef19b1ff55e117ea9c7d8575187782eb601ea14e3707",
+    "make_cluster_configs": "a714d02ae294e420777d5c727d1c6b23fe47e6fb66cf82b808b2727860602e68"
+  },
+  "checks": [
+    "Boolean resource schema version rejected",
+    "Unknown native template field rejected before output directory creation",
+    "Duplicate scientific YAML p_values rejected before output directory creation",
+    "Global replica index10 creates indices10/11 with expected deterministic independent seeds",
+    "Generated 257+256 shot configs parse natively and preserve total513",
+    "No durable run directory created"
+  ],
+  "open_findings": []
+}

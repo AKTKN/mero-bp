@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "max_iterations": 18060,
+  "llr_clip": 128.0,
+  "memory": {
+    "warmup_iterations": 2,
+    "mean_window": 8,
+    "absolute_window": 8,
+    "recompute_interval": 8,
+    "prior_coefficient": 0.2,
+    "oscillation_coefficient": 0.8,
+    "destination_history_weight": 0.5
+  },
+  "offset": {
+    "enabled": true,
+    "first_iteration": 61,
+    "period": 6,
+    "window": 6,
+    "phases": [
+      {
+        "through_iteration": 780,
+        "threshold": 1.4,
+        "positive_probability": 0.196,
+        "positive_scale": 0.5,
+        "negative_scale": 0.392
+      },
+      {
+        "through_iteration": 6060,
+        "threshold": 1.4,
+        "positive_probability": 0.118,
+        "positive_scale": 0.5,
+        "negative_scale": 0.56
+      },
+      {
+        "through_iteration": null,
+        "threshold": 2.1755,
+        "positive_probability": 0.1396,
+        "positive_scale": 0.2,
+        "negative_scale": 1.75
+      }
+    ]
+  },
+  "rng_seed": 2026120101
+}

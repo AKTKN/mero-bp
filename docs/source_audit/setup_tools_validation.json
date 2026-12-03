@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-04",
+  "scope": "setup utility tests; no MERO numerical implementation",
+  "status": "passed",
+  "passed": 12,
+  "skipped": 0,
+  "command": "PYTHONPATH=<pinned-qec-decoder-sim>/src python -m unittest discover -s tests/setup -v",
+  "exit_code": 0,
+  "output": "test_compressed_disk_measurement_does_not_reduce_writer_memory (test_cluster_tools.BudgetTests.test_compressed_disk_measurement_does_not_reduce_writer_memory) ... ok\ntest_exact_native_transport_and_writer_width (test_cluster_tools.BudgetTests.test_exact_native_transport_and_writer_width) ... ok\ntest_invalid_shapes_types_and_units (test_cluster_tools.BudgetTests.test_invalid_shapes_types_and_units) ... ok\ntest_memory_writer_and_disk_rejection (test_cluster_tools.BudgetTests.test_memory_writer_and_disk_rejection) ... ok\ntest_native_byte_admission_may_reduce_count (test_cluster_tools.BudgetTests.test_native_byte_admission_may_reduce_count) ... ok\ntest_total_shots_change_disk_not_resident_workspace (test_cluster_tools.BudgetTests.test_total_shots_change_disk_not_resident_workspace) ... ok\ntest_unmeasured_example_cannot_approve_production (test_cluster_tools.BudgetTests.test_unmeasured_example_cannot_approve_production) ... ok\ntest_independent_partial_replicas_and_continuation (test_cluster_tools.NativeConfigTests.test_independent_partial_replicas_and_continuation) ... ok\ntest_native_invalid_template_rejected_before_writes (test_cluster_tools.NativeConfigTests.test_native_invalid_template_rejected_before_writes) ... ok\ntest_replica_overflow_and_existing_durable_path (test_cluster_tools.NativeConfigTests.test_replica_overflow_and_existing_durable_path) ... ok\ntest_stable_distinct_indices (test_cluster_tools.SeedTests.test_stable_distinct_indices) ... ok\ntest_unsigned_domain (test_cluster_tools.SeedTests.test_unsigned_domain) ... ok\n\n----------------------------------------------------------------------\nRan 12 tests in 0.413s\n\nOK\n",
+  "upstream_commit": "ab548e71034f02f7458d0dd035e20768a6c8b319",
+  "source_hashes": {
+    "scripts/plan_cluster.py": "a887e265bb688ea8a4c7e2c41d8702a75a2b53aa2ea8a168b7d6661c3671c95d",
+    "scripts/make_cluster_configs.py": "a714d02ae294e420777d5c727d1c6b23fe47e6fb66cf82b808b2727860602e68",
+    "tests/setup/test_cluster_tools.py": "2bf0547e478be45c4e3eec8cc18912571e6fae671c5bc99f515478cf7210aa1d"
+  },
+  "independent_review_resolved": [
+    "Writer admission bound added independently of result transport bound",
+    "Global replica continuation index and pooling duplicate identity rule added",
+    "Native YAML duplicate/unknown-key checks run before generating output",
+    "Measured disk bytes/row separated from uncompressed native writer row bytes",
+    "Preallocation native cap and explicit runtime-only adapter transport documented"
+  ]
+}

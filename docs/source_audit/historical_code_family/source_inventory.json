@@ -1,0 +1,183 @@
+{
+  "repository": "https://github.com/AKTKN/qec-decoder-sim.git",
+  "branch": "feat/code-family-extension",
+  "commit": "81672c938bb7dc2c7fd3cfa9223eb44c83d3a3ae",
+  "inspection_date": "2026-12-03",
+  "selection_status": "explicitly selected by user; branch tip rechecked",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 5762,
+      "sha256": "28b5c829db4edf2960ee94534f4baf650a7e11f5173ccf0c95d2e5e631eb3212",
+      "source_url": "https://github.com/AKTKN/qec-decoder-sim/blob/81672c938bb7dc2c7fd3cfa9223eb44c83d3a3ae/README.md"
+    },
+    {
+      "path": "pyproject.toml",
+      "bytes": 1280,
+      "sha256": "b39b64888a06b6986d4f63ce7f07128eea47cbabd11a3d2fbd2bc96c2c69e101",
+      "source_url": "https://github.com/AKTKN/qec-decoder-sim/blob/81672c938bb7dc2c7fd3cfa9223eb44c83d3a3ae/pyproject.toml"
+    },
+    {
+      "path": "src/qec_decoder_sim/benchmark/__init__.py",
+      "bytes": 1580,
+      "sha256": "f69d3d5fd51c60b827134c64b7a8703c74cb92f4e33f19623b7636e820c15e15",
+      "source_url": "https://github.com/AKTKN/qec-decoder-sim/blob/81672c938bb7dc2c7fd3cfa9223eb44c83d3a3ae/src/qec_decoder_sim/benchmark/__init__.py"
+    },
+    {
+      "path": "src/qec_decoder_sim/benchmark/adapters/__init__.py",
+      "bytes": 4513,
+      "sha256": "c54eb630ac3e3233f0f4700694476cdd96680b3703f0ee92be6e553c4323758f",
+      "source_url": "https://github.com/AKTKN/qec-decoder-sim/blob/81672c938bb7dc2c7fd3cfa9223eb44c83d3a3ae/src/qec_decoder_sim/benchmark/adapters/__init__.py"
+    },
+    {
+      "path": "src/qec_decoder_sim/benchmark/models.py",
+      "bytes": 16821,
+      "sha256": "a3ba82d966a9980e0ea54adafcdb381d08dbe9e3c6ef85c548c43c5f6e4e8d05",
+      "source_url": "https://github.com/AKTKN/qec-decoder-sim/blob/81672c938bb7dc2c7fd3cfa9223eb44c83d3a3ae/src/qec_decoder_sim/benchmark/models.py"
+    },
+    {
+      "path": "src/qec_decoder_sim/benchmark/config.py",
+      "bytes": 31472,
+      "sha256": "66d9da306de587382c6ba3ea4a337c549a44ca0701f0f790880ea0fbbeb85041",
+      "source_url": "https://github.com/AKTKN/qec-decoder-sim/blob/81672c938bb7dc2c7fd3cfa9223eb44c83d3a3ae/src/qec_decoder_sim/benchmark/config.py"
+    },
+    {
+      "path": "src/qec_decoder_sim/benchmark/dem.py",
+      "bytes": 3085,
+      "sha256": "964f1054d476913b69f999ce2dff15fe1621438ab9f546b81dcf4393600e3561",
+      "source_url": "https://github.com/AKTKN/qec-decoder-sim/blob/81672c938bb7dc2c7fd3cfa9223eb44c83d3a3ae/src/qec_decoder_sim/benchmark/dem.py"
+    },
+    {
+      "path": "src/qec_decoder_sim/benchmark/prepare.py",
+      "bytes": 10197,
+      "sha256": "0711e0f75c76e4b5382f311077af17f893f14c00bc33a46f1481db93ded806cc",
+      "source_url": "https://github.com/AKTKN/qec-decoder-sim/blob/81672c938bb7dc2c7fd3cfa9223eb44c83d3a3ae/src/qec_decoder_sim/benchmark/prepare.py"
+    },
+    {
+      "path": "src/qec_decoder_sim/benchmark/providers/__init__.py",
+      "bytes": 4736,
+      "sha256": "faab5a151ef162a5190de325c9706bbd09a9b310c6342224ec0355ac58628ac7",
+      "source_url": "https://github.com/AKTKN/qec-decoder-sim/blob/81672c938bb7dc2c7fd3cfa9223eb44c83d3a3ae/src/qec_decoder_sim/benchmark/providers/__init__.py"
+    },
+    {
+      "path": "src/qec_decoder_sim/benchmark/providers/stim_surface.py",
+      "bytes": 2684,
+      "sha256": "d7a7552528ba0b2b5df67dd685e04a8edcfdc4882c589af5854967172589fe46",
+      "source_url": "https://github.com/AKTKN/qec-decoder-sim/blob/81672c938bb7dc2c7fd3cfa9223eb44c83d3a3ae/src/qec_decoder_sim/benchmark/providers/stim_surface.py"
+    },
+    {
+      "path": "src/qec_decoder_sim/benchmark/providers/gong_bb.py",
+      "bytes": 4311,
+      "sha256": "2abfabf0f58621dad3f72e8abb5d558a7b54bf1dbc5726339134f0bfd84e563e",
+      "source_url": "https://github.com/AKTKN/qec-decoder-sim/blob/81672c938bb7dc2c7fd3cfa9223eb44c83d3a3ae/src/qec_decoder_sim/benchmark/providers/gong_bb.py"
+    },
+    {
+      "path": "src/qec_decoder_sim/benchmark/sampling.py",
+      "bytes": 4320,
+      "sha256": "b62101a84beeb8f7cec485c5dc51cd3170408585a61dbfac682b7f02a9dc0066",
+      "source_url": "https://github.com/AKTKN/qec-decoder-sim/blob/81672c938bb7dc2c7fd3cfa9223eb44c83d3a3ae/src/qec_decoder_sim/benchmark/sampling.py"
+    },
+    {
+      "path": "src/qec_decoder_sim/benchmark/serial.py",
+      "bytes": 7352,
+      "sha256": "31c9c3a9d4af64dd71a2ed063fe3ee775760784e27dd33f5b0e723f3cf52b633",
+      "source_url": "https://github.com/AKTKN/qec-decoder-sim/blob/81672c938bb7dc2c7fd3cfa9223eb44c83d3a3ae/src/qec_decoder_sim/benchmark/serial.py"
+    },
+    {
+      "path": "src/qec_decoder_sim/benchmark/api.py",
+      "bytes": 23397,
+      "sha256": "493ae3fbce773f2399df9216de34a41e91a4ce42d849f6ec99ae04184037fa0b",
+      "source_url": "https://github.com/AKTKN/qec-decoder-sim/blob/81672c938bb7dc2c7fd3cfa9223eb44c83d3a3ae/src/qec_decoder_sim/benchmark/api.py"
+    },
+    {
+      "path": "src/qec_decoder_sim/benchmark/statistics.py",
+      "bytes": 2386,
+      "sha256": "2801f457c46e54291bb38c3e06f8058a556175b212a6d1217142eed39eac8b7c",
+      "source_url": "https://github.com/AKTKN/qec-decoder-sim/blob/81672c938bb7dc2c7fd3cfa9223eb44c83d3a3ae/src/qec_decoder_sim/benchmark/statistics.py"
+    },
+    {
+      "path": "src/qec_decoder_sim/benchmark/adapters/relay.py",
+      "bytes": 6282,
+      "sha256": "51d2d268f4a911d738ee6bab76925c98e2ee498e89fd40b8ceb1b2504faa8694",
+      "source_url": "https://github.com/AKTKN/qec-decoder-sim/blob/81672c938bb7dc2c7fd3cfa9223eb44c83d3a3ae/src/qec_decoder_sim/benchmark/adapters/relay.py"
+    },
+    {
+      "path": "src/qec_decoder_sim/benchmark/runtime/workers.py",
+      "bytes": 14052,
+      "sha256": "dff1ef22c95a0597ca7ba1cbda4836ff3c1a3399f664927b28646aa8fff2ccb6",
+      "source_url": "https://github.com/AKTKN/qec-decoder-sim/blob/81672c938bb7dc2c7fd3cfa9223eb44c83d3a3ae/src/qec_decoder_sim/benchmark/runtime/workers.py"
+    },
+    {
+      "path": "src/qec_decoder_sim/benchmark/runtime/resources.py",
+      "bytes": 16914,
+      "sha256": "b9668a084068fb42613314a0cdc5a636dd2cb5cfcd0d76a027a5a6b242780408",
+      "source_url": "https://github.com/AKTKN/qec-decoder-sim/blob/81672c938bb7dc2c7fd3cfa9223eb44c83d3a3ae/src/qec_decoder_sim/benchmark/runtime/resources.py"
+    },
+    {
+      "path": "src/qec_decoder_sim/benchmark/storage/codec.py",
+      "bytes": 8862,
+      "sha256": "eee24e0e135a0787dd88b11fb06487ab27c77fe5517b716e0dbbb2931da3be0b",
+      "source_url": "https://github.com/AKTKN/qec-decoder-sim/blob/81672c938bb7dc2c7fd3cfa9223eb44c83d3a3ae/src/qec_decoder_sim/benchmark/storage/codec.py"
+    },
+    {
+      "path": "examples/surface_memory_z/external_client.py",
+      "bytes": 2629,
+      "sha256": "a5015f7fe899e59237cd902331e0d54c02dd83543c9e23c727e488c13ee35edc",
+      "source_url": "https://github.com/AKTKN/qec-decoder-sim/blob/81672c938bb7dc2c7fd3cfa9223eb44c83d3a3ae/examples/surface_memory_z/external_client.py"
+    },
+    {
+      "path": "examples/relay_color/external_client.py",
+      "bytes": 4147,
+      "sha256": "c25f5ddda1067aaeaef76bb392171ffe04a0d377bb4c26240ae14d6c0007872b",
+      "source_url": "https://github.com/AKTKN/qec-decoder-sim/blob/81672c938bb7dc2c7fd3cfa9223eb44c83d3a3ae/examples/relay_color/external_client.py"
+    },
+    {
+      "path": "examples/surface_memory_z/small.yaml",
+      "bytes": 1270,
+      "sha256": "0ffa240c6479d98e5af6e8868f17a422f6d24f870a3ca9bd0bd1cf69e690ad29",
+      "source_url": "https://github.com/AKTKN/qec-decoder-sim/blob/81672c938bb7dc2c7fd3cfa9223eb44c83d3a3ae/examples/surface_memory_z/small.yaml"
+    },
+    {
+      "path": "examples/bb_memory_z/baseline_10k.yaml",
+      "bytes": 1286,
+      "sha256": "783c465faf9b3401abf5a3b05b63c585db587500efee37801d8f6dd83cebcc81",
+      "source_url": "https://github.com/AKTKN/qec-decoder-sim/blob/81672c938bb7dc2c7fd3cfa9223eb44c83d3a3ae/examples/bb_memory_z/baseline_10k.yaml"
+    },
+    {
+      "path": "examples/surface_memory_z/analyze.py",
+      "bytes": 21644,
+      "sha256": "5596c66d5e18484988248b697d3908c3196a810a26522fe5a00d09e9218da6db",
+      "source_url": "https://github.com/AKTKN/qec-decoder-sim/blob/81672c938bb7dc2c7fd3cfa9223eb44c83d3a3ae/examples/surface_memory_z/analyze.py"
+    },
+    {
+      "path": "examples/code_family/analyze.py",
+      "bytes": 36113,
+      "sha256": "43014dcc955a0bc520088fbce8634c79e3e9c043735fdc11b8d908f2ee395272",
+      "source_url": "https://github.com/AKTKN/qec-decoder-sim/blob/81672c938bb7dc2c7fd3cfa9223eb44c83d3a3ae/examples/code_family/analyze.py"
+    },
+    {
+      "path": "tests/benchmark/test_dem.py",
+      "bytes": 2932,
+      "sha256": "20d346273debf3467cc59cbfab5473095bf9f00583ad6a78ac349e2e1d7be0fc",
+      "source_url": "https://github.com/AKTKN/qec-decoder-sim/blob/81672c938bb7dc2c7fd3cfa9223eb44c83d3a3ae/tests/benchmark/test_dem.py"
+    },
+    {
+      "path": "tests/benchmark/test_adapters.py",
+      "bytes": 2139,
+      "sha256": "e4eaa1cae361ebbadb49738047a46c27eafd36ed5b2e40cbb9835abe8032437d",
+      "source_url": "https://github.com/AKTKN/qec-decoder-sim/blob/81672c938bb7dc2c7fd3cfa9223eb44c83d3a3ae/tests/benchmark/test_adapters.py"
+    },
+    {
+      "path": "tests/benchmark/test_models.py",
+      "bytes": 8338,
+      "sha256": "3bcbc0e21791e6988055d560cea08b281b40bdf243f4a79d884514068077a712",
+      "source_url": "https://github.com/AKTKN/qec-decoder-sim/blob/81672c938bb7dc2c7fd3cfa9223eb44c83d3a3ae/tests/benchmark/test_models.py"
+    },
+    {
+      "path": "requirements/benchmark-baseline.txt",
+      "bytes": 524,
+      "sha256": "ed1d08ce71e981cb05f6d0490802545d6a524049ca339d58734c6eaeea5742fc",
+      "source_url": "https://github.com/AKTKN/qec-decoder-sim/blob/81672c938bb7dc2c7fd3cfa9223eb44c83d3a3ae/requirements/benchmark-baseline.txt"
+    }
+  ]
+}

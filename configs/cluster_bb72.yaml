@@ -1,0 +1,46 @@
+# One-point template; resource values require an actual MERO pilot profile.
+schema_version: 2
+experiment:
+  name: mero_bb72_cluster
+  circuit:
+    provider: builtin.gong_bb_memory
+    provider_version: 1
+    parameters:
+      codes: [bb72]
+      rounds: nominal_distance
+      p_values: [0.003]
+      memory_basis: Z
+      noise_profile: gong.ibm_circuit_noise.v1
+      hzh: false
+sampling:
+  backend: dem
+  shots_per_point: 100000
+  root_seed: 20261203
+decoders:
+  - id: mero_bp
+    adapter: mero_bp.integrations.qec_decoder_sim:create_decoder
+    views: [z_only]
+    parameters: {}
+    metadata: [mero_bp.iterations, mero_bp.converged]
+execution:
+  cpus: 8
+  memory_limit: 8GiB
+  tuning:
+    task_shots: 256
+    decoder_microbatch_shots: 32
+    max_in_flight_tasks: 8
+storage:
+  path: ../runs/cluster_bb72_example
+  format: parquet
+  scratch_directory: auto
+  checkpoint_interval: 10m
+  compaction: false
+  save_detectors: false
+  tuning:
+    writer_buffer_bytes: 16MiB
+    row_group_bytes: 1MiB
+    segment_bytes: 64MiB
+analysis:
+  metric: logical_block_survival_per_round
+  confidence_level: 0.95
+  interval: clopper_pearson

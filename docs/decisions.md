@@ -1,0 +1,26 @@
+# Engineering decisions
+
+| ID | Decision | Reason/evidence |
+|---|---|---|
+| D01 | Implement MERO-BP only | User requested one decoder package; historical variants are outside scope |
+| D02 | Freeze default H-X/S61 arithmetic | Selected original source plus data-only golden regression; see algorithm/numerics |
+| D03 | C++17 core, pybind11/scikit-build-core Python package | Standalone numerical tests, modular debugging, native batch loop and conventional wheels |
+| D04 | Single-threaded reusable workspace per instance | User runs outer multiprocessing; avoid hidden thread/memory multiplication |
+| D05 | Owned sparse topology, check-major order, original variable IDs | Correct shape/domain mapping and reproducible floating-point/RNG behavior |
+| D06 | Positive finite LLR core domain, explicit prior units | Matches the selected algorithm; no silent epsilon or probability clipping |
+| D07 | Default ID from stable syndrome hash; optional explicit IDs | Native external decoder protocol does not receive physical IDs; default must be batch invariant; explicit IDs preserve historical replay |
+| D08 | Native `module:factory` integration on pinned merged main | User updated the target on 2026-12-04; reuse native sampler/storage/providers/runtime |
+| D09 | Raw DEM, original-prior correction cost, namespaced metadata | Actual native descriptor/result contract; all logical observables preserved |
+| D10 | No all-shot trajectories; default no marginals in native runs | User's bounded-memory goal; standalone get_detail supplies final R only |
+| D11 | Scalar correctness before measured optimization | Long iterative trajectories depend on operation order and signed zero |
+| D12 | Per-family upstream metric and thin rsmf analyzer | Surface parity normalization and BB block-survival normalization differ at the selected pin |
+| D13 | Parent gates and commits/pushes each phase | Explicit user workflow; no repeated confirmation for authorized phase transitions |
+| D14 | Final state awaits user acceptance | User reviews actual integration and figures before completion |
+
+Append a dated decision only for a material change. State its scope, evidence, affected contract/tests and reason. Do not silently edit the algorithm to satisfy a failing test. Do not maintain a chronological transcript of routine coding in this file.
+
+## 2026-12-04 main/cluster decisions
+
+D15: Keep numerical rules and fixtures; change the simulator pin and engineering integration. D16: Require a matching measured resource profile because main's external estimate is generic and RSS telemetry is not an enforcer. D17: Bound runs to one point/view/case and independently seeded replicas to limit preparation, progress metadata and full-run scans. D18: Preserve native durability and compact per-shot storage; aggregate incrementally. D19: Supply separate new-project and non-destructive migration prompts. D20: Add bounded public I/O, optional native workspace cap and exact owned-byte accounting as resource controls, independent of algorithm parameters.
+
+D21 (Phase 0): Use the provided CPython 3.12 Conda environment and the adjacent exact simulator pin. Byte comparison against the installed package established source identity before native coding. Initialize extracted MERO sources on local main and retain phase commits while the remote is pending.

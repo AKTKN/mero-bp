@@ -1,0 +1,6 @@
+# Project-only orchestration convenience. Do not alter user approval/sandbox rules.
+# Current documented Codex clients discover roles in .codex/agents/*.toml.
+# If an older installed client does not support this key, use the plain role prompts
+# and record its version instead of changing global configuration.
+[agents]
+max_concurrent_threads_per_session = 3

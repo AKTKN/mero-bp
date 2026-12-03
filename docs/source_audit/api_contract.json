@@ -1,0 +1,241 @@
+{
+  "commit": "ab548e71034f02f7458d0dd035e20768a6c8b319",
+  "entrypoint": "mero_bp.integrations.qec_decoder_sim:create_decoder",
+  "contracts": {
+    "compile_decoder": {
+      "path": "src/qec_decoder_sim/benchmark/adapters/__init__.py",
+      "function": "compile_decoder",
+      "arguments": "spec: DecoderSpec, view: PreparedView",
+      "return_annotation": "Decoder",
+      "definition_line": 80,
+      "source_url": "https://github.com/AKTKN/qec-decoder-sim/blob/ab548e71034f02f7458d0dd035e20768a6c8b319/src/qec_decoder_sim/benchmark/adapters/__init__.py#L80"
+    },
+    "decoder_requirements": {
+      "path": "src/qec_decoder_sim/benchmark/adapters/__init__.py",
+      "function": "decoder_requirements",
+      "arguments": "spec: DecoderSpec | DecoderCase",
+      "return_annotation": "DecoderRequirements",
+      "definition_line": 64,
+      "source_url": "https://github.com/AKTKN/qec-decoder-sim/blob/ab548e71034f02f7458d0dd035e20768a6c8b319/src/qec_decoder_sim/benchmark/adapters/__init__.py#L64"
+    },
+    "build_circuit": {
+      "path": "src/qec_decoder_sim/benchmark/providers/__init__.py",
+      "function": "build_circuit",
+      "arguments": "spec: CircuitSpec | PhysicalPoint",
+      "return_annotation": "CircuitArtifact",
+      "definition_line": 106,
+      "source_url": "https://github.com/AKTKN/qec-decoder-sim/blob/ab548e71034f02f7458d0dd035e20768a6c8b319/src/qec_decoder_sim/benchmark/providers/__init__.py#L106"
+    },
+    "prepare_circuit": {
+      "path": "src/qec_decoder_sim/benchmark/prepare.py",
+      "function": "prepare_circuit",
+      "arguments": "artifact: CircuitArtifact, views: Sequence[ViewSpec]=(ViewSpec('xyz'),), requirements: DecoderRequirements | Mapping[str, DecoderRequirements]=_RAW_ONLY",
+      "return_annotation": "PreparedPoint",
+      "definition_line": 205,
+      "source_url": "https://github.com/AKTKN/qec-decoder-sim/blob/ab548e71034f02f7458d0dd035e20768a6c8b319/src/qec_decoder_sim/benchmark/prepare.py#L205"
+    },
+    "dem_matrices": {
+      "path": "src/qec_decoder_sim/benchmark/dem.py",
+      "function": "dem_matrices",
+      "arguments": "raw_dem: str | stim.DetectorErrorModel",
+      "return_annotation": "DemMatrices",
+      "definition_line": 40,
+      "source_url": "https://github.com/AKTKN/qec-decoder-sim/blob/ab548e71034f02f7458d0dd035e20768a6c8b319/src/qec_decoder_sim/benchmark/dem.py#L40"
+    },
+    "run": {
+      "path": "src/qec_decoder_sim/benchmark/api.py",
+      "function": "run",
+      "arguments": "spec: ExperimentSpec, *, revision: str | None=None, on_progress: Callable[[dict], None] | None=None, stop_requested: Callable[[], bool] | None=None",
+      "return_annotation": "RunResult",
+      "definition_line": 504,
+      "source_url": "https://github.com/AKTKN/qec-decoder-sim/blob/ab548e71034f02f7458d0dd035e20768a6c8b319/src/qec_decoder_sim/benchmark/api.py#L504"
+    },
+    "open_run": {
+      "path": "src/qec_decoder_sim/benchmark/api.py",
+      "function": "open_run",
+      "arguments": "path: str | Path",
+      "return_annotation": "RunResult",
+      "definition_line": 159,
+      "source_url": "https://github.com/AKTKN/qec-decoder-sim/blob/ab548e71034f02f7458d0dd035e20768a6c8b319/src/qec_decoder_sim/benchmark/api.py#L159"
+    },
+    "count_batch": {
+      "path": "src/qec_decoder_sim/benchmark/statistics.py",
+      "function": "count_batch",
+      "arguments": "batch: EvaluatedBatch",
+      "return_annotation": "CaseCounts",
+      "definition_line": 41,
+      "source_url": "https://github.com/AKTKN/qec-decoder-sim/blob/ab548e71034f02f7458d0dd035e20768a6c8b319/src/qec_decoder_sim/benchmark/statistics.py#L41"
+    },
+    "block_seed": {
+      "path": "src/qec_decoder_sim/benchmark/sampling.py",
+      "function": "block_seed",
+      "arguments": "identity: SamplingIdentity, block_id: int",
+      "return_annotation": "int",
+      "definition_line": 23,
+      "source_url": "https://github.com/AKTKN/qec-decoder-sim/blob/ab548e71034f02f7458d0dd035e20768a6c8b319/src/qec_decoder_sim/benchmark/sampling.py#L23"
+    },
+    "PreparedView": {
+      "path": "src/qec_decoder_sim/benchmark/models.py",
+      "fields": {
+        "mode": "str",
+        "num_detectors": "int",
+        "num_observables": "int",
+        "detector_map": "tuple[int, ...]",
+        "raw_dem": "str",
+        "decomposed_dem": "str | None",
+        "model_hash": "str",
+        "color_coordinates": "bool"
+      },
+      "definition_line": 240,
+      "source_url": "https://github.com/AKTKN/qec-decoder-sim/blob/ab548e71034f02f7458d0dd035e20768a6c8b319/src/qec_decoder_sim/benchmark/models.py#L240"
+    },
+    "DecoderDescriptor": {
+      "path": "src/qec_decoder_sim/benchmark/models.py",
+      "fields": {
+        "correction_weight": "CorrectionWeightSpec",
+        "metadata_schema": "MetadataSchema",
+        "dem_kind": "Literal['raw', 'decomposed']",
+        "batch_invariant": "bool"
+      },
+      "definition_line": 409,
+      "source_url": "https://github.com/AKTKN/qec-decoder-sim/blob/ab548e71034f02f7458d0dd035e20768a6c8b319/src/qec_decoder_sim/benchmark/models.py#L409"
+    },
+    "DecoderBatch": {
+      "path": "src/qec_decoder_sim/benchmark/models.py",
+      "fields": {
+        "estimated_obs_value": "NDArray[np.bool_]",
+        "correction_weight": "NDArray[np.float64]",
+        "metadata": "Mapping[str, NDArray]"
+      },
+      "definition_line": 143,
+      "source_url": "https://github.com/AKTKN/qec-decoder-sim/blob/ab548e71034f02f7458d0dd035e20768a6c8b319/src/qec_decoder_sim/benchmark/models.py#L143"
+    },
+    "MetadataField": {
+      "path": "src/qec_decoder_sim/benchmark/models.py",
+      "fields": {
+        "name": "str",
+        "dtype": "str",
+        "trailing_shape": "tuple[int, ...]",
+        "description": "str",
+        "unit": "str | None"
+      },
+      "definition_line": 63,
+      "source_url": "https://github.com/AKTKN/qec-decoder-sim/blob/ab548e71034f02f7458d0dd035e20768a6c8b319/src/qec_decoder_sim/benchmark/models.py#L63"
+    },
+    "MetadataSchema": {
+      "path": "src/qec_decoder_sim/benchmark/models.py",
+      "fields": {
+        "fields": "tuple[MetadataField, ...]",
+        "version": "int"
+      },
+      "definition_line": 97,
+      "source_url": "https://github.com/AKTKN/qec-decoder-sim/blob/ab548e71034f02f7458d0dd035e20768a6c8b319/src/qec_decoder_sim/benchmark/models.py#L97"
+    },
+    "CorrectionWeightSpec": {
+      "path": "src/qec_decoder_sim/benchmark/models.py",
+      "fields": {
+        "formula": "str",
+        "variable_domain": "str",
+        "probability_source": "str",
+        "model_hash": "str",
+        "log_base": "str"
+      },
+      "definition_line": 214,
+      "source_url": "https://github.com/AKTKN/qec-decoder-sim/blob/ab548e71034f02f7458d0dd035e20768a6c8b319/src/qec_decoder_sim/benchmark/models.py#L214"
+    },
+    "Decoder": {
+      "path": "src/qec_decoder_sim/benchmark/models.py",
+      "fields": {},
+      "definition_line": 428,
+      "source_url": "https://github.com/AKTKN/qec-decoder-sim/blob/ab548e71034f02f7458d0dd035e20768a6c8b319/src/qec_decoder_sim/benchmark/models.py#L428"
+    },
+    "DecoderFactory": {
+      "path": "src/qec_decoder_sim/benchmark/models.py",
+      "fields": {},
+      "definition_line": 437,
+      "source_url": "https://github.com/AKTKN/qec-decoder-sim/blob/ab548e71034f02f7458d0dd035e20768a6c8b319/src/qec_decoder_sim/benchmark/models.py#L437"
+    },
+    "CircuitSpec": {
+      "path": "src/qec_decoder_sim/benchmark/config.py",
+      "fields": {
+        "provider": "str",
+        "parameters": "Mapping[str, Any]",
+        "provider_version": "int",
+        "artifact_path": "Path | None"
+      },
+      "definition_line": 136,
+      "source_url": "https://github.com/AKTKN/qec-decoder-sim/blob/ab548e71034f02f7458d0dd035e20768a6c8b319/src/qec_decoder_sim/benchmark/config.py#L136"
+    },
+    "ExperimentSpec": {
+      "path": "src/qec_decoder_sim/benchmark/config.py",
+      "fields": {
+        "name": "str",
+        "generator": "str",
+        "points": "tuple[PhysicalPoint | CircuitSpec, ...]",
+        "cases": "tuple[DecoderCase, ...]",
+        "sampling": "SamplingSpec",
+        "execution": "ExecutionSpec",
+        "storage": "StorageSpec",
+        "schema_version": "int",
+        "analysis": "AnalysisSpec | None"
+      },
+      "definition_line": 388,
+      "source_url": "https://github.com/AKTKN/qec-decoder-sim/blob/ab548e71034f02f7458d0dd035e20768a6c8b319/src/qec_decoder_sim/benchmark/config.py#L388"
+    },
+    "AnalysisSpec": {
+      "path": "src/qec_decoder_sim/benchmark/config.py",
+      "fields": {
+        "metric": "str",
+        "confidence_level": "float",
+        "interval": "str"
+      },
+      "definition_line": 363,
+      "source_url": "https://github.com/AKTKN/qec-decoder-sim/blob/ab548e71034f02f7458d0dd035e20768a6c8b319/src/qec_decoder_sim/benchmark/config.py#L363"
+    },
+    "preflight": {
+      "path": "src/qec_decoder_sim/benchmark/api.py",
+      "function": "preflight",
+      "arguments": "spec: ExperimentSpec, *, revision: str | None=None",
+      "return_annotation": "dict",
+      "definition_line": 308,
+      "source_url": "https://github.com/AKTKN/qec-decoder-sim/blob/ab548e71034f02f7458d0dd035e20768a6c8b319/src/qec_decoder_sim/benchmark/api.py#L308",
+      "import_path": "qec_decoder_sim.benchmark.api.preflight",
+      "exported_from_benchmark_package": false,
+      "requires_constructible_decoder": true
+    }
+  },
+  "default_requirements_override": {
+    "decomposed": false
+  },
+  "output_map": {
+    "estimated_observables": "estimated_obs_value",
+    "correction_weight": "correction_weight",
+    "iterations": "metadata.mero_bp.iterations",
+    "converged": "metadata.mero_bp.converged",
+    "marginals": "omitted in benchmark"
+  },
+  "input_shape": "bool[B, view.num_detectors]",
+  "factory_signature": "(view: PreparedView, parameters: Mapping[str, object]) -> Decoder",
+  "sampling": {
+    "backend": "dem",
+    "root_seed": 20261203,
+    "fixed_block_size": 256,
+    "seed_scheme_version": 1,
+    "decoder_receives_shot_ids": false,
+    "native_storage_shot_id_dtype": "int64"
+  },
+  "metrics": {
+    "surface": "logical_bit_parity_per_round",
+    "bb72": "logical_block_survival_per_round",
+    "interval": "clopper_pearson",
+    "confidence_level": 0.95
+  },
+  "branch": "main",
+  "native_convergence_aggregation_key": "relay_bp.converged",
+  "mero_convergence_aggregation_required": "mero_bp.converged",
+  "package_extras": [
+    "benchmark",
+    "analysis"
+  ],
+  "observations_file": "runtime_observations.json"
+}

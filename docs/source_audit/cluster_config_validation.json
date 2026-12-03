@@ -1,0 +1,119 @@
+{
+  "upstream_commit": "ab548e71034f02f7458d0dd035e20768a6c8b319",
+  "result": "passed",
+  "scope": "Native cluster YAML parsing, standard model construction and typed row-width arithmetic; not MERO preflight/decode or measured memory",
+  "configs": [
+    {
+      "file": "configs/cluster_surface.yaml",
+      "sha256": "24c44de849e4515febd024f8832922e33b46988fbdd3b64284be0f7ced8cf677",
+      "schema_version": 1,
+      "science_id": "46a7dbd4f1b78a175fa53e2c974ded6a0ee523e396a4c20cdc26c5619735669f",
+      "one_point_one_view_one_case": true,
+      "shots_per_run": 100000,
+      "root_seed": 20261203,
+      "execution": {
+        "cpus": 8,
+        "memory_limit": 8589934592,
+        "tuning": {
+          "task_shots": 256,
+          "decoder_microbatch_shots": 32,
+          "max_in_flight_tasks": 8
+        }
+      },
+      "storage": {
+        "format": "parquet",
+        "checkpoint_interval": 600.0,
+        "compaction": false,
+        "save_detectors": false,
+        "tuning": {
+          "row_group_bytes": 1048576,
+          "segment_bytes": 67108864,
+          "writer_buffer_bytes": 16777216
+        }
+      },
+      "model": {
+        "provider": "stim.surface_code.rotated_memory_z",
+        "p": 0.003,
+        "distance": 5,
+        "rounds": 5,
+        "mode": "z_only",
+        "num_full_detectors": 120,
+        "H_shape": [
+          72,
+          301
+        ],
+        "O_shape": [
+          1,
+          301
+        ],
+        "H_edges": 566,
+        "O_edges": 18,
+        "prior_min": 0.0015999999999997982,
+        "prior_max": 0.015393145637195163,
+        "raw_dem_bytes": 13038,
+        "view_model_hash": "e44907c72b746034dbf4bf80bbfd1750be3df25229b2f968276abcfd3a25229e"
+      },
+      "metadata_bytes_per_row": 5,
+      "evaluated_result_bytes_per_row": 15,
+      "native_result_reservation_per_256_task": 28160,
+      "native_estimated_uncompressed_writer_row_bytes": 117,
+      "native_estimated_uncompressed_output_rows_bytes": 11700000
+    },
+    {
+      "file": "configs/cluster_bb72.yaml",
+      "sha256": "1135319b72c47de150ef97c48f5a6517903c5ce129bff44b803dec70f4b337e2",
+      "schema_version": 2,
+      "science_id": "981e2ca79973d5ee9afd838d27eba04b7c005b55c565901f31ca6680ba55bac9",
+      "one_point_one_view_one_case": true,
+      "shots_per_run": 100000,
+      "root_seed": 20261203,
+      "execution": {
+        "cpus": 8,
+        "memory_limit": 8589934592,
+        "tuning": {
+          "task_shots": 256,
+          "decoder_microbatch_shots": 32,
+          "max_in_flight_tasks": 8
+        }
+      },
+      "storage": {
+        "format": "parquet",
+        "checkpoint_interval": 600.0,
+        "compaction": false,
+        "save_detectors": false,
+        "tuning": {
+          "row_group_bytes": 1048576,
+          "segment_bytes": 67108864,
+          "writer_buffer_bytes": 16777216
+        }
+      },
+      "model": {
+        "provider": "builtin.gong_bb_memory",
+        "p": 0.003,
+        "distance": 6,
+        "rounds": 6,
+        "mode": "z_only",
+        "num_full_detectors": 432,
+        "H_shape": [
+          252,
+          2592
+        ],
+        "O_shape": [
+          12,
+          2592
+        ],
+        "H_edges": 8856,
+        "O_edges": 5358,
+        "prior_min": 0.0008006410260524976,
+        "prior_max": 0.010709412755021231,
+        "raw_dem_bytes": 72339,
+        "view_model_hash": "d2c85c5bfe334dd764fc4371aa3fcc1a91302ecabd59e846370765c606e2c4dc"
+      },
+      "metadata_bytes_per_row": 5,
+      "evaluated_result_bytes_per_row": 37,
+      "native_result_reservation_per_256_task": 61952,
+      "native_estimated_uncompressed_writer_row_bytes": 139,
+      "native_estimated_uncompressed_output_rows_bytes": 13900000
+    }
+  ]
+}

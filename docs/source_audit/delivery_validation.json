@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-04",
+  "status": "passed",
+  "scope": "setup archive, not implemented decoder",
+  "upstream_commit": "ab548e71034f02f7458d0dd035e20768a6c8b319",
+  "native_config_count": 6,
+  "protected_algorithm_default_fixture_files_unchanged": [
+    "docs/algorithm.md",
+    "docs/numerics.md",
+    "configs/mero_default.json",
+    "tests/fixtures/provenance.json",
+    "tests/fixtures/README.md",
+    "tests/fixtures/bb144_graph.npz",
+    "tests/fixtures/bb144_shots.npz",
+    "tests/fixtures/interface_golden_cases.json",
+    "tests/fixtures/tiny_golden_cases.json",
+    "tests/fixtures/tiny_fixture_validation.json"
+  ],
+  "setup_validation": {
+    "scope": "setup assets and reference-data integrity; not decoder implementation tests",
+    "status": "passed",
+    "phase_prompt_count": 9,
+    "json_files_parsed": 28,
+    "toml_files_parsed": 6,
+    "fixture_checksums_checked": 5,
+    "npz_archives_crc_checked": 2,
+    "native_configs_parsed": [
+      "cluster_bb72.yaml",
+      "cluster_surface.yaml",
+      "smoke_bb72.yaml",
+      "smoke_bb72_minimal.yaml",
+      "smoke_surface.yaml",
+      "smoke_surface_minimal.yaml"
+    ],
+    "delivery_files_checked": 0,
+    "upstream_commit": "ab548e71034f02f7458d0dd035e20768a6c8b319"
+  },
+  "setup_tool_tests_passed": 12,
+  "source_inventory_files_checked": 41,
+  "upstream_worktree_unmodified": true,
+  "archive_checks": [
+    "CRC",
+    "one relative mero-bp root",
+    "no unsafe paths or symlinks",
+    "no environments, native binaries, caches or run stores",
+    "fresh extraction and every delivery checksum"
+  ],
+  "clean_extraction_validation": {
+    "scope": "setup assets and reference-data integrity; not decoder implementation tests",
+    "status": "passed",
+    "phase_prompt_count": 9,
+    "json_files_parsed": 29,
+    "toml_files_parsed": 6,
+    "fixture_checksums_checked": 5,
+    "npz_archives_crc_checked": 2,
+    "native_configs_parsed": [
+      "cluster_bb72.yaml",
+      "cluster_surface.yaml",
+      "smoke_bb72.yaml",
+      "smoke_bb72_minimal.yaml",
+      "smoke_surface.yaml",
+      "smoke_surface_minimal.yaml"
+    ],
+    "delivery_files_checked": 128,
+    "upstream_commit": "ab548e71034f02f7458d0dd035e20768a6c8b319"
+  }
+}

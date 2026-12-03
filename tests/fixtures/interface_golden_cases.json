@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "scope": "additional interface-only known answers, independently derived from immutable prior/candidate data and the documented standard-library hash",
+  "weight_sum_order": "ascending original column, include L_i only where final hard candidate is 1",
+  "prior_cost_cases": [
+    {
+      "shot_id": 31000001,
+      "prior_weight": 163.8973221702558,
+      "prior_weight_hex": "0x1.47cb6dcfbe72ep+7"
+    },
+    {
+      "shot_id": 31000002,
+      "prior_weight": 216.80592220231398,
+      "prior_weight_hex": "0x1.b19ca1d5bc1e2p+7"
+    },
+    {
+      "shot_id": 31013166,
+      "prior_weight": 250.8942691355235,
+      "prior_weight_hex": "0x1.f5c9dda4e5ca9p+7"
+    },
+    {
+      "shot_id": 31000118,
+      "prior_weight": 178.64418117887527,
+      "prior_weight_hex": "0x1.6549d21d8fefap+7"
+    },
+    {
+      "shot_id": 31013974,
+      "prior_weight": 232.36481407011695,
+      "prior_weight_hex": "0x1.d0bac8e8e88bcp+7"
+    }
+  ],
+  "content_id_cases": [
+    {
+      "num_checks": 0,
+      "syndrome": [],
+      "packed_hex": "",
+      "payload_hex": "0000000000000000",
+      "digest_hex": "def74701d3e24357",
+      "expected_shot_id": 6288118900626814942
+    },
+    {
+      "num_checks": 1,
+      "syndrome": [
+        0
+      ],
+      "packed_hex": "00",
+      "payload_hex": "010000000000000000",
+      "digest_hex": "f55a06cd6576c820",
+      "expected_shot_id": 2362268184159345397
+    },
+    {
+      "num_checks": 1,
+      "syndrome": [
+        1
+      ],
+      "packed_hex": "01",
+      "payload_hex": "010000000000000001",
+      "digest_hex": "221e0ecd15214e86",
+      "expected_shot_id": 9677709026784058914
+    },
+    {
+      "num_checks": 9,
+      "syndrome": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "packed_hex": "8501",
+      "payload_hex": "09000000000000008501",
+      "digest_hex": "09d6667e643ca427",
+      "expected_shot_id": 2856474465974801929
+    },
+    {
+      "num_checks": 16,
+      "syndrome": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "packed_hex": "ffff",
+      "payload_hex": "1000000000000000ffff",
+      "digest_hex": "1ad765a153cd22dc",
+      "expected_shot_id": 15862466596626093850
+    },
+    {
+      "num_checks": 17,
+      "syndrome": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "packed_hex": "000000",
+      "payload_hex": "1100000000000000000000",
+      "digest_hex": "ddb86335fe038089",
+      "expected_shot_id": 9907923570567395549
+    }
+  ],
+  "truth_used_for_decoding": false
+}

@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "provenance": "Data only, selected from user-supplied VONLY_NODE_reproduction.zip. No prior decoder variants are shipped.",
+  "zip_sha256": "827be74a6dc61469aa7f083d9bf40e7c349c964a9c733b8bf67d9ab24b2f48c9",
+  "source_entry_sha256": {
+    "VONLY_NODE_reproduction/src/decoder.cpp": "5550b73967a17c3a3f0b2d19795cf3edaf60f3bd326792be1e76a888f4ba62f7",
+    "VONLY_NODE_reproduction/archived/factor.cpp": "72185d71c4c19edcdf6411cf93fdbe1518e3d348b44f6f1f9fdee473962f82d9",
+    "VONLY_NODE_reproduction/archived/frozen/frozen/kernel.cpp.prev": "2114089ff351a7b8fdf5512abf538283777a15090e775ff24fce3301616b6c0a",
+    "VONLY_NODE_reproduction/archived/frozen/frozen/policy.hpp": "5e6461a063a65bcfbbe7691c8c54c6be66d4ec7762e824ce903ef638a3462f6c",
+    "VONLY_NODE_reproduction/archived/frozen/frozen/layout.hpp": "b58c357b9882a632270991a7384ac2122535022c878c37d4682dd2ae28699771",
+    "VONLY_NODE_reproduction/archived/frozen/frozen/controlled.inc": "198565adff55ef9e021eca86f250f799da06569c5a455a2b3f9c60edabb8f930",
+    "VONLY_NODE_reproduction/inputs/p0030/graph.npz": "e6e69b51000c4cfdf3a616e13d4fbc6aa995d68f3603cf73c5d20dc6c4e71945",
+    "VONLY_NODE_reproduction/inputs/p0030/eval.npz": "3385ab8fa86514a8a353d8eb01b587a2fa4cad65efcf37a541c16bbdf668e55f",
+    "VONLY_NODE_reproduction/endpoints/full/p0030/H-X__S61.npz": "26dcf1df7cd813f813f2dda6b8235184cca2f68ee04e9925207d66fa9ccbdf23"
+  },
+  "fixture_contract": {
+    "model": "H-X/S61, HIST VONLY-NODE, fixed MERO-BP defaults",
+    "dtype": "binary64",
+    "packed_bit_order": "little",
+    "truth_observables": "evaluation-only, never input to decoder",
+    "prior_llr": "authoritative archived log-odds. Public prior probability ingestion must be tested independently; converting p to L can differ by a few ulp between libm implementations.",
+    "array_shapes": {
+      "H": [
+        936,
+        8784
+      ],
+      "O": [
+        12,
+        8784
+      ]
+    },
+    "canonical_order": "check-major edges; variable neighbors preserve ascending check-major edge IDs",
+    "prior_llr_regeneration_in_audit_environment": "np.log((1-p)/p) exactly equals archived prior_llr, all N entries, binary64."
+  },
+  "verified_against": {
+    "scalar": "src/decoder.cpp compiled with g++ -std=c++17 -O3 -fno-fast-math -ffp-contract=off",
+    "avx512": "archived/factor.cpp compiled with g++ -std=c++17 -O3 -march=skylake-avx512 -fno-fast-math -ffp-contract=off",
+    "tiny_cases": "Six hand-derived full-decode cases replayed against the portable original; validation log included. Per-unit mathematical values are independently hand-derived; RNG values computed with an independent Python uint64-wrap implementation."
+  },
+  "cases": [
+    {
+      "shot_id": 31000001,
+      "archived_out": [
+        307,
+        7,
+        0,
+        307
+      ],
+      "scalar_matches": true,
+      "avx512_matches": true,
+      "packed_correction_matches": true,
+      "seconds": 0.0066607999997359,
+      "converged": true,
+      "logical_correct": true,
+      "scalar_avx512_final_marginal_bits_match": true
+    },
+    {
+      "shot_id": 31000002,
+      "archived_out": [
+        1776,
+        860,
+        0,
+        1776
+      ],
+      "scalar_matches": true,
+      "avx512_matches": true,
+      "packed_correction_matches": true,
+      "seconds": 0.3027263189997029,
+      "converged": true,
+      "logical_correct": true,
+      "scalar_avx512_final_marginal_bits_match": true
+    },
+    {
+      "shot_id": 31013166,
+      "archived_out": [
+        1102,
+        6140,
+        0,
+        1102
+      ],
+      "scalar_matches": true,
+      "avx512_matches": true,
+      "packed_correction_matches": true,
+      "seconds": 2.1557505949995175,
+      "converged": true,
+      "logical_correct": true,
+      "scalar_avx512_final_marginal_bits_match": true
+    },
+    {
+      "shot_id": 31000118,
+      "archived_out": [
+        3280,
+        34,
+        0,
+        3280
+      ],
+      "scalar_matches": true,
+      "avx512_matches": true,
+      "packed_correction_matches": true,
+      "seconds": 0.016851410000526812,
+      "converged": true,
+      "logical_correct": false,
+      "scalar_avx512_final_marginal_bits_match": true
+    },
+    {
+      "shot_id": 31013974,
+      "archived_out": [
+        -1,
+        18060,
+        8,
+        3408
+      ],
+      "scalar_matches": true,
+      "avx512_matches": true,
+      "packed_correction_matches": true,
+      "seconds": 6.671161496000423,
+      "converged": false,
+      "logical_correct": null,
+      "scalar_avx512_final_marginal_bits_match": true
+    }
+  ],
+  "fixture_sha256": {
+    "bb144_graph.npz": "1c37b625a848466586cd465a96255c7e0952518816df82f4537f60d36c22416b",
+    "bb144_shots.npz": "af9a2526f1fd7a170377cb23778cd6446eb0ee728ce700601b9595b238eb72a2",
+    "tiny_fixture_validation.json": "62ca6eb42a39d67747604308576dfadc4d5c2848b9bd9f5e013c0e460b8d00c7",
+    "tiny_golden_cases.json": "933bf6c81c27e50ea8a44e2af9c39f5a1794942bf8101914851ca35f246b5e73",
+    "README.md": "05ea2546b56ba9cd36e27f30d0a2be7869c6564b671a64555278337695f1dfa1"
+  },
+  "audit_environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "architecture": "x86_64",
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0"
+  }
+}

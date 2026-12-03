@@ -1,0 +1,13 @@
+{
+  "upstream_commit": "ab548e71034f02f7458d0dd035e20768a6c8b319",
+  "scope": "Upstream native decoder/data/configuration/sampling contracts; no MERO implementation or large-scale run",
+  "result": "passed",
+  "tests_passed": 61,
+  "failed": 0,
+  "command": "PYTHONPATH=<pinned-main>/src <audit-venv>/bin/python -m pytest -q tests/benchmark/test_models.py tests/benchmark/test_dem.py tests/benchmark/test_adapters.py tests/benchmark/test_config.py tests/benchmark/test_sampling.py -o cache_dir=<audit-scratch>/pytest_cache",
+  "pytest_reported_seconds": 0.46,
+  "warnings": [
+    "AnyIO pytest plugin uses CallSpec2 alias deprecated in pytest 10."
+  ],
+  "source_checkout_modified": false
+}

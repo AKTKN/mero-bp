@@ -1,0 +1,40 @@
+[build-system]
+requires = ["scikit-build-core>=0.10", "pybind11>=2.13"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "mero-bp"
+version = "0.1.0.dev0"
+description = "MERO-BP sparse message-memory decoder"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "scipy>=1.10"]
+
+[project.optional-dependencies]
+test = ["pytest>=8", "pytest-cov>=5"]
+plot = ["matplotlib>=3.7", "rsmf==0.2.1"]
+dev = ["pytest>=8", "pytest-cov>=5", "build>=1.2", "ruff>=0.6", "psutil>=5.9"]
+
+[tool.scikit-build]
+cmake.version = ">=3.23"
+wheel.packages = ["python/mero_bp"]
+build-dir = "build/{wheel_tag}"
+
+[tool.scikit-build.cmake.define]
+MERO_BUILD_PYTHON = "ON"
+MERO_BUILD_TESTS = "OFF"
+
+[tool.pytest.ini_options]
+testpaths = ["tests/python", "tests/integration"]
+markers = [
+  "regression: selected long numerical conformance fixtures",
+  "integration: requires the pinned optional qec-decoder-sim environment",
+  "resource: nonflaky memory/allocation/thread resource checks",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+# This is build scaffolding. Phase 1 creates the numerical sources and Phase 4
+# completes wheel installation and the public API. No completed decoder exists yet.

@@ -1,0 +1,5 @@
+# Inspected merged main. Keep synchronized with configs/upstream_lock.json.
+qec-decoder-sim[benchmark,analysis] @ git+https://github.com/AKTKN/qec-decoder-sim.git@ab548e71034f02f7458d0dd035e20768a6c8b319
+stim==1.16.0
+rsmf==0.2.1
+# Build tested wheels on a compatible build host; no pip/git on compute nodes.

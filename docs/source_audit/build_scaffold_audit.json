@@ -1,0 +1,47 @@
+{
+  "scope": "Build-scaffold and workflow audit only; no MERO production implementation tested",
+  "root_repository_modified": false,
+  "tested_versions": {
+    "cmake": "3.23.3",
+    "ninja": "1.11.1.4",
+    "scikit-build-core": "0.10.7",
+    "pybind11": "2.13.6",
+    "Python": "3.12.16",
+    "CXX": "GNU14.2.0"
+  },
+  "checks": [
+    {
+      "name": "Original CMakePresets configure/build/test lists parse",
+      "result": "passed"
+    },
+    {
+      "name": "Private copy with trivial non-decoder probe Debug configure/build/CTest",
+      "result": "passed"
+    },
+    {
+      "name": "Private copy build wheel through original pyproject/CMake scaffolding",
+      "result": "passed"
+    },
+    {
+      "name": "Private wheel install/import outside source directory",
+      "result": "passed",
+      "probe_return": 17
+    },
+    {
+      "name": "Official Codex custom-agent schema and configuration key",
+      "result": "verified",
+      "url": "https://learn.chatgpt.com/docs/agent-configuration/subagents"
+    }
+  ],
+  "findings": [
+    {
+      "finding": "agents.max_concurrent_threads_per_session excludes primary; set3 for parent+3 children",
+      "status": "parent corrected"
+    },
+    {
+      "finding": "Phase3 equal-prior tie nonconvergence needs cap1 or offset-disabled qualification",
+      "status": "reported to parent"
+    }
+  ],
+  "environment_note": "Host Python sysconfig chose unavailable clang++ -pthread; isolated wheel probe explicitly used /usr/bin/c++. No global environment was changed."
+}

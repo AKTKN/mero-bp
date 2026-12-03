@@ -1,0 +1,97 @@
+{
+  "source_revision": "ab548e71034f02f7458d0dd035e20768a6c8b319",
+  "audit": "storage_io_cluster",
+  "files": {
+    "src/qec_decoder_sim/benchmark/storage/coordinator.py": {
+      "sha256": "4d13d03cc2c56d7c0260566d8faff9da2c600f7fd279c151cb8bb62f28043844",
+      "bytes": 26339
+    },
+    "src/qec_decoder_sim/benchmark/storage/codec.py": {
+      "sha256": "eee24e0e135a0787dd88b11fb06487ab27c77fe5517b716e0dbbb2931da3be0b",
+      "bytes": 8862
+    },
+    "src/qec_decoder_sim/benchmark/runtime/scratch.py": {
+      "sha256": "e28d87ed9bb68f4ba913907830197ad29efe12b62044efe6fa2bc02eb7199f11",
+      "bytes": 1434
+    },
+    "src/qec_decoder_sim/benchmark/runtime/workers.py": {
+      "sha256": "9c4e783618d0c8f8ce848b6d3eeb2c4846fced9e1cbb439862a34f6aa6490e97",
+      "bytes": 14130
+    },
+    "src/qec_decoder_sim/benchmark/runtime/observations.py": {
+      "sha256": "dff3c8310fc55164dc51cbd68755f8a3a04656b7fce3c1e96cbe872ca52b0f8f",
+      "bytes": 3467
+    },
+    "src/qec_decoder_sim/benchmark/api.py": {
+      "sha256": "09209cb3061b7b5f52acdffad3207353a17b95e15567c934bd9e0cc9b2fc494e",
+      "bytes": 26048
+    },
+    "src/qec_decoder_sim/benchmark/config.py": {
+      "sha256": "ffe48a05ab666c109aaca4c9fc0c64ac22fc0b913098933327c3da95f3fc1cbd",
+      "bytes": 36012
+    },
+    "src/qec_decoder_sim/benchmark/statistics.py": {
+      "sha256": "2801f457c46e54291bb38c3e06f8058a556175b212a6d1217142eed39eac8b7c",
+      "bytes": 2386
+    },
+    "scripts/cluster/cluster_run_simulation.sh": {
+      "sha256": "8d0acbfb8eb7ea84f6afc400c0e084f0990c612951218de223aa76d0c8fd330b",
+      "bytes": 1645
+    },
+    "scripts/cluster/bootstrap.sh": {
+      "sha256": "9c13da0f158d9ae550b41f976e296232ee539a46fa72c167edcc75b629a8dcb2",
+      "bytes": 6582
+    },
+    "examples/code_family/analyze.py": {
+      "sha256": "43014dcc955a0bc520088fbce8634c79e3e9c043735fdc11b8d908f2ee395272",
+      "bytes": 36113
+    },
+    "reproduction/common/analyze.py": {
+      "sha256": "6d730b8e7b418436e48bb8d73ecb32bd64a23b3a7d9fb4fd8dc58a04747ecc17",
+      "bytes": 45852
+    }
+  },
+  "verification": {
+    "storage_probe": "passed",
+    "upstream_selected_tests": "19 passed, 1 deselected",
+    "deselected_test": "test_preflight_compiles_without_creating_run",
+    "reason": "Compiles PyMatching/Relay examples; optional decoder dependency absent in this MERO-only audit environment. Initial attempt also correctly rejected tmpfs durable output."
+  },
+  "risks": [
+    {
+      "id": "IO-01",
+      "finding": "All committed segment hashes and rows are reread on resume; all rows rescanned for final summary",
+      "mitigation": "Bound run by point/view/independent shard and budget recovery scans"
+    },
+    {
+      "id": "IO-02",
+      "finding": "Each publication performs two full logical checksum reads of durable segment",
+      "mitigation": "Use staged coarse writes and include reads in I/O accounting; retain integrity checks"
+    },
+    {
+      "id": "IO-03",
+      "finding": "Full segment manifest loaded and rewritten per checkpoint; compaction only at run end",
+      "mitigation": "Limit per-run segment/coverage growth and bound shards"
+    },
+    {
+      "id": "IO-04",
+      "finding": "Submitted/completed task events are line-buffered shared-filesystem writes",
+      "mitigation": "Separate task_shots from microbatch_shots; candidate 256/32 subject to tail-latency validation"
+    },
+    {
+      "id": "IO-05",
+      "finding": "Native format stores one compact row per decoder shot, no summary-only mode",
+      "mitigation": "Capacity forecast including full output, compaction replacement, scratch, manifests/logs; no trajectories or marginals"
+    },
+    {
+      "id": "IO-06",
+      "finding": "Old example analyzer retains full truth arrays and seen masks",
+      "mitigation": "Implement streaming MERO reducer; new reproduction reducer is structural reference only"
+    },
+    {
+      "id": "IO-07",
+      "finding": "CLI PBS scratch context is not automatically applied to public Python run/preflight",
+      "mitigation": "Explicit scratch selection in thin import-based runner"
+    }
+  ]
+}

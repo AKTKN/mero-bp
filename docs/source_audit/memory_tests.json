@@ -1,0 +1,72 @@
+{
+  "upstream_commit": "ab548e71034f02f7458d0dd035e20768a6c8b319",
+  "upstream_branch": "main",
+  "audit_date_jst": "2026-12-04",
+  "source_files": {
+    "src/qec_decoder_sim/benchmark/runtime/resources.py": "0336b37e44ebc97114c2cb80384a9d384857bd1631bd8014bad16e23fb44332b",
+    "src/qec_decoder_sim/benchmark/runtime/workers.py": "9c4e783618d0c8f8ce848b6d3eeb2c4846fced9e1cbb439862a34f6aa6490e97",
+    "src/qec_decoder_sim/benchmark/serial.py": "31c9c3a9d4af64dd71a2ed063fe3ee775760784e27dd33f5b0e723f3cf52b633",
+    "src/qec_decoder_sim/benchmark/sampling.py": "b62101a84beeb8f7cec485c5dc51cd3170408585a61dbfac682b7f02a9dc0066",
+    "src/qec_decoder_sim/benchmark/models.py": "a3ba82d966a9980e0ea54adafcdb381d08dbe9e3c6ef85c548c43c5f6e4e8d05",
+    "src/qec_decoder_sim/benchmark/api.py": "09209cb3061b7b5f52acdffad3207353a17b95e15567c934bd9e0cc9b2fc494e",
+    "src/qec_decoder_sim/benchmark/runtime/observations.py": "dff3c8310fc55164dc51cbd68755f8a3a04656b7fce3c1e96cbe872ca52b0f8f",
+    "src/qec_decoder_sim/benchmark/runtime/pbs.py": "856c77463b5905515adce7c053cb1dd201d8a2651523981386eba1c10e60c837",
+    "src/qec_decoder_sim/benchmark/runtime/tuning.py": "80d707bdc937b446e28c76b1d3cefedaa4640245b231b5ba05b3408968e2b4fe",
+    "src/qec_decoder_sim/benchmark/config.py": "ffe48a05ab666c109aaca4c9fc0c64ac22fc0b913098933327c3da95f3fc1cbd"
+  },
+  "source_modified": false,
+  "tests": {
+    "passed": 18,
+    "deselected": 3,
+    "elapsed_seconds": 3.11,
+    "selection": "tests/benchmark/test_resources.py tests/benchmark/test_sampling.py tests/benchmark/test_pbs_runtime.py tests/benchmark/test_workers.py -k 'not preflight_compiles and not native_serial and not distance_nine'",
+    "limitations": [
+      "No MERO implementation executed",
+      "Native PyMatching/Relay tests excluded; dependencies unavailable",
+      "Temporary paths under persistent scratch; /tmp is tmpfs"
+    ]
+  },
+  "findings": [
+    {
+      "id": "MEM01",
+      "status": "verified_source",
+      "description": "Fixed 256-shot packed sampling; 256 KiB payload LRU cache per worker"
+    },
+    {
+      "id": "MEM02",
+      "status": "verified_tests",
+      "description": "Task-count and result-byte admission retain reservation through synchronous slow sink"
+    },
+    {
+      "id": "MEM03",
+      "status": "upstream_generic_estimate",
+      "description": "External model placeholder16MiB and scratch1MiB/shot; no actual MERO allocation hint"
+    },
+    {
+      "id": "MEM04",
+      "status": "upstream_scaling_risk",
+      "description": "All physical point plans/artifacts retained; early policy parent RSS predates later preparation"
+    },
+    {
+      "id": "MEM05",
+      "status": "design_change_required",
+      "description": "Public huge input conversions/details must use bounded chunking"
+    },
+    {
+      "id": "MEM06",
+      "status": "verified_source",
+      "description": "RSS telemetry records peaks; no memory_limit enforcement on actual native RSS"
+    }
+  ],
+  "mero_task_reservation": {
+    "formula": "5120+6*T*(13+2*K)",
+    "T": 256,
+    "K1_bytes": 28160,
+    "K12_bytes": 61952
+  },
+  "execution_tuning_keys": [
+    "task_shots",
+    "decoder_microbatch_shots",
+    "max_in_flight_tasks"
+  ]
+}

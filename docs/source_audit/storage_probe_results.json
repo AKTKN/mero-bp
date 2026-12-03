@@ -1,0 +1,72 @@
+{
+  "source_revision": "ab548e71034f02f7458d0dd035e20768a6c8b319",
+  "scope": "storage units only; no MERO implementation or decoder simulation",
+  "estimated_arrow_row_bytes": 139,
+  "metadata_bytes_per_shot": 5,
+  "fields": [
+    "sample_set_id",
+    "decoder_case_id",
+    "shot_id",
+    "estimated_obs_value",
+    "actual_obs_value",
+    "correction_weight",
+    "mero_bp.converged",
+    "mero_bp.iterations"
+  ],
+  "checks": [
+    "writer estimate is within configured budget; two checksum reads per publication confirmed",
+    "exclusive coordinator rejects a concurrent reader",
+    "resume hashes every committed file and decodes every committed row",
+    "identical overlapping retry adds no rows or generation",
+    "conflicting retry is rejected",
+    "streamed compaction retains all rows and reduces eight files to one",
+    "scratch staging files are removed after committed publication",
+    "only manifest-committed generations are visible after injected interruptions; replay has no duplicate rows"
+  ],
+  "publication": {
+    "digest_calls": 16,
+    "digest_bytes": 189520,
+    "decoded_rows": 0,
+    "segment_read_calls": 0,
+    "files": 8,
+    "rows": 1024,
+    "durable_bytes": 94760,
+    "writer_estimated_peak": 63552,
+    "writer_budget": 65536,
+    "progress_bytes": 3068
+  },
+  "resume": {
+    "digest_calls": 8,
+    "digest_bytes": 94760,
+    "decoded_rows": 1024,
+    "segment_read_calls": 8
+  },
+  "compaction": {
+    "digest_calls": 2,
+    "digest_bytes": 148968,
+    "decoded_rows": 1024,
+    "segment_read_calls": 8,
+    "files": 1,
+    "rows": 1024,
+    "durable_bytes": 74484
+  },
+  "verified_reader": {
+    "digest_calls": 1,
+    "digest_bytes": 74484,
+    "decoded_rows": 1024,
+    "segment_read_calls": 1
+  },
+  "crash_boundaries": [
+    {
+      "fault": "before_checkpoint_manifest",
+      "visible_rows_at_fault": 0,
+      "rows_after_resume": 16
+    },
+    {
+      "fault": "after_checkpoint_manifest",
+      "visible_rows_at_fault": 16,
+      "rows_after_resume": 16
+    }
+  ],
+  "status": "passed"
+}

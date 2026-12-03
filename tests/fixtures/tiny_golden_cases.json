@@ -1,0 +1,809 @@
+{
+  "schema_version": 1,
+  "note": "Expected tiny case outputs below are hand-derived. All real quantities are float64; use indicated hex/sign tests for signed-zero-sensitive operations. JSON decimal constants identify mathematical expected values; compare floating outputs using at most 2 ulp unless hex bits explicitly specified.",
+  "check_units": [
+    {
+      "name": "mixed_signs_even_syndrome",
+      "incoming": [
+        2.0,
+        -3.0,
+        4.0
+      ],
+      "syndrome": 0,
+      "expected_c2v": [
+        -3.0,
+        2.0,
+        -2.0
+      ]
+    },
+    {
+      "name": "mixed_signs_odd_syndrome",
+      "incoming": [
+        2.0,
+        -3.0,
+        4.0
+      ],
+      "syndrome": 1,
+      "expected_c2v": [
+        3.0,
+        -2.0,
+        2.0
+      ]
+    },
+    {
+      "name": "two_equal_minima",
+      "incoming": [
+        -2.0,
+        2.0,
+        5.0
+      ],
+      "syndrome": 0,
+      "expected_c2v": [
+        2.0,
+        -2.0,
+        -2.0
+      ]
+    },
+    {
+      "name": "negative_zero",
+      "incoming": [
+        -0.0,
+        2.0,
+        -3.0
+      ],
+      "syndrome": 0,
+      "expected_c2v": [
+        -2.0,
+        0.0,
+        -0.0
+      ],
+      "expected_signbits": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "positive_zero",
+      "incoming": [
+        0.0,
+        2.0,
+        -3.0
+      ],
+      "syndrome": 0,
+      "expected_c2v": [
+        -2.0,
+        -0.0,
+        0.0
+      ],
+      "expected_signbits": [
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "name": "degree_one_odd",
+      "incoming": [
+        2.0
+      ],
+      "syndrome": 1,
+      "clip": 128.0,
+      "expected_c2v": [
+        -128.0
+      ]
+    },
+    {
+      "name": "degree_one_even",
+      "incoming": [
+        2.0
+      ],
+      "syndrome": 0,
+      "clip": 128.0,
+      "expected_c2v": [
+        128.0
+      ]
+    }
+  ],
+  "history_units": [
+    {
+      "name": "positive_constant",
+      "prior_llr": 5.0,
+      "history": [
+        5.0,
+        5.0,
+        5.0,
+        5.0,
+        5.0,
+        5.0,
+        5.0,
+        5.0
+      ],
+      "iteration": 3,
+      "warmup_iterations": 2,
+      "expected_mu": 5.0,
+      "expected_A": 5.0,
+      "expected_conflict": 0.0,
+      "expected_gamma": 0.1
+    },
+    {
+      "name": "alternating",
+      "prior_llr": 5.0,
+      "history": [
+        5.0,
+        -5.0,
+        5.0,
+        -5.0,
+        5.0,
+        -5.0,
+        5.0,
+        -5.0
+      ],
+      "iteration": 3,
+      "warmup_iterations": 2,
+      "expected_mu": 0.0,
+      "expected_A": 5.0,
+      "expected_conflict": 5.0,
+      "expected_gamma": 0.5
+    },
+    {
+      "name": "large_constant",
+      "prior_llr": 5.0,
+      "history": [
+        15.0,
+        15.0,
+        15.0,
+        15.0,
+        15.0,
+        15.0,
+        15.0,
+        15.0
+      ],
+      "iteration": 3,
+      "warmup_iterations": 2,
+      "expected_mu": 15.0,
+      "expected_A": 15.0,
+      "expected_conflict": 0.0,
+      "expected_gamma": 0.05
+    },
+    {
+      "name": "warmup_masks_gain",
+      "prior_llr": 5.0,
+      "history": [
+        5.0,
+        -5.0,
+        5.0,
+        -5.0,
+        5.0,
+        -5.0,
+        5.0,
+        -5.0
+      ],
+      "iterations": [
+        1,
+        2
+      ],
+      "warmup_iterations": 2,
+      "expected_gamma": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "ring_full_wrap",
+      "prior_llr": 2.0,
+      "initial_history": [
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0
+      ],
+      "appended": [
+        1.0,
+        -2.0,
+        3.0,
+        -4.0,
+        5.0,
+        -6.0,
+        7.0,
+        -8.0
+      ],
+      "expected_slots": [
+        1.0,
+        -2.0,
+        3.0,
+        -4.0,
+        5.0,
+        -6.0,
+        7.0,
+        -8.0
+      ],
+      "expected_sum": -4.0,
+      "expected_abs_sum": 36.0,
+      "expected_next_mu": -0.5,
+      "expected_next_A": 4.5,
+      "expected_next_gamma": 0.5538461538461539
+    }
+  ],
+  "variable_units": [
+    {
+      "name": "v2c_only_common_and_destination_history",
+      "prior_llr": 5.0,
+      "old_R": 15.0,
+      "gamma": 0.2,
+      "bias": 0.0,
+      "lambda": 0.5,
+      "incoming": [
+        -2.0,
+        -4.0
+      ],
+      "old_h": [
+        4.0,
+        -6.0
+      ],
+      "expected_Q": -6.0,
+      "expected_P": 2.0,
+      "expected_R": -1.0,
+      "expected_v": [
+        2.6,
+        5.6
+      ],
+      "expected_h": [
+        -1.2,
+        -5.2
+      ],
+      "expected_hard": 1
+    },
+    {
+      "name": "prefix_suffix_rounding_contract",
+      "prior_llr": 1.0,
+      "old_R": 1.0,
+      "gamma": 0.0,
+      "bias": 0.0,
+      "lambda": 0.5,
+      "incoming": [
+        1e+16,
+        -1e+16,
+        3.0
+      ],
+      "old_h": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "expected_Q": 3.0,
+      "expected_P": 0.0,
+      "expected_R": 4.0,
+      "expected_v": [
+        -128.0,
+        128.0,
+        0.0
+      ],
+      "expected_h": [
+        1e+16,
+        -1e+16,
+        3.0
+      ],
+      "expected_hard": 0,
+      "note": "Artificial finite arithmetic stress case. Third v must be0, not1 produced by (L+Q)-m. No production C2V clipping is added to satisfy this case."
+    },
+    {
+      "name": "zero_carry_preserves_negative_zero",
+      "prior_llr": 1.0,
+      "old_R": 1.0,
+      "gamma": 0.0,
+      "bias": 0.0,
+      "lambda": 0.5,
+      "incoming": [
+        -0.0
+      ],
+      "old_h": [
+        5.0
+      ],
+      "expected_h_signbits": [
+        1
+      ],
+      "note": "Assign m directly when gamma*old_h equals zero; -0 + +0 would change sign."
+    }
+  ],
+  "bias_units": [
+    {
+      "name": "eligible_positive",
+      "prior_llr": 2.0,
+      "theta": 1.4,
+      "pi": 0.196,
+      "c_plus": 0.5,
+      "c_minus": 0.392,
+      "sum_R": 0.5,
+      "E_plus": 4.0,
+      "E_minus": 6.0,
+      "uniform": 0.1,
+      "expected_bias": 3.0
+    },
+    {
+      "name": "eligible_negative",
+      "prior_llr": 2.0,
+      "theta": 1.4,
+      "pi": 0.196,
+      "c_plus": 0.5,
+      "c_minus": 0.392,
+      "sum_R": 0.5,
+      "E_plus": 4.0,
+      "E_minus": 6.0,
+      "uniform": 0.3,
+      "expected_bias": -1.568
+    },
+    {
+      "name": "strict_eligibility_replaces_hold",
+      "prior_llr": 2.0,
+      "theta": 1.4,
+      "pi": 0.196,
+      "c_plus": 0.5,
+      "c_minus": 0.392,
+      "sum_R": 2.8,
+      "E_plus": 4.0,
+      "E_minus": 6.0,
+      "uniform": 0.1,
+      "old_bias": 10.0,
+      "expected_bias": 0.0
+    },
+    {
+      "name": "strict_random_threshold",
+      "prior_llr": 2.0,
+      "theta": 1.4,
+      "pi": 0.196,
+      "c_plus": 0.5,
+      "c_minus": 0.392,
+      "sum_R": 0.5,
+      "E_plus": 4.0,
+      "E_minus": 6.0,
+      "uniform": 0.196,
+      "expected_bias": -1.568
+    }
+  ],
+  "bias_clock_units": [
+    {
+      "iteration": 60,
+      "pulse": false,
+      "phase": 0
+    },
+    {
+      "iteration": 61,
+      "pulse": true,
+      "phase": 1,
+      "pulse_index": 1,
+      "history_iterations": [
+        55,
+        56,
+        57,
+        58,
+        59,
+        60
+      ]
+    },
+    {
+      "iteration": 62,
+      "pulse": false,
+      "phase": 1,
+      "holds_pulse_from": 61
+    },
+    {
+      "iteration": 67,
+      "pulse": true,
+      "phase": 1,
+      "pulse_index": 2,
+      "history_iterations": [
+        61,
+        62,
+        63,
+        64,
+        65,
+        66
+      ]
+    },
+    {
+      "iteration": 775,
+      "pulse": true,
+      "phase": 1,
+      "pulse_index": 120
+    },
+    {
+      "iteration": 780,
+      "pulse": false,
+      "phase": 1
+    },
+    {
+      "iteration": 781,
+      "pulse": true,
+      "phase": 2,
+      "pulse_index": 121
+    },
+    {
+      "iteration": 6055,
+      "pulse": true,
+      "phase": 2,
+      "pulse_index": 1000
+    },
+    {
+      "iteration": 6060,
+      "pulse": false,
+      "phase": 2
+    },
+    {
+      "iteration": 6061,
+      "pulse": true,
+      "phase": 3,
+      "pulse_index": 1001
+    },
+    {
+      "iteration": 18055,
+      "pulse": true,
+      "phase": 3,
+      "pulse_index": 3000
+    },
+    {
+      "iteration": 18060,
+      "pulse": false,
+      "phase": 3
+    }
+  ],
+  "rng_units": [
+    {
+      "seed": 2026120101,
+      "shot_id": 0,
+      "variable_id": 0,
+      "pulse_index": 1,
+      "shot_key_hex": "52f69c49ef7ce185",
+      "node_key_hex": "7714c9d0c27a23fe",
+      "u53": 646893500636331,
+      "uniform_hex": "0x1.262c50a80e558p-4"
+    },
+    {
+      "seed": 2026120101,
+      "shot_id": 31000002,
+      "variable_id": 0,
+      "pulse_index": 1,
+      "shot_key_hex": "0c78601516a3e6f1",
+      "node_key_hex": "c87ac8f6478c2d0e",
+      "u53": 4513878909590641,
+      "uniform_hex": "0x1.0095954f71c71p-1"
+    },
+    {
+      "seed": 2026120101,
+      "shot_id": 31000002,
+      "variable_id": 8783,
+      "pulse_index": 121,
+      "shot_key_hex": "0c78601516a3e6f1",
+      "node_key_hex": "e129f832c1ee7d26",
+      "u53": 6174611855284291,
+      "uniform_hex": "0x1.5efc6da429843p-1"
+    },
+    {
+      "seed": 2026120101,
+      "shot_id": 31013166,
+      "variable_id": 4851,
+      "pulse_index": 1001,
+      "shot_key_hex": "cab09192d9f57b6f",
+      "node_key_hex": "18679cd50a248fdf",
+      "u53": 3805473490061319,
+      "uniform_hex": "0x1.b0a1daf27900ep-2"
+    },
+    {
+      "seed": 0,
+      "shot_id": 9223372036854775815,
+      "variable_id": 17,
+      "pulse_index": 3000,
+      "shot_key_hex": "2eb2b952dcb18ae0",
+      "node_key_hex": "b38f6114956d1285",
+      "u53": 8731131845507897,
+      "uniform_hex": "0x1.f04eb0c237b39p-1"
+    }
+  ],
+  "decode_units": [
+    {
+      "name": "zero_syndrome",
+      "H": [
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      "O": [
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "prior_llr": [
+        3.0,
+        1.0,
+        3.0
+      ],
+      "syndrome": [
+        0,
+        0
+      ],
+      "max_iterations": 4,
+      "expected_iterations": 0,
+      "expected_converged": true,
+      "expected_correction": [
+        0,
+        0,
+        0
+      ],
+      "expected_prediction": [
+        0,
+        0
+      ],
+      "expected_marginal": [
+        3.0,
+        1.0,
+        3.0
+      ],
+      "prior": [
+        0.04742587317756678,
+        0.2689414213699951,
+        0.04742587317756678
+      ]
+    },
+    {
+      "name": "two_variable_unequal_prior",
+      "H": [
+        [
+          1,
+          1
+        ]
+      ],
+      "O": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "prior_llr": [
+        3.0,
+        1.0
+      ],
+      "syndrome": [
+        1
+      ],
+      "max_iterations": 4,
+      "expected_iterations": 1,
+      "expected_converged": true,
+      "expected_correction": [
+        0,
+        1
+      ],
+      "expected_prediction": [
+        0,
+        1
+      ],
+      "expected_marginal": [
+        2.0,
+        -2.0
+      ],
+      "prior": [
+        0.04742587317756678,
+        0.2689414213699951
+      ]
+    },
+    {
+      "name": "chain_shared_variable",
+      "H": [
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      "O": [
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "prior_llr": [
+        3.0,
+        1.0,
+        3.0
+      ],
+      "syndrome": [
+        1,
+        1
+      ],
+      "max_iterations": 4,
+      "expected_iterations": 1,
+      "expected_converged": true,
+      "expected_correction": [
+        0,
+        1,
+        0
+      ],
+      "expected_prediction": [
+        0,
+        1
+      ],
+      "expected_marginal": [
+        2.0,
+        -5.0,
+        2.0
+      ],
+      "prior": [
+        0.04742587317756678,
+        0.2689414213699951,
+        0.04742587317756678
+      ]
+    },
+    {
+      "name": "degree_one_checks",
+      "H": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "O": [
+        [
+          1,
+          1
+        ]
+      ],
+      "prior_llr": [
+        2.0,
+        3.0
+      ],
+      "syndrome": [
+        1,
+        0
+      ],
+      "max_iterations": 4,
+      "expected_iterations": 1,
+      "expected_converged": true,
+      "expected_correction": [
+        1,
+        0
+      ],
+      "expected_prediction": [
+        1
+      ],
+      "expected_marginal": [
+        -126.0,
+        128.0
+      ],
+      "prior": [
+        0.11920292202211755,
+        0.04742587317756678
+      ]
+    },
+    {
+      "name": "symmetric_tie_nonconvergent",
+      "H": [
+        [
+          1,
+          1
+        ]
+      ],
+      "O": [
+        [
+          1,
+          0
+        ]
+      ],
+      "prior_llr": [
+        1.0,
+        1.0
+      ],
+      "syndrome": [
+        1
+      ],
+      "max_iterations": 3,
+      "expected_iterations": 3,
+      "expected_converged": false,
+      "expected_correction": [
+        1,
+        1
+      ],
+      "expected_prediction": [
+        1
+      ],
+      "expected_marginal": [
+        0.0,
+        0.0
+      ],
+      "expected_v": [
+        0.9428571428571428,
+        0.9428571428571428
+      ],
+      "expected_h": [
+        -1.1142857142857143,
+        -1.1142857142857143
+      ],
+      "note": "After two warmup passes previous marginal history is [0,0,1,1,1,1,1,1]; pass3 gamma=4/35. Even number of flipped variables cannot satisfy odd parity.",
+      "prior": [
+        0.2689414213699951,
+        0.2689414213699951
+      ]
+    },
+    {
+      "name": "isolated_variable",
+      "H": [
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "O": [
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      "prior_llr": [
+        3.0,
+        1.0,
+        2.0
+      ],
+      "syndrome": [
+        1
+      ],
+      "max_iterations": 4,
+      "expected_iterations": 1,
+      "expected_converged": true,
+      "expected_correction": [
+        0,
+        1,
+        0
+      ],
+      "expected_prediction": [
+        1
+      ],
+      "expected_marginal": [
+        2.0,
+        -2.0,
+        2.0
+      ],
+      "prior": [
+        0.04742587317756678,
+        0.2689414213699951,
+        0.11920292202211755
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+# Migration to merged main and cluster execution
+
+The integration reference is `AKTKN/qec-decoder-sim/main` at commit `ab548e71034f02f7458d0dd035e20768a6c8b319`, audited on 2026-12-04. It replaces `feat/code-family-extension@81672c938bb7dc2c7fd3cfa9223eb44c83d3a3ae`. Install the exact commit recorded in `configs/upstream_lock.json`; following a later moving branch requires a new contract and resource audit.
+
+This revision updates integration and execution design. The selected MERO-BP equations, numerical order, default parameters, historical golden fixtures and direct Python API remain unchanged. Main's native decoder/result models, raw DEM conversion, sampling and serial evaluation contracts are unchanged from the previous pin. Source evidence under `docs/source_audit/` identifies the inspected files and the checks actually performed.
+
+## Starting a new repository
+
+Extract the setup into a new repository directory. Read `START_HERE_JA.md`, then give the parent implementation agent `START_PROMPT.txt`. The parent follows the existing nine phases, 00 through 08, and records real implementation/test evidence in `STATUS.md` and `docs/phase_results/`. The delivered `SETUP_READY_MAIN_CLUSTER` status is a setup state: it does not certify a completed MERO decoder or a cluster load test.
+
+## Updating an existing implementation
+
+Extract this kit into a separate staging directory and give the parent agent `UPGRADE_PROMPT.txt` together with the two directory paths. Merge the revised design, dependency pin, resource policies and prompts into the working repository deliberately. Preserve existing C++/Python implementation, test improvements, Git history/remotes, user edits, accepted phase evidence and completed status entries. Do not overlay the setup placeholders, replace an implemented decoder with a namespace stub, reset the ledger to `NOT_STARTED`, or overwrite real simulation outputs.
+
+Record the previous simulator pin, installed wheel identities, active implementation commit and completed phase gates before migration. Retain previous numerical evidence as historical evidence. Reopen the gates affected by the simulator/dependency change, especially native integration, installed-wheel provenance, resource measurement and native smoke/resume checks. Reopen numerical gates when numerical code, compiler arithmetic flags or relevant numerical dependencies change. The phase numbers and parent-managed commit/push cadence remain the same; an upgrade is not a second implementation of the numerical algorithm.
+
+Completed run directories retain their original source/dependency identity. Use a new run directory for main-based runs when that identity changes. Preserve the old raw results and analysis artifacts. Do not rewrite their manifests to make them appear to have used the new source.
+
+## Integration changes to apply
+
+The external factory remains `mero_bp.integrations.qec_decoder_sim:create_decoder(view, parameters)`. Set `create_decoder.requirements = DecoderRequirements(decomposed=False)`. Consume the already projected `bool[B,M]` detector batch, use native `dem_matrices(view.raw_dem)`, and return the existing native `DecoderBatch` with `bool[B,K]` observable predictions, `float64[B]` original-prior cost, `uint32[B]` under `mero_bp.iterations` and `bool[B]` under `mero_bp.converged`. Native decoding still receives no shot IDs or truth. Preserve the existing syndrome-content key policy in that adapter and explicit IDs in the standalone API.
+
+Main adds `preflight`, but its import is `from qec_decoder_sim.benchmark.api import preflight`; it is not exported by the package root. Preflight constructs all specified models and actual decoder instances. Use `ExperimentSpec.from_yaml` for syntax/schema checks, and run real preflight only after the MERO factory can be constructed. Record the returned model identities, package origin and runtime allocation. The generic external-decoder resource estimate does not include an introspection of MERO's C++ graph/history workspace, so combine it with the MERO resource estimate and measured pilot evidence described in `cluster_execution.md`.
+
+Main's CLI wraps both preflight and execution in `qec_decoder_sim.benchmark.runtime.scratch.pbs_scratch(spec, os.environ)`. A direct imported `api.run` call does not enter that context. An importing runner must resolve its scratch directory explicitly or enter the native context with the actual environment. Do not invent a different helper or assume PBS staging has occurred merely because `run` was imported. Scheduler-specific choices and allocation validation belong to the runner, while the core decoder remains single-threaded.
+
+The supported execution controls are `cpus`, `memory_limit` and `tuning.{task_shots,decoder_microbatch_shots,max_in_flight_tasks}`. The storage controls are `path`, `format`, `scratch_directory`, `checkpoint_interval`, `compaction`, `save_detectors` and `tuning.{row_group_bytes,segment_bytes,writer_buffer_bytes}`. Use only schema-validated keys. CPU budgets include the coordinator. The sampler retains fixed 256-shot blocks. Preserve `get_detail=False` in the native adapter and `save_detectors=False`; default simulation output contains compact endpoints and iteration/convergence metadata.
+
+Main supplies `runtime_observations.json` and the `analysis` package extra. Use these features as inspected at the pin. Remove previous instructions claiming they are absent. Keep MERO's convergence aggregation explicit: native `statistics.count_batch` still recognizes only `relay_bp.converged`. Read `mero_bp.converged` in the MERO streaming analyzer, and retain endpoint logical mismatch as the logical-error measure. Preserve surface parity-per-round and BB block-survival-per-round normalization; the newly added paper-Relay metric does not replace either selected metric.
+
+Native result envelopes copy and own arrays, including reconstruction after IPC. Include those copies, per-process workspaces, task results and writer staging in resource accounting. Do not expose mutable C++ workspace views to bypass the native ownership contract. Consult `cluster_audit.md` and `cluster_execution.md` for bounded batches, per-run partitioning, checkpoint/compaction behavior and acceptance measurements.
+
+## Installed-wheel and offline cluster deployment
+
+Build MERO and the pinned simulator wheels once on a compatible build machine. Produce a wheelhouse containing the complete locked dependency set for the cluster Python ABI, platform and architecture. Verify installation into a clean environment using `--no-index --find-links <wheelhouse>`. Install immutable built wheels on compute nodes, with core and simulator imports resolved outside source checkout directories. Record wheel SHA256 values, source commits, Python/compiler/runtime versions, arithmetic flags and the effective MERO parameter configuration in a MERO-specific deployment receipt.
+
+The upstream full-cluster bootstrap and `benchmark.deployment` receipts are tailored to runtime, Relay and Chromobius source/binary identities. Reuse their provenance approach for MERO; do not invoke the full installer as if it were a generic MERO-only deployment command, or add unrelated decoder dependencies to satisfy its checks. Keep plotting dependencies optional to the core package. Pre-stage wheels and required plotting resources rather than downloading or compiling packages concurrently on compute nodes.
+
+## Upgrade acceptance and phase progression
+
+The parent retains responsibility for phase completion and delegates source review, implementation, tests and independent audit to children with bounded, disjoint ownership. First verify the new pin and actual installed package origin. Then pass native adapter/schema/identity tests and bounded serial/spawn/split-batch/interruption-resume equivalence. Complete resource accounting and a bounded MERO pilot before enabling large jobs. The pilot must measure constructor/worker peak memory, steady memory over repeated shots, actual thread count, result/staging bytes and the native plan under the intended allocation. Check input-size and allocation rejection before allocation rather than after a failed large job.
+
+Proceed to surface/BB72 smoke data and rsmf figures only after these integration and resource gates pass. Commit and push each accepted phase or upgrade milestone to the already configured MERO branch, as previously authorized; do not request the same authorization again. If the destination is missing, preserve a local commit, record `PUSH_BLOCKED` and request only the missing remote information. Do not push changes to `qec-decoder-sim` or force-push history.
+
+Conclude with actual test results, compact reproducibility records, resource measurements and rendered figures. Keep the final state `AWAITING_USER_ACCEPTANCE` until the user accepts. The setup's source/configuration checks are evidence for this design; implementation and cluster performance claims must come from the upgraded package's executed gates.

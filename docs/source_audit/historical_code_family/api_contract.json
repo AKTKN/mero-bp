@@ -1,0 +1,180 @@
+{
+  "commit": "81672c938bb7dc2c7fd3cfa9223eb44c83d3a3ae",
+  "entrypoint": "mero_bp.integrations.qec_decoder_sim:create_decoder",
+  "contracts": {
+    "compile_decoder": {
+      "path": "src/qec_decoder_sim/benchmark/adapters/__init__.py",
+      "function": "compile_decoder",
+      "arguments": "spec: DecoderSpec, view: PreparedView",
+      "return_annotation": "Decoder"
+    },
+    "decoder_requirements": {
+      "path": "src/qec_decoder_sim/benchmark/adapters/__init__.py",
+      "function": "decoder_requirements",
+      "arguments": "spec: DecoderSpec | DecoderCase",
+      "return_annotation": "DecoderRequirements"
+    },
+    "build_circuit": {
+      "path": "src/qec_decoder_sim/benchmark/providers/__init__.py",
+      "function": "build_circuit",
+      "arguments": "spec: CircuitSpec | PhysicalPoint",
+      "return_annotation": "CircuitArtifact"
+    },
+    "prepare_circuit": {
+      "path": "src/qec_decoder_sim/benchmark/prepare.py",
+      "function": "prepare_circuit",
+      "arguments": "artifact: CircuitArtifact, views: Sequence[ViewSpec]=(ViewSpec('xyz'),), requirements: DecoderRequirements | Mapping[str, DecoderRequirements]=_RAW_ONLY",
+      "return_annotation": "PreparedPoint"
+    },
+    "dem_matrices": {
+      "path": "src/qec_decoder_sim/benchmark/dem.py",
+      "function": "dem_matrices",
+      "arguments": "raw_dem: str | stim.DetectorErrorModel",
+      "return_annotation": "DemMatrices"
+    },
+    "run": {
+      "path": "src/qec_decoder_sim/benchmark/api.py",
+      "function": "run",
+      "arguments": "spec: ExperimentSpec, *, revision: str | None=None, on_progress: Callable[[dict], None] | None=None, stop_requested: Callable[[], bool] | None=None",
+      "return_annotation": "RunResult"
+    },
+    "open_run": {
+      "path": "src/qec_decoder_sim/benchmark/api.py",
+      "function": "open_run",
+      "arguments": "path: str | Path",
+      "return_annotation": "RunResult"
+    },
+    "count_batch": {
+      "path": "src/qec_decoder_sim/benchmark/statistics.py",
+      "function": "count_batch",
+      "arguments": "batch: EvaluatedBatch",
+      "return_annotation": "CaseCounts"
+    },
+    "block_seed": {
+      "path": "src/qec_decoder_sim/benchmark/sampling.py",
+      "function": "block_seed",
+      "arguments": "identity: SamplingIdentity, block_id: int",
+      "return_annotation": "int"
+    },
+    "PreparedView": {
+      "path": "src/qec_decoder_sim/benchmark/models.py",
+      "fields": {
+        "mode": "str",
+        "num_detectors": "int",
+        "num_observables": "int",
+        "detector_map": "tuple[int, ...]",
+        "raw_dem": "str",
+        "decomposed_dem": "str | None",
+        "model_hash": "str",
+        "color_coordinates": "bool"
+      }
+    },
+    "DecoderDescriptor": {
+      "path": "src/qec_decoder_sim/benchmark/models.py",
+      "fields": {
+        "correction_weight": "CorrectionWeightSpec",
+        "metadata_schema": "MetadataSchema",
+        "dem_kind": "Literal['raw', 'decomposed']",
+        "batch_invariant": "bool"
+      }
+    },
+    "DecoderBatch": {
+      "path": "src/qec_decoder_sim/benchmark/models.py",
+      "fields": {
+        "estimated_obs_value": "NDArray[np.bool_]",
+        "correction_weight": "NDArray[np.float64]",
+        "metadata": "Mapping[str, NDArray]"
+      }
+    },
+    "MetadataField": {
+      "path": "src/qec_decoder_sim/benchmark/models.py",
+      "fields": {
+        "name": "str",
+        "dtype": "str",
+        "trailing_shape": "tuple[int, ...]",
+        "description": "str",
+        "unit": "str | None"
+      }
+    },
+    "MetadataSchema": {
+      "path": "src/qec_decoder_sim/benchmark/models.py",
+      "fields": {
+        "fields": "tuple[MetadataField, ...]",
+        "version": "int"
+      }
+    },
+    "CorrectionWeightSpec": {
+      "path": "src/qec_decoder_sim/benchmark/models.py",
+      "fields": {
+        "formula": "str",
+        "variable_domain": "str",
+        "probability_source": "str",
+        "model_hash": "str",
+        "log_base": "str"
+      }
+    },
+    "Decoder": {
+      "path": "src/qec_decoder_sim/benchmark/models.py",
+      "fields": {}
+    },
+    "DecoderFactory": {
+      "path": "src/qec_decoder_sim/benchmark/models.py",
+      "fields": {}
+    },
+    "CircuitSpec": {
+      "path": "src/qec_decoder_sim/benchmark/config.py",
+      "fields": {
+        "provider": "str",
+        "parameters": "Mapping[str, Any]",
+        "provider_version": "int"
+      }
+    },
+    "ExperimentSpec": {
+      "path": "src/qec_decoder_sim/benchmark/config.py",
+      "fields": {
+        "name": "str",
+        "generator": "str",
+        "points": "tuple[PhysicalPoint | CircuitSpec, ...]",
+        "cases": "tuple[DecoderCase, ...]",
+        "sampling": "SamplingSpec",
+        "execution": "ExecutionSpec",
+        "storage": "StorageSpec",
+        "schema_version": "int",
+        "analysis": "AnalysisSpec | None"
+      }
+    },
+    "AnalysisSpec": {
+      "path": "src/qec_decoder_sim/benchmark/config.py",
+      "fields": {
+        "metric": "str",
+        "confidence_level": "float",
+        "interval": "str"
+      }
+    }
+  },
+  "default_requirements_override": {
+    "decomposed": false
+  },
+  "output_map": {
+    "estimated_observables": "estimated_obs_value",
+    "correction_weight": "correction_weight",
+    "iterations": "metadata.mero_bp.iterations",
+    "converged": "metadata.mero_bp.converged",
+    "marginals": "omitted in benchmark"
+  },
+  "input_shape": "bool[B, view.num_detectors]",
+  "factory_signature": "(view: PreparedView, parameters: Mapping[str, object]) -> Decoder",
+  "sampling": {
+    "backend": "dem",
+    "root_seed": 20261203,
+    "fixed_block_size": 256,
+    "seed_scheme_version": 1
+  },
+  "metrics": {
+    "surface": "logical_bit_parity_per_round",
+    "bb72": "logical_block_survival_per_round",
+    "interval": "clopper_pearson",
+    "confidence_level": 0.95
+  },
+  "branch": "feat/code-family-extension"
+}

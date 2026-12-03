@@ -1,0 +1,32 @@
+schema_version: 1
+experiment:
+  name: mero_surface_figure_smoke
+  generator: stim.surface_code.rotated_memory_z
+  distances: [3, 5]
+  rounds: distance
+  p_values: [0.001, 0.002, 0.003, 0.005]
+  noise:
+    after_clifford_depolarization: p
+    before_round_data_depolarization: p
+    before_measure_flip_probability: p
+    after_reset_flip_probability: p
+  modes: [z_only]
+sampling:
+  backend: dem
+  shots_per_point: 1024
+  root_seed: 20261203
+decoders:
+  - id: mero_bp
+    adapter: mero_bp.integrations.qec_decoder_sim:create_decoder
+    parameters: {}
+    metadata: [mero_bp.iterations, mero_bp.converged]
+execution:
+  cpus: 2
+  memory_limit: auto
+storage:
+  path: ../runs/surface_figure_smoke
+  format: parquet
+  scratch_directory: auto
+  checkpoint_interval: auto
+  compaction: auto
+  save_detectors: false
