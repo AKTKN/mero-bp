@@ -265,7 +265,7 @@ def write_summary(path: Path, summary: dict):
     path.write_text(json.dumps(summary, indent=2, sort_keys=True, allow_nan=False) + "\n")
     with path.with_suffix(".csv").open("w", newline="") as target:
         records = summary["points"]
-        writer = csv.DictWriter(target, fieldnames=list(records[0]) if records else [])
+        writer = csv.DictWriter(target, fieldnames=list(records[0]) if records else [], lineterminator="\n")
         writer.writeheader()
         writer.writerows(records)
 

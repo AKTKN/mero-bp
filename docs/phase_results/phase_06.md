@@ -35,4 +35,4 @@ build/offline-release/bin/python scripts/run_native.py configs/pilot_bb72.yaml \
   --receipt build/mero-release-wheelhouse/mero_deployment.json --preflight
 ```
 
-The independent audit verified the installed wheel's native binary and source files outside the checkout and replayed all five historical fixtures. The wheelhouse contains 32 checksum-verified wheels and the deployment identity receipt. Push is blocked by the absence of a MERO-BP remote. [Receipt](../../artifacts/summary/mero_deployment.json)
+The independent audit verified the installed wheel's native binary and source files outside the checkout and replayed all five historical fixtures. The wheelhouse contains 31 checksum-verified wheels and the deployment identity receipt. Push is blocked by the absence of a MERO-BP remote. [Receipt](../../artifacts/summary/mero_deployment.json)

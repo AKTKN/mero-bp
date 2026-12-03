@@ -3,9 +3,9 @@
     "artifacts/figures/mero_smoke.pdf": "e96bdb1c66dae1c8ed76beb2b0cc5e73beb206eddab4101ca5eb32a41f90b3e4",
     "artifacts/figures/mero_smoke.png": "c1495a6249f223398818f648ecb6c09d19c84a15cf5b6d69e50133d5abf31825",
     "artifacts/summary/mero_deployment.json": "115ccf795c32401c3c2184ef36999f94e24777d5e6237b1c7044828999bc1417",
-    "artifacts/summary/mero_minimal.csv": "1382f2129f9d10b4d8ed2b9d60f8be548fe7da1fb626a1606114ee506fe89281",
+    "artifacts/summary/mero_minimal.csv": "043e0deb92f62f4aa142f337b3fea69d6093f0e84b3f62c0fe7096096fec64b5",
     "artifacts/summary/mero_minimal.json": "ea841785beda4ed7030cb755ebbe2284fec76c421f98eb9f4db829399b263e5d",
-    "artifacts/summary/mero_smoke.csv": "d4c642f1d3755384bbdb532907f0ec0e74d3ce8777d12f033f43579b02790e48",
+    "artifacts/summary/mero_smoke.csv": "d80126ca33d5e204f97342ef8c31dce3bf82238078a4e470f9b31bb2f17020a2",
     "artifacts/summary/mero_smoke.json": "a74be358c5437ccc79a96461cdb5f7764352fbba1c2682f09fe2ec5d9ef7afe9"
   },
   "mero_default_snapshot_sha256": "63eac78c258953fdd1392bad8ae5b986a9effb8af0e7b8d132dba6a4c4710d24",
@@ -19,7 +19,7 @@
   ],
   "renderer": "python/mero_bp/benchmark/analyze.py",
   "renderer_command": "SOURCE_DATE_EPOCH=1796336265 FORCE_SOURCE_DATE=1 python python/mero_bp/benchmark/analyze.py --plot-only",
-  "renderer_sha256": "1e6b681e8da5819ab460c7ae9c947b01c825fde408e58b4efa094649c42af170",
+  "renderer_sha256": "a48b8ff62b767d929100de857e8962d9dd6c63db3afa8dd1005a94d0cb3f6d41",
   "runs": {
     "bb72_figure_smoke": {
       "bytes": 5559841,

@@ -38,3 +38,5 @@ D26 (Phase 5): Verify the pinned simulator by installed package bytes and report
 D27 (Phase 6): Enable tested strict Release interprocedural optimization when supported. On the local paired probe it improved the surface public batch median by about 6%, with BB72 differences inside the observed timing spread. Measured admission ties the resource envelope to an exact wheel/model, and preserves additional space for runtime buffers and file cache.
 
 D28 (Phase 7): The verified figure grids use the measured native task geometry and separate endpoint transformations for surface parity and BB72 block survival. Suppress automatic log minor tick labels and use the simulation source timestamp for reproducible TeX metadata. Record the plotting source hash alongside the originating simulation wheel and native runs.
+
+D29 (Phase 8): Keep the exact simulation wheel and the source renderer identities in the figure manifest. Write compact count CSVs with LF line endings so the recorded SHA-256 is stable across checkouts.
