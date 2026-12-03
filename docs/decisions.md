@@ -32,3 +32,5 @@ D23 (Phase 2): Share equal-window marginal history values and keep both ordered 
 D24 (Phase 3): Keep one flooding workspace and one common shot implementation for single and batch calls. Planning checks retained native buffers before construction and accounts for their actual capacities. Explicit nonfinite errors cover extreme finite overrides without changing the historical trajectories.
 
 D25 (Phase 4): Build the binding's exact-size owning arrays before releasing the GIL. Return read-only arrays and use a native single-shot layout to retain ownership across NumPy versions. Check result and staging bytes separately so bounded chunking works with borrowed, strided and packed inputs.
+
+D26 (Phase 5): Verify the pinned simulator by installed package bytes and report native preflight separately from measured admission. The runner supplies only a resource cap through the environment and restores it. Sampling identity, raw mechanism order and durable run ownership remain with the native APIs.
