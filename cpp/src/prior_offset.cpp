@@ -4,6 +4,7 @@
 #include "mero/rng.hpp"
 
 #include <algorithm>
+#include <cmath>
 #include <limits>
 #include <stdexcept>
 #include <type_traits>
@@ -34,13 +35,21 @@ const OffsetPhase& offset_phase(std::uint64_t iteration, const OffsetParameters&
     return parameters.phases.back();
 }
 
-bool offset_eligible(double prior, double sum, const OffsetPhase& phase) noexcept {
-    return sum < phase.threshold * prior;
+bool offset_eligible(double prior, double sum, const OffsetPhase& phase) {
+    const double cutoff = phase.threshold * prior;
+    if (!std::isfinite(sum) || !std::isfinite(cutoff)) {
+        throw std::overflow_error("nonfinite MERO-BP offset eligibility statistic");
+    }
+    return sum < cutoff;
 }
 
-double offset_choice(double positive, double negative, double uniform, const OffsetPhase& phase) noexcept {
-    return uniform < phase.positive_probability ? phase.positive_scale * negative
-                                                 : -phase.negative_scale * positive;
+double offset_choice(double positive, double negative, double uniform, const OffsetPhase& phase) {
+    const double value = uniform < phase.positive_probability ? phase.positive_scale * negative
+                                                               : -phase.negative_scale * positive;
+    if (!std::isfinite(value)) {
+        throw std::overflow_error("nonfinite MERO-BP prior offset");
+    }
+    return value;
 }
 
 std::size_t OffsetMemory::total() const noexcept {
@@ -96,7 +105,7 @@ void PriorOffset::reset() noexcept {
 }
 
 void PriorOffset::begin_iteration(std::uint64_t iteration, const double* prior,
-                                  std::uint64_t shot_key) noexcept {
+                                  std::uint64_t shot_key) {
     collect_ = parameters_.enabled && iteration >= parameters_.first_iteration - parameters_.window;
     if (!collect_) {
         return;
@@ -145,12 +154,16 @@ void PriorOffset::begin_iteration(std::uint64_t iteration, const double* prior,
     }
 }
 
-void PriorOffset::record(std::size_t variable, double marginal, double positive, double negative) noexcept {
+void PriorOffset::record(std::size_t variable, double marginal, double positive, double negative) {
     if (!collect_) {
         return;
     }
     if (block_history_) {
-        marginal_history_[variable] += marginal;
+        const double total = marginal_history_[variable] + marginal;
+        if (!std::isfinite(total)) {
+            throw std::overflow_error("nonfinite MERO-BP offset history sum");
+        }
+        marginal_history_[variable] = total;
         positive_history_[variable] = std::max(positive_history_[variable], positive);
         negative_history_[variable] = std::max(negative_history_[variable], negative);
     } else {

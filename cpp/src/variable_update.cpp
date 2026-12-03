@@ -19,6 +19,9 @@ void update_variable(const std::uint32_t* edges, std::size_t degree, const doubl
                      double clip, double& marginal, double& positive, double& negative) {
     const double memory = gamma * (old_marginal - prior);
     const double base = (prior + memory) + offset;
+    if (!std::isfinite(base)) {
+        throw std::overflow_error("nonfinite MERO-BP variable base");
+    }
     double total = 0.0;
     double forward = base;
     for (std::size_t position = 0; position < degree; ++position) {

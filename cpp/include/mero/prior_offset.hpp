@@ -12,8 +12,8 @@ namespace mero {
 // Schedule helpers operate on validated parameters. A zero index denotes no pulse.
 std::uint64_t offset_pulse_index(std::uint64_t iteration, const OffsetParameters& parameters) noexcept;
 const OffsetPhase& offset_phase(std::uint64_t iteration, const OffsetParameters& parameters) noexcept;
-bool offset_eligible(double prior, double sum, const OffsetPhase& phase) noexcept;
-double offset_choice(double positive, double negative, double uniform, const OffsetPhase& phase) noexcept;
+bool offset_eligible(double prior, double sum, const OffsetPhase& phase);
+double offset_choice(double positive, double negative, double uniform, const OffsetPhase& phase);
 
 struct OffsetMemory {
     std::size_t values;
@@ -34,8 +34,8 @@ public:
 
     void reset() noexcept;
     // Stage one full pass before recording its new marginal and edge extrema.
-    void begin_iteration(std::uint64_t iteration, const double* prior, std::uint64_t shot_key) noexcept;
-    void record(std::size_t variable, double marginal, double positive, double negative) noexcept;
+    void begin_iteration(std::uint64_t iteration, const double* prior, std::uint64_t shot_key);
+    void record(std::size_t variable, double marginal, double positive, double negative);
     double value(std::size_t variable) const noexcept {
         return parameters_.enabled ? values_[variable] : 0.0;
     }

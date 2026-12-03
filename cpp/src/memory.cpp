@@ -18,17 +18,28 @@ std::size_t ring_size(std::size_t variables, std::uint32_t window) {
 
 }  // namespace
 
-MarginalHistory::MarginalHistory(std::size_t variables, const MemoryParameters& parameters)
+MarginalHistory::MarginalHistory(std::size_t variables, const MemoryParameters& parameters,
+                                 std::optional<std::size_t> limit)
+    : MarginalHistory(variables, parameters, BufferBudget(limit)) {}
+
+MarginalHistory::MarginalHistory(std::size_t variables, const MemoryParameters& parameters,
+                                 BufferBudget budget)
     : variables_(variables),
       parameters_(parameters),
       mean_reciprocal_(1.0 / parameters.mean_window),
       absolute_reciprocal_(1.0 / parameters.absolute_window),
-      mean_ring_(ring_size(variables, parameters.mean_window)),
-      absolute_ring_(parameters.mean_window == parameters.absolute_window
-                         ? 0
-                         : ring_size(variables, parameters.absolute_window)),
-      mean_sum_(variables),
-      absolute_sum_(variables) {}
+      mean_ring_((check_workspace_budget(planned_bytes(variables, parameters), budget.remaining()),
+                  budget.allocate<double>(ring_size(variables, parameters.mean_window)))),
+      absolute_ring_(budget.allocate<double>(parameters.mean_window == parameters.absolute_window
+                                                 ? 0
+                                                 : ring_size(variables, parameters.absolute_window))),
+      mean_sum_(budget.allocate<double>(variables)),
+      absolute_sum_(budget.allocate<double>(variables)) {}
+
+std::size_t MarginalHistory::memory_bytes() const {
+    return capacity_bytes(mean_ring_) + capacity_bytes(absolute_ring_) + capacity_bytes(mean_sum_) +
+           capacity_bytes(absolute_sum_);
+}
 
 std::size_t MarginalHistory::planned_bytes(std::size_t variables, const MemoryParameters& parameters) {
     if (!parameters.mean_window || !parameters.absolute_window || !parameters.recompute_interval) {

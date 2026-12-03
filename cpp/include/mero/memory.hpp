@@ -1,5 +1,6 @@
 #pragma once
 
+#include "mero/capacity.hpp"
 #include "mero/parameters.hpp"
 
 #include <cstddef>
@@ -15,7 +16,9 @@ struct HistoryStatistics {
 
 class MarginalHistory {
 public:
-    MarginalHistory(std::size_t variables, const MemoryParameters& parameters);
+    MarginalHistory(std::size_t variables, const MemoryParameters& parameters,
+                    std::optional<std::size_t> budget = std::nullopt);
+    std::size_t memory_bytes() const;
     static std::size_t planned_bytes(std::size_t variables, const MemoryParameters& parameters);
     void reset(const double* prior);
     HistoryStatistics statistics(std::size_t variable) const;
@@ -27,6 +30,8 @@ public:
     const std::vector<double>& absolute_sum() const { return absolute_sum_; }
 
 private:
+    MarginalHistory(std::size_t variables, const MemoryParameters& parameters, BufferBudget budget);
+
     std::size_t variables_;
     MemoryParameters parameters_;
     double mean_reciprocal_;

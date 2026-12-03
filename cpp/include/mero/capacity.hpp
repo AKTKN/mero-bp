@@ -37,10 +37,35 @@ std::size_t capacity_bytes(const std::vector<T>& vector) {
 }
 
 inline void check_workspace_budget(std::size_t bytes, std::optional<std::size_t> limit) {
-    if (limit && (*limit == 0 || bytes > *limit)) {
+    if (limit && bytes > *limit) {
         throw std::length_error("MERO-BP requires " + std::to_string(bytes) +
                                 " owned workspace bytes, limit is " + std::to_string(*limit));
     }
 }
+
+class BufferBudget {
+public:
+    explicit BufferBudget(std::optional<std::size_t> limit) : remaining_(limit) {}
+
+    template <class T>
+    std::vector<T> allocate(std::size_t count) {
+        check_workspace_budget(planned_bytes<T>(count), remaining_);
+        std::vector<T> result(count);
+        charge(capacity_bytes(result));
+        return result;
+    }
+
+    void charge(std::size_t bytes) {
+        check_workspace_budget(bytes, remaining_);
+        if (remaining_) {
+            *remaining_ -= bytes;
+        }
+    }
+
+    std::optional<std::size_t> remaining() const { return remaining_; }
+
+private:
+    std::optional<std::size_t> remaining_;
+};
 
 }  // namespace mero

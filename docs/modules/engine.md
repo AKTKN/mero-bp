@@ -1,23 +1,9 @@
 # Workspace, iteration order and stopping
 
-Status: planned; update with actual symbols and tests during implementation.
+`Decoder` owns a sparse `Graph`, an immutable float64 prior and normalized parameters, and one `Workspace`. The constructor checks the complete native allocation plan against any supplied cap. It accounts for the exact maximum variable degree when a conservative prefix estimate would exceed that cap. The temporary degree counts used for this refinement are destroyed before constructing any retained buffers.
 
-## Files and ownership
+Each nontrivial shot restores old V2C to L, resets C2V history, resets offset state, and fills marginal history from L. The first complete C2V sweep finishes before any outgoing V2C changes. Each variable consumes its previous marginal and history while writing its current values. Completed node summaries feed later offset pulses. The engine tests parity after producing the current hard candidate and stops at the first match. Zero syndrome returns the initial candidate, and cap exhaustion returns the final candidate and its actual diagnostics.
 
-workspace.hpp/.cpp; decoder.hpp/.cpp. Parent assigns file ownership before concurrent edits.
+`decode` accepts a binary syndrome and uint64 shot ID. `decode_batch` walks the caller's rows sequentially using the same private shot path. Packed calls decode one row at a time through private syndrome/observable scratch. Both calls enforce a nonblocking RAII guard. Caller-owned outputs receive O times the final hard candidate, immutable-prior correction weight, iteration count, convergence, and optional final R.
 
-## Interface
-
-Immutable graph/config plus one syndrome and uint64 ID; final observable vector, original-prior cost, iterations, convergence and optional final R.
-
-## Invariants
-
-Flooding boundary before node updates. Independent per-shot reset including zero-syndrome fast exit. Stop first valid parity; on cap return last candidate. No truth, restart, postprocessing or best-so-far fallback.
-
-## Verification and resources
-
-Six tiny complete decodes, all five archived goldens, bounded intermediate probes, cap/phase/reset cases and reuse after error. One reusable workspace, no production trajectory or inner threads.
-
-## Implementation record
-
-Record actual public symbols, buffers/lifetimes, executed test names and the relevant docs/phase_results record here. Add measured performance changes only after the corresponding parity tests pass.
+The decoder retains three binary64 edge arrays, one R vector, the prior, degree-bounded prefix scratch, marginal histories and node offsets. Hard bits and packed input/output scratch use one byte per entry. The 25-entry accounting lists every owned vector payload and counts shared history once. No trajectories are retained. A C++ test probe can observe explicit iteration values via a callback without changing arithmetic or allocated workspace. [Phase 3 evidence](../phase_results/phase_03.md)

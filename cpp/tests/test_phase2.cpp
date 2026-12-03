@@ -225,6 +225,35 @@ void test_offset_replacement() {
     REQUIRE(exact(offsets.value(0), +0.0));
 }
 
+void test_offset_overflow() {
+    const auto largest = std::numeric_limits<double>::max();
+    const double prior[]{2};
+    auto phase = mero::OffsetParameters{}.phases.front();
+    phase.threshold = largest;
+    REQUIRE(throws<std::overflow_error>([&] { mero::offset_eligible(2, 0, phase); }));
+
+    const mero::OffsetParameters defaults;
+    mero::PriorOffset block(1, defaults);
+    block.reset();
+    block.begin_iteration(55, prior, 0);
+    block.record(0, largest, largest, 0);
+    block.begin_iteration(56, prior, 0);
+    REQUIRE(throws<std::overflow_error>([&] { block.record(0, largest, largest, 0); }));
+
+    auto custom = defaults;
+    custom.first_iteration = 4;
+    custom.window = 3;
+    custom.period = 2;
+    custom.phases = {defaults.phases.back()};
+    mero::PriorOffset rolling(1, custom);
+    rolling.reset();
+    for (std::uint64_t iteration = 1; iteration <= 3; ++iteration) {
+        rolling.begin_iteration(iteration, prior, 0);
+        rolling.record(0, largest, largest, 0);
+    }
+    REQUIRE(throws<std::overflow_error>([&] { rolling.begin_iteration(4, prior, 0); }));
+}
+
 struct OffsetFrame {
     TestRow marginal;
     std::array<double, 3> messages;
@@ -322,6 +351,7 @@ int main() {
         test_rng_vectors();
         test_clock_and_branches();
         test_offset_replacement();
+        test_offset_overflow();
         const mero::OffsetParameters defaults;
         test_offset_against_full_history(defaults, 18065);
         auto rolling = defaults;
