@@ -35,6 +35,3 @@ markers = [
 [tool.ruff]
 line-length = 100
 target-version = "py310"
-
-# This is build scaffolding. Phase 1 creates the numerical sources and Phase 4
-# completes wheel installation and the public API. No completed decoder exists yet.

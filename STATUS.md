@@ -6,7 +6,7 @@ The specification, prompts, build scaffold and data-only conformance fixtures ar
 
 ## Current task
 
-Verify the wheel and public batch paths.
+Verify the native external factory and pinned simulator runs.
 
 ## Phase ledger
 
@@ -16,7 +16,7 @@ Verify the wheel and public batch paths.
 | 1 | Sparse graph, parameters and numerical units | LOCAL_VERIFIED | [Evidence](docs/phase_results/phase_01.md) | See Git log | PUSH_BLOCKED |
 | 2 | History, memory, RNG and offset units | LOCAL_VERIFIED | [Evidence](docs/phase_results/phase_02.md) | See Git log | PUSH_BLOCKED |
 | 3 | Complete scalar C++ decoder | LOCAL_VERIFIED | [Evidence](docs/phase_results/phase_03.md) | See Git log | PUSH_BLOCKED |
-| 4 | Python API, single/batch/detail paths | NOT_STARTED | — | — | — |
+| 4 | Python API, single/batch/detail paths | LOCAL_VERIFIED | [Evidence](docs/phase_results/phase_04.md) | See Git log | PUSH_BLOCKED |
 | 5 | Native qec-decoder-sim integration | NOT_STARTED | — | — | — |
 | 6 | Correctness-preserving optimization | NOT_STARTED | — | — | — |
 | 7 | Surface/BB72 smoke experiments and rsmf figures | NOT_STARTED | — | — | — |

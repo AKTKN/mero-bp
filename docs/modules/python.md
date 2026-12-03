@@ -1,23 +1,19 @@
-# Bindings and public Python API
+# Python bindings and bounded I/O
 
-Status: planned; update with actual symbols and tests during implementation.
+`MeroBPDecoder` converts binary dense arrays and SciPy CSR/CSC to owned canonical native topology. It rejects duplicate sparse coordinates even when either entry is an explicit zero. The public parameter objects are frozen and normalize over the C++ default snapshot. `parameters_sha256` identifies the normalized scientific configuration.
 
-## Files and ownership
+Compatible contiguous and aligned bool/uint8 input and uint64 IDs can be borrowed for a call. Other supported input layouts and integer ID sequences are converted within the explicit I/O budget. Each packed syndrome is unpacked into one native row. Content IDs use the specified BLAKE2b payload before entering C++. The native functions retain Python input/output owners and release the GIL only during pure C++ decoding. An instance guard rejects a concurrent decoding region on the same object.
 
-cpp/src/bindings.cpp; python/mero_bp/decoder.py; parameters/result modules. Parent assigns file ownership before concurrent edits.
+Outputs are read-only owning arrays. With `get_detail=False`, the results contain only predictions and scalar diagnostics, using B × (K + 13) bytes for unpacked predictions. Details add B × N × 8 bytes. Neither path builds a batch of corrections.
 
-## Interface
+`iter_decode_batches` bounds the per-chunk output and staging conversions. This example calls the iterator with a memory-mapped syndrome array and writes only the requested marginals, one chunk at a time.
 
-Constructor H/O/prior/parameters/get_detail; decode and decode_batch with explicit packed flags and optional IDs. Result shapes/dtypes are in python_api.md.
+```python
+next_row = 0
+for batch in decoder.iter_decode_batches(syndrome_memmap, batch_size=64):
+    end = next_row + len(batch.iterations)
+    marginal_memmap[next_row:end] = batch.marginals
+    next_row = end
+```
 
-## Invariants
-
-Retain input/output ownership while GIL is released. Return owning arrays. Nonblocking instance busy guard with RAII cleanup. Default syndrome-content hash is stable; explicit IDs override it.
-
-## Verification and resources
-
-Single/batch/chunk/process equality, empty/noncontiguous/invalid input, copy lifetimes, GIL and guard, config serialization, wheel install. Output marginal memory is O(S*N) only when requested.
-
-## Implementation record
-
-Record actual public symbols, buffers/lifetimes, executed test names and the relevant docs/phase_results record here. Add measured performance changes only after the corresponding parity tests pass.
+The caller owns the input and decides which results to retain. The iterator holds no previous chunks. [API](../python_api.md) [Phase 4 evidence](../phase_results/phase_04.md)

@@ -30,3 +30,5 @@ D22 (Phase 1): Use canonical CSR with checked uint32 column/edge IDs and uint64 
 D23 (Phase 2): Share equal-window marginal history values and keep both ordered sums. Use chronological block statistics for window equal to period and slot-major rolling node summaries otherwise. Both paths were compared against independent window/history oracles.
 
 D24 (Phase 3): Keep one flooding workspace and one common shot implementation for single and batch calls. Planning checks retained native buffers before construction and accounts for their actual capacities. Explicit nonfinite errors cover extreme finite overrides without changing the historical trajectories.
+
+D25 (Phase 4): Build the binding's exact-size owning arrays before releasing the GIL. Return read-only arrays and use a native single-shot layout to retain ownership across NumPy versions. Check result and staging bytes separately so bounded chunking works with borrowed, strided and packed inputs.

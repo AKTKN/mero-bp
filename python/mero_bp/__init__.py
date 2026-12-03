@@ -1,6 +1,15 @@
-"""MERO-BP package scaffold; the public decoder is implemented in Phase 4.
+"""MERO-BP sparse message-memory decoder."""
 
-The setup kit intentionally exports no dummy decoder or fake numerical result.
-"""
+from .decoder import DecodeBatchResult, DecodeResult, IOPolicy, MeroBPDecoder
+from .parameters import MemoryParameters, MeroBPParameters, OffsetParameters, OffsetPhase
 
-__version__ = "0.1.0.dev0"
+__all__ = [
+    "DecodeBatchResult",
+    "DecodeResult",
+    "IOPolicy",
+    "MemoryParameters",
+    "MeroBPDecoder",
+    "MeroBPParameters",
+    "OffsetParameters",
+    "OffsetPhase",
+]

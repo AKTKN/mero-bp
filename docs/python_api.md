@@ -4,7 +4,7 @@ The import package is `mero_bp`; the distribution name is `mero-bp`. Keep NumPy 
 
 ## Constructor and parameters
 
-Proposed public signature, to implement without semantic changes:
+Public constructor
 
 ```python
 MeroBPDecoder(
@@ -81,7 +81,7 @@ Use a nonblocking per-instance busy guard with exception-safe RAII. Overlapping 
 
 For detailed batches, output memory is 8*S*N bytes plus other outputs. Implement the bounded iterator and request-byte policy below, with a documented chunked usage example. Do not unpack/store a whole giant packed input. Requested final marginals are materialized only within the permitted output budget. The native simulator factory sets get_detail=False.
 
-## Example after Phase 4
+## Example
 
 ```python
 import numpy as np
@@ -99,8 +99,6 @@ batch = decoder.decode_batch(np.array([[1], [0]], dtype=np.uint8),
                              shot_ids=np.array([7, 8], dtype=np.uint64))
 assert batch.iterations.tolist() == [1, 0]
 ```
-
-This is the target API; the setup kit does not claim it is implemented already.
 
 ## Bounded large-input API (implementation requirement)
 

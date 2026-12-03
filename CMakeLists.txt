@@ -10,19 +10,17 @@ option(MERO_BUILD_PYTHON "Build the Python extension" OFF)
 option(MERO_BUILD_TESTS "Build standalone C++ tests" ON)
 option(MERO_ENABLE_SANITIZERS "Enable address/undefined sanitizers" OFF)
 
-# Source implementations are produced incrementally in Phases 1-3. Keep this
-# explicit failure until the first real numerical module exists; never pass an
-# empty CTest suite as evidence that an unimplemented decoder is correct.
-if(NOT EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/cpp/src/graph.cpp")
-  message(FATAL_ERROR "MERO-BP setup scaffold: implement Phase 1 before compiling the core. See START_PROMPT.txt.")
-endif()
-
-set(MERO_CORE_SOURCES cpp/src/graph.cpp)
-foreach(unit parameters check_update variable_update memory prior_offset hard_decision workspace decoder)
-  if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/cpp/src/${unit}.cpp")
-    list(APPEND MERO_CORE_SOURCES "cpp/src/${unit}.cpp")
-  endif()
-endforeach()
+set(MERO_CORE_SOURCES
+  cpp/src/graph.cpp
+  cpp/src/parameters.cpp
+  cpp/src/check_update.cpp
+  cpp/src/variable_update.cpp
+  cpp/src/memory.cpp
+  cpp/src/prior_offset.cpp
+  cpp/src/hard_decision.cpp
+  cpp/src/workspace.cpp
+  cpp/src/decoder.cpp
+)
 add_library(mero_core STATIC ${MERO_CORE_SOURCES})
 target_include_directories(mero_core PUBLIC cpp/include)
 set_target_properties(mero_core PROPERTIES POSITION_INDEPENDENT_CODE ON)
@@ -46,16 +44,10 @@ endif()
 
 if(MERO_BUILD_TESTS)
   enable_testing()
-  if(NOT EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/cpp/tests/CMakeLists.txt")
-    message(FATAL_ERROR "Create real standalone unit tests in Phase 1 before accepting a build.")
-  endif()
   add_subdirectory(cpp/tests)
 endif()
 
 if(MERO_BUILD_PYTHON)
-  if(NOT EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/cpp/src/bindings.cpp")
-    message(FATAL_ERROR "Python bindings are implemented in Phase 4; use MERO_BUILD_PYTHON=OFF for C++ phases.")
-  endif()
   find_package(Python COMPONENTS Interpreter Development.Module REQUIRED)
   find_package(pybind11 CONFIG REQUIRED)
   pybind11_add_module(_core MODULE NO_EXTRAS cpp/src/bindings.cpp)
