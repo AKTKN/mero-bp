@@ -6,14 +6,14 @@ The specification, prompts, build scaffold and data-only conformance fixtures ar
 
 ## Current task
 
-Implement Phase 1 using the verified environment and pinned simulator.
+Implement Phase 2 history, keyed RNG and offset units.
 
 ## Phase ledger
 
 | Phase | Work | State | Evidence | Commit | Push |
 |---|---|---|---|---|---|
 | 0 | Environment, contracts and build scaffold | LOCAL_VERIFIED | [Evidence](docs/phase_results/phase_00.md) | See Git log | PUSH_BLOCKED |
-| 1 | Sparse graph, parameters and numerical units | NOT_STARTED | — | — | — |
+| 1 | Sparse graph, parameters and numerical units | LOCAL_VERIFIED | [Evidence](docs/phase_results/phase_01.md) | See Git log | PUSH_BLOCKED |
 | 2 | History, memory, RNG and offset units | NOT_STARTED | — | — | — |
 | 3 | Complete scalar C++ decoder | NOT_STARTED | — | — | — |
 | 4 | Python API, single/batch/detail paths | NOT_STARTED | — | — | — |

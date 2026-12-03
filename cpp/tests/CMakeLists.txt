@@ -1,0 +1,7 @@
+foreach(phase RANGE 1 3)
+  if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/test_phase${phase}.cpp")
+    add_executable(test_phase${phase} test_phase${phase}.cpp)
+    target_link_libraries(test_phase${phase} PRIVATE mero_core)
+    add_test(NAME phase${phase} COMMAND test_phase${phase})
+  endif()
+endforeach()

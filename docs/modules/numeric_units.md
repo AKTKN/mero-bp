@@ -1,23 +1,11 @@
 # Check and variable calculations
 
-Status: planned; update with actual symbols and tests during implementation.
+`check_update_row` maps the previous check-local V2C values and a syndrome bit to current C2V messages in check-major order. `check_update` applies it to each CSR check. The kernel preserves tied minima and signed zeros, handles empty checks, and applies the configured saturation to degree-one constraints.
 
-## Files and ownership
+`update_variable` accepts a variable's ordered edge IDs, current C2V, previous marginal, old edge histories, prior, strength and offset. It writes the new marginal, V2C and C2V history plus positive and negative extrema across that marginal and outgoing edges. The caller supplies prefix scratch with at least the variable's degree. Q starts at positive zero. The marginal excludes common memory. V2C uses ordered prefix/reverse suffix sums and subtracts old destination history before the corresponding history entry is updated. Both outputs apply independent clipping.
 
-check_update.hpp/.cpp; variable_update.hpp/.cpp; hard_decision.hpp/.cpp. Parent assigns file ownership before concurrent edits.
+`hard_decisions` sets a bit for each nonpositive marginal. `multiply_gf2` handles H or O in sparse row order, `syndrome_matches` tests H against the requested syndrome, and `pack_bits` uses zero-padded little-endian bytes. `correction_weight` sums immutable prior LLRs in original variable order.
 
-## Interface
+`Parameters::validate` checks the canonical C++ defaults and overrides under the schema in [parameters.md](../parameters.md). Checked allocation arithmetic lives in `capacity.hpp`. `prior_log_odds` validates probabilities before evaluating the specified logarithm and validates supplied LLRs directly.
 
-Frozen old V2C(E) and syndrome(M) produce current C2V(E). Node fields and old h produce independent R and outgoing v. Final hard bits produce H/O parity and original-prior weight.
-
-## Invariants
-
-Two minima with multiplicity and signbit; prefix/suffix order; R excludes common P; v includes P and old-h subtraction; independent clipping. Signed-zero carry/subtraction rules are normative.
-
-## Verification and resources
-
-Literal independent edge-exclusion oracle, hand-derived fields, raw-versus-clipped example, repeated minima, signed zero, packing and weight cases. Reusable prefix scratch O(max variable degree).
-
-## Implementation record
-
-Record actual public symbols, buffers/lifetimes, executed test names and the relevant docs/phase_results record here. Add measured performance changes only after the corresponding parity tests pass.
+Standalone Phase 1 tests cover both syndrome signs, ties, signed zeros, an independent exclusion oracle, hand-derived marginal and edge values, old history, GF(2) products, ordered correction cost, and invalid topology and parameters. [Evidence](../phase_results/phase_01.md)
