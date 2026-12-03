@@ -1,23 +1,7 @@
 # Marginal history and strength
 
-Status: planned; update with actual symbols and tests during implementation.
+`MarginalHistory(variables, MemoryParameters)` owns a slot-major mean ring, running mean sum and running absolute sum. Equal windows share the ring's marginal values. Unequal windows use a second ring with its own chronology. Buffers use binary64 and contain `N*W_mu + 2*N` doubles for equal windows or `N*(W_mu+W_A) + 2*N` doubles for unequal windows.
 
-## Files and ownership
+`reset(prior)` fills each slot with its original LLR and initializes each sum with window length times L. `statistics(variable)` gives the completed mean and absolute mean using precomputed reciprocals. `record(iteration, variable, marginal)` replaces slot `(iteration-1) % W` and updates each sum, recomputing in ascending physical slot order at the configured interval. `memory_strength` applies the warmup and selected formula using the old statistics.
 
-memory.hpp/.cpp; marginal ring fields in workspace. Parent assigns file ownership before concurrent edits.
-
-## Interface
-
-Prior L(N), previous completed R history and configured windows produce mu/A/gamma/P. New m and old h produce new h after outgoing v consumes old h.
-
-## Invariants
-
-Initialize each history slot with L; warmup updates rings/h while applied gamma=0. Default ring index and eight-pass physical-slot recomputation must match numerics.md. No hidden gain/h clamp.
-
-## Verification and resources
-
-Constant and alternating histories, unequal windows, initialization/wrap/recompute, first active memory update, old/new-state ordering. Shared ring when windows match; bounded O((W_mu+W_A)N) general storage.
-
-## Implementation record
-
-Record actual public symbols, buffers/lifetimes, executed test names and the relevant docs/phase_results record here. Add measured performance changes only after the corresponding parity tests pass.
+The tests check exact arithmetic with distinct windows and many wraparounds, periodic physical re-summing, synchronization with (old R), a constant history and an alternating history. [Evidence](../phase_results/phase_02.md)

@@ -26,3 +26,5 @@ D15: Keep numerical rules and fixtures; change the simulator pin and engineering
 D21 (Phase 0): Use the provided CPython 3.12 Conda environment and the adjacent exact simulator pin. Byte comparison against the installed package established source identity before native coding. Initialize extracted MERO sources on local main and retain phase commits while the remote is pending.
 
 D22 (Phase 1): Use canonical CSR with checked uint32 column/edge IDs and uint64 offsets. The variable permutation uses the check-major edge indices, preserving the specified accumulation order without duplicating messages.
+
+D23 (Phase 2): Share equal-window marginal history values and keep both ordered sums. Use chronological block statistics for window equal to period and slot-major rolling node summaries otherwise. Both paths were compared against independent window/history oracles.

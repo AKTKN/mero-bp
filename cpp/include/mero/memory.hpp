@@ -1,0 +1,43 @@
+#pragma once
+
+#include "mero/parameters.hpp"
+
+#include <cstddef>
+#include <cstdint>
+#include <vector>
+
+namespace mero {
+
+struct HistoryStatistics {
+    double mean;
+    double absolute_mean;
+};
+
+class MarginalHistory {
+public:
+    MarginalHistory(std::size_t variables, const MemoryParameters& parameters);
+    static std::size_t planned_bytes(std::size_t variables, const MemoryParameters& parameters);
+    void reset(const double* prior);
+    HistoryStatistics statistics(std::size_t variable) const;
+    void record(std::uint64_t iteration, std::size_t variable, double marginal);
+
+    const std::vector<double>& mean_ring() const { return mean_ring_; }
+    const std::vector<double>& absolute_ring() const { return absolute_ring_; }
+    const std::vector<double>& mean_sum() const { return mean_sum_; }
+    const std::vector<double>& absolute_sum() const { return absolute_sum_; }
+
+private:
+    std::size_t variables_;
+    MemoryParameters parameters_;
+    double mean_reciprocal_;
+    double absolute_reciprocal_;
+    std::vector<double> mean_ring_;
+    std::vector<double> absolute_ring_;
+    std::vector<double> mean_sum_;
+    std::vector<double> absolute_sum_;
+};
+
+double memory_strength(std::uint64_t iteration, double prior, HistoryStatistics statistics,
+                       const MemoryParameters& parameters);
+
+}  // namespace mero

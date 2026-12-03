@@ -6,7 +6,7 @@ The specification, prompts, build scaffold and data-only conformance fixtures ar
 
 ## Current task
 
-Implement Phase 2 history, keyed RNG and offset units.
+Integrate the reusable scalar decoder and run exact golden replays.
 
 ## Phase ledger
 
@@ -14,7 +14,7 @@ Implement Phase 2 history, keyed RNG and offset units.
 |---|---|---|---|---|---|
 | 0 | Environment, contracts and build scaffold | LOCAL_VERIFIED | [Evidence](docs/phase_results/phase_00.md) | See Git log | PUSH_BLOCKED |
 | 1 | Sparse graph, parameters and numerical units | LOCAL_VERIFIED | [Evidence](docs/phase_results/phase_01.md) | See Git log | PUSH_BLOCKED |
-| 2 | History, memory, RNG and offset units | NOT_STARTED | — | — | — |
+| 2 | History, memory, RNG and offset units | LOCAL_VERIFIED | [Evidence](docs/phase_results/phase_02.md) | See Git log | PUSH_BLOCKED |
 | 3 | Complete scalar C++ decoder | NOT_STARTED | — | — | — |
 | 4 | Python API, single/batch/detail paths | NOT_STARTED | — | — | — |
 | 5 | Native qec-decoder-sim integration | NOT_STARTED | — | — | — |
