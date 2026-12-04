@@ -1,0 +1,2130 @@
+{
+  "schema_version": 1,
+  "label": "Local validation pilot",
+  "lock_sha256": [
+    "0cda01e039f344fadef7da10be5a69daa4ae3851a7deac06cd41a7a38e1052ea",
+    "1dfd20d7e1b5e9ca267aeb2ae14d419095550e23dd5c60de3e97aa4196ecb2a5",
+    "30f86d74c4c21495d876e85661c43e9208acc7e56397a9b502976ff380e73a9b",
+    "38a968e42b391b8d8d1806dbcaf0b824262fe2524c5b7c4e505f27f8a9ba1b35",
+    "528105dd529981756652feddd685f9c1b8d7ba1cd44d60951517c55531fcc41b",
+    "75332ae78d96a1e62af86d5499a638d56a21f72491b33ac19b51c92603a3cdbf",
+    "7873795d6b23078c81ac4d8cfbfff2a2a032144827c515839768de20b9af5b22",
+    "814f64816613d88d8902ff55c69d6f1d13e5d8525e1ff0595d2f731f871929b2",
+    "91ef1d47dcc2f13edf5d4539ee6de23c7ea2787ba841ae280235c34167e5164b",
+    "ab7cc11c1fe0ff91a38adc48e75354a783e8ad943e738c4d65194d864e20559b",
+    "dbbea7d42651090b931187d23dca073cd753825289c361feb3deec187891c0d2",
+    "e20cb9f72e967fb1d8dbf29ec7834f30d3b51df2c9ce6ebccbcbe6f83be296db",
+    "f9fbbf9b98e5b7a4fb305402794389cbf76fe3853b933997a5342502f34a0ce7"
+  ],
+  "interval": "exact Clopper-Pearson 95%; Bonferroni 97.5% components for sums and differences",
+  "curves": [
+    {
+      "code": "bb144",
+      "p": "0.001",
+      "decoder": "mero",
+      "rounds": 12,
+      "shots_x": 256,
+      "shots_z": 256,
+      "mismatch_x": 0,
+      "mismatch_z": 0,
+      "failure_x": 0,
+      "failure_z": 0,
+      "complete_x": true,
+      "complete_z": true,
+      "paper_ler": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.002828603840188168
+      },
+      "failure_union_per_cycle": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.002828603840188168
+      }
+    },
+    {
+      "code": "bb144",
+      "p": "0.001",
+      "decoder": "priortilt",
+      "rounds": 12,
+      "shots_x": 256,
+      "shots_z": 256,
+      "mismatch_x": 0,
+      "mismatch_z": 0,
+      "failure_x": 0,
+      "failure_z": 0,
+      "complete_x": true,
+      "complete_z": true,
+      "paper_ler": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.002828603840188168
+      },
+      "failure_union_per_cycle": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.002828603840188168
+      }
+    },
+    {
+      "code": "bb144",
+      "p": "0.001",
+      "decoder": "relay",
+      "rounds": 12,
+      "shots_x": 256,
+      "shots_z": 256,
+      "mismatch_x": 0,
+      "mismatch_z": 0,
+      "failure_x": 0,
+      "failure_z": 0,
+      "complete_x": true,
+      "complete_z": true,
+      "paper_ler": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.002828603840188168
+      },
+      "failure_union_per_cycle": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.002828603840188168
+      }
+    },
+    {
+      "code": "bb144",
+      "p": "0.001",
+      "decoder": "beamsearch",
+      "rounds": 12,
+      "shots_x": 256,
+      "shots_z": 256,
+      "mismatch_x": 0,
+      "mismatch_z": 0,
+      "failure_x": 0,
+      "failure_z": 0,
+      "complete_x": true,
+      "complete_z": true,
+      "paper_ler": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.002828603840188168
+      },
+      "failure_union_per_cycle": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.002828603840188168
+      }
+    },
+    {
+      "code": "bb144",
+      "p": "0.002",
+      "decoder": "mero",
+      "rounds": 12,
+      "shots_x": 256,
+      "shots_z": 256,
+      "mismatch_x": 0,
+      "mismatch_z": 0,
+      "failure_x": 0,
+      "failure_z": 0,
+      "complete_x": true,
+      "complete_z": true,
+      "paper_ler": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.002828603840188168
+      },
+      "failure_union_per_cycle": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.002828603840188168
+      }
+    },
+    {
+      "code": "bb144",
+      "p": "0.002",
+      "decoder": "priortilt",
+      "rounds": 12,
+      "shots_x": 256,
+      "shots_z": 256,
+      "mismatch_x": 0,
+      "mismatch_z": 0,
+      "failure_x": 0,
+      "failure_z": 0,
+      "complete_x": true,
+      "complete_z": true,
+      "paper_ler": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.002828603840188168
+      },
+      "failure_union_per_cycle": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.002828603840188168
+      }
+    },
+    {
+      "code": "bb144",
+      "p": "0.002",
+      "decoder": "relay",
+      "rounds": 12,
+      "shots_x": 256,
+      "shots_z": 256,
+      "mismatch_x": 0,
+      "mismatch_z": 0,
+      "failure_x": 0,
+      "failure_z": 0,
+      "complete_x": true,
+      "complete_z": true,
+      "paper_ler": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.002828603840188168
+      },
+      "failure_union_per_cycle": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.002828603840188168
+      }
+    },
+    {
+      "code": "bb144",
+      "p": "0.002",
+      "decoder": "beamsearch",
+      "rounds": 12,
+      "shots_x": 256,
+      "shots_z": 256,
+      "mismatch_x": 0,
+      "mismatch_z": 0,
+      "failure_x": 0,
+      "failure_z": 0,
+      "complete_x": true,
+      "complete_z": true,
+      "paper_ler": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.002828603840188168
+      },
+      "failure_union_per_cycle": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.002828603840188168
+      }
+    },
+    {
+      "code": "bb144",
+      "p": "0.003",
+      "decoder": "mero",
+      "rounds": 12,
+      "shots_x": 256,
+      "shots_z": 256,
+      "mismatch_x": 2,
+      "mismatch_z": 0,
+      "failure_x": 2,
+      "failure_z": 0,
+      "complete_x": true,
+      "complete_z": true,
+      "paper_ler": {
+        "estimate": 0.0006510416666666666,
+        "low": 5.4485140799373765e-05,
+        "high": 0.004026847542073153
+      },
+      "failure_union_per_cycle": {
+        "estimate": 0.0006510416666666666,
+        "low": 5.4485140799373765e-05,
+        "high": 0.004026847542073153
+      }
+    },
+    {
+      "code": "bb144",
+      "p": "0.003",
+      "decoder": "priortilt",
+      "rounds": 12,
+      "shots_x": 256,
+      "shots_z": 256,
+      "mismatch_x": 0,
+      "mismatch_z": 0,
+      "failure_x": 0,
+      "failure_z": 0,
+      "complete_x": true,
+      "complete_z": true,
+      "paper_ler": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.002828603840188168
+      },
+      "failure_union_per_cycle": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.002828603840188168
+      }
+    },
+    {
+      "code": "bb144",
+      "p": "0.003",
+      "decoder": "relay",
+      "rounds": 12,
+      "shots_x": 256,
+      "shots_z": 256,
+      "mismatch_x": 0,
+      "mismatch_z": 0,
+      "failure_x": 0,
+      "failure_z": 0,
+      "complete_x": true,
+      "complete_z": true,
+      "paper_ler": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.002828603840188168
+      },
+      "failure_union_per_cycle": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.002828603840188168
+      }
+    },
+    {
+      "code": "bb144",
+      "p": "0.003",
+      "decoder": "beamsearch",
+      "rounds": 12,
+      "shots_x": 256,
+      "shots_z": 256,
+      "mismatch_x": 1,
+      "mismatch_z": 0,
+      "failure_x": 1,
+      "failure_z": 0,
+      "complete_x": true,
+      "complete_z": true,
+      "paper_ler": {
+        "estimate": 0.0003255208333333333,
+        "low": 4.094555070713086e-06,
+        "high": 0.00346973006014416
+      },
+      "failure_union_per_cycle": {
+        "estimate": 0.0003255208333333333,
+        "low": 4.094555070713086e-06,
+        "high": 0.00346973006014416
+      }
+    },
+    {
+      "code": "bb144",
+      "p": "0.004",
+      "decoder": "mero",
+      "rounds": 12,
+      "shots_x": 256,
+      "shots_z": 256,
+      "mismatch_x": 0,
+      "mismatch_z": 2,
+      "failure_x": 0,
+      "failure_z": 2,
+      "complete_x": true,
+      "complete_z": true,
+      "paper_ler": {
+        "estimate": 0.0006510416666666666,
+        "low": 5.4485140799373765e-05,
+        "high": 0.004026847542073153
+      },
+      "failure_union_per_cycle": {
+        "estimate": 0.0006510416666666666,
+        "low": 5.4485140799373765e-05,
+        "high": 0.004026847542073153
+      }
+    },
+    {
+      "code": "bb144",
+      "p": "0.004",
+      "decoder": "priortilt",
+      "rounds": 12,
+      "shots_x": 256,
+      "shots_z": 256,
+      "mismatch_x": 0,
+      "mismatch_z": 3,
+      "failure_x": 0,
+      "failure_z": 3,
+      "complete_x": true,
+      "complete_z": true,
+      "paper_ler": {
+        "estimate": 0.0009765625,
+        "low": 0.00015479119527642138,
+        "high": 0.004543149187719039
+      },
+      "failure_union_per_cycle": {
+        "estimate": 0.0009765625,
+        "low": 0.00015479119527642138,
+        "high": 0.004543149187719039
+      }
+    },
+    {
+      "code": "bb144",
+      "p": "0.004",
+      "decoder": "relay",
+      "rounds": 12,
+      "shots_x": 256,
+      "shots_z": 256,
+      "mismatch_x": 3,
+      "mismatch_z": 3,
+      "failure_x": 3,
+      "failure_z": 3,
+      "complete_x": true,
+      "complete_z": true,
+      "paper_ler": {
+        "estimate": 0.001953125,
+        "low": 0.00030958239055284276,
+        "high": 0.006257694535249909
+      },
+      "failure_union_per_cycle": {
+        "estimate": 0.001953125,
+        "low": 0.00030958239055284276,
+        "high": 0.006257694535249909
+      }
+    },
+    {
+      "code": "bb144",
+      "p": "0.004",
+      "decoder": "beamsearch",
+      "rounds": 12,
+      "shots_x": 256,
+      "shots_z": 256,
+      "mismatch_x": 2,
+      "mismatch_z": 4,
+      "failure_x": 2,
+      "failure_z": 4,
+      "complete_x": true,
+      "complete_z": true,
+      "paper_ler": {
+        "estimate": 0.001953125,
+        "low": 0.0003421811765725778,
+        "high": 0.006232244131324564
+      },
+      "failure_union_per_cycle": {
+        "estimate": 0.001953125,
+        "low": 0.0003421811765725778,
+        "high": 0.006232244131324564
+      }
+    },
+    {
+      "code": "bb144",
+      "p": "0.005",
+      "decoder": "mero",
+      "rounds": 12,
+      "shots_x": 256,
+      "shots_z": 256,
+      "mismatch_x": 11,
+      "mismatch_z": 6,
+      "failure_x": 11,
+      "failure_z": 6,
+      "complete_x": true,
+      "complete_z": true,
+      "paper_ler": {
+        "estimate": 0.005533854166666667,
+        "low": 0.0022360973426626307,
+        "high": 0.011273870915552549
+      },
+      "failure_union_per_cycle": {
+        "estimate": 0.005533854166666667,
+        "low": 0.0022360973426626307,
+        "high": 0.011273870915552549
+      }
+    },
+    {
+      "code": "bb144",
+      "p": "0.005",
+      "decoder": "priortilt",
+      "rounds": 12,
+      "shots_x": 256,
+      "shots_z": 256,
+      "mismatch_x": 6,
+      "mismatch_z": 9,
+      "failure_x": 6,
+      "failure_z": 9,
+      "complete_x": true,
+      "complete_z": true,
+      "paper_ler": {
+        "estimate": 0.0048828125,
+        "low": 0.0018103860356438884,
+        "high": 0.0104261472208003
+      },
+      "failure_union_per_cycle": {
+        "estimate": 0.0048828125,
+        "low": 0.0018103860356438884,
+        "high": 0.0104261472208003
+      }
+    },
+    {
+      "code": "bb144",
+      "p": "0.005",
+      "decoder": "relay",
+      "rounds": 12,
+      "shots_x": 256,
+      "shots_z": 256,
+      "mismatch_x": 20,
+      "mismatch_z": 13,
+      "failure_x": 20,
+      "failure_z": 13,
+      "complete_x": true,
+      "complete_z": true,
+      "paper_ler": {
+        "estimate": 0.0107421875,
+        "low": 0.005816493107578652,
+        "high": 0.01789465515857619
+      },
+      "failure_union_per_cycle": {
+        "estimate": 0.0107421875,
+        "low": 0.005816493107578652,
+        "high": 0.01789465515857619
+      }
+    },
+    {
+      "code": "bb144",
+      "p": "0.005",
+      "decoder": "beamsearch",
+      "rounds": 12,
+      "shots_x": 256,
+      "shots_z": 256,
+      "mismatch_x": 21,
+      "mismatch_z": 16,
+      "failure_x": 21,
+      "failure_z": 17,
+      "complete_x": true,
+      "complete_z": true,
+      "paper_ler": {
+        "estimate": 0.012044270833333334,
+        "low": 0.006768356667927738,
+        "high": 0.01949846486539658
+      },
+      "failure_union_per_cycle": {
+        "estimate": 0.012369791666666666,
+        "low": 0.00700874947329148,
+        "high": 0.01989719974248006
+      }
+    },
+    {
+      "code": "bb70",
+      "p": "0.0005",
+      "decoder": "mero",
+      "rounds": 9,
+      "shots_x": 256,
+      "shots_z": 256,
+      "mismatch_x": 0,
+      "mismatch_z": 0,
+      "failure_x": 0,
+      "failure_z": 0,
+      "complete_x": true,
+      "complete_z": true,
+      "paper_ler": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.0037714717869175574
+      },
+      "failure_union_per_cycle": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.0037714717869175574
+      }
+    },
+    {
+      "code": "bb70",
+      "p": "0.0005",
+      "decoder": "priortilt",
+      "rounds": 9,
+      "shots_x": 256,
+      "shots_z": 256,
+      "mismatch_x": 0,
+      "mismatch_z": 0,
+      "failure_x": 0,
+      "failure_z": 0,
+      "complete_x": true,
+      "complete_z": true,
+      "paper_ler": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.0037714717869175574
+      },
+      "failure_union_per_cycle": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.0037714717869175574
+      }
+    },
+    {
+      "code": "bb70",
+      "p": "0.0005",
+      "decoder": "relay",
+      "rounds": 9,
+      "shots_x": 256,
+      "shots_z": 256,
+      "mismatch_x": 0,
+      "mismatch_z": 0,
+      "failure_x": 0,
+      "failure_z": 0,
+      "complete_x": true,
+      "complete_z": true,
+      "paper_ler": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.0037714717869175574
+      },
+      "failure_union_per_cycle": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.0037714717869175574
+      }
+    },
+    {
+      "code": "bb70",
+      "p": "0.0005",
+      "decoder": "beamsearch",
+      "rounds": 9,
+      "shots_x": 256,
+      "shots_z": 256,
+      "mismatch_x": 0,
+      "mismatch_z": 0,
+      "failure_x": 0,
+      "failure_z": 0,
+      "complete_x": true,
+      "complete_z": true,
+      "paper_ler": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.0037714717869175574
+      },
+      "failure_union_per_cycle": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.0037714717869175574
+      }
+    },
+    {
+      "code": "bb70",
+      "p": "0.0008",
+      "decoder": "mero",
+      "rounds": 9,
+      "shots_x": 256,
+      "shots_z": 256,
+      "mismatch_x": 0,
+      "mismatch_z": 0,
+      "failure_x": 0,
+      "failure_z": 0,
+      "complete_x": true,
+      "complete_z": true,
+      "paper_ler": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.0037714717869175574
+      },
+      "failure_union_per_cycle": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.0037714717869175574
+      }
+    },
+    {
+      "code": "bb70",
+      "p": "0.0008",
+      "decoder": "priortilt",
+      "rounds": 9,
+      "shots_x": 256,
+      "shots_z": 256,
+      "mismatch_x": 0,
+      "mismatch_z": 0,
+      "failure_x": 0,
+      "failure_z": 0,
+      "complete_x": true,
+      "complete_z": true,
+      "paper_ler": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.0037714717869175574
+      },
+      "failure_union_per_cycle": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.0037714717869175574
+      }
+    },
+    {
+      "code": "bb70",
+      "p": "0.0008",
+      "decoder": "relay",
+      "rounds": 9,
+      "shots_x": 256,
+      "shots_z": 256,
+      "mismatch_x": 0,
+      "mismatch_z": 0,
+      "failure_x": 0,
+      "failure_z": 0,
+      "complete_x": true,
+      "complete_z": true,
+      "paper_ler": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.0037714717869175574
+      },
+      "failure_union_per_cycle": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.0037714717869175574
+      }
+    },
+    {
+      "code": "bb70",
+      "p": "0.0008",
+      "decoder": "beamsearch",
+      "rounds": 9,
+      "shots_x": 256,
+      "shots_z": 256,
+      "mismatch_x": 0,
+      "mismatch_z": 0,
+      "failure_x": 0,
+      "failure_z": 0,
+      "complete_x": true,
+      "complete_z": true,
+      "paper_ler": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.0037714717869175574
+      },
+      "failure_union_per_cycle": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.0037714717869175574
+      }
+    },
+    {
+      "code": "bb70",
+      "p": "0.001",
+      "decoder": "mero",
+      "rounds": 9,
+      "shots_x": 256,
+      "shots_z": 256,
+      "mismatch_x": 0,
+      "mismatch_z": 0,
+      "failure_x": 0,
+      "failure_z": 0,
+      "complete_x": true,
+      "complete_z": true,
+      "paper_ler": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.0037714717869175574
+      },
+      "failure_union_per_cycle": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.0037714717869175574
+      }
+    },
+    {
+      "code": "bb70",
+      "p": "0.001",
+      "decoder": "priortilt",
+      "rounds": 9,
+      "shots_x": 256,
+      "shots_z": 256,
+      "mismatch_x": 0,
+      "mismatch_z": 0,
+      "failure_x": 0,
+      "failure_z": 0,
+      "complete_x": true,
+      "complete_z": true,
+      "paper_ler": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.0037714717869175574
+      },
+      "failure_union_per_cycle": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.0037714717869175574
+      }
+    },
+    {
+      "code": "bb70",
+      "p": "0.001",
+      "decoder": "relay",
+      "rounds": 9,
+      "shots_x": 256,
+      "shots_z": 256,
+      "mismatch_x": 0,
+      "mismatch_z": 0,
+      "failure_x": 0,
+      "failure_z": 0,
+      "complete_x": true,
+      "complete_z": true,
+      "paper_ler": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.0037714717869175574
+      },
+      "failure_union_per_cycle": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.0037714717869175574
+      }
+    },
+    {
+      "code": "bb70",
+      "p": "0.001",
+      "decoder": "beamsearch",
+      "rounds": 9,
+      "shots_x": 256,
+      "shots_z": 256,
+      "mismatch_x": 0,
+      "mismatch_z": 0,
+      "failure_x": 0,
+      "failure_z": 0,
+      "complete_x": true,
+      "complete_z": true,
+      "paper_ler": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.0037714717869175574
+      },
+      "failure_union_per_cycle": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.0037714717869175574
+      }
+    },
+    {
+      "code": "bb70",
+      "p": "0.002",
+      "decoder": "mero",
+      "rounds": 9,
+      "shots_x": 256,
+      "shots_z": 256,
+      "mismatch_x": 0,
+      "mismatch_z": 0,
+      "failure_x": 0,
+      "failure_z": 0,
+      "complete_x": true,
+      "complete_z": true,
+      "paper_ler": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.0037714717869175574
+      },
+      "failure_union_per_cycle": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.0037714717869175574
+      }
+    },
+    {
+      "code": "bb70",
+      "p": "0.002",
+      "decoder": "priortilt",
+      "rounds": 9,
+      "shots_x": 256,
+      "shots_z": 256,
+      "mismatch_x": 0,
+      "mismatch_z": 0,
+      "failure_x": 0,
+      "failure_z": 0,
+      "complete_x": true,
+      "complete_z": true,
+      "paper_ler": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.0037714717869175574
+      },
+      "failure_union_per_cycle": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.0037714717869175574
+      }
+    },
+    {
+      "code": "bb70",
+      "p": "0.002",
+      "decoder": "relay",
+      "rounds": 9,
+      "shots_x": 256,
+      "shots_z": 256,
+      "mismatch_x": 0,
+      "mismatch_z": 0,
+      "failure_x": 0,
+      "failure_z": 0,
+      "complete_x": true,
+      "complete_z": true,
+      "paper_ler": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.0037714717869175574
+      },
+      "failure_union_per_cycle": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.0037714717869175574
+      }
+    },
+    {
+      "code": "bb70",
+      "p": "0.002",
+      "decoder": "beamsearch",
+      "rounds": 9,
+      "shots_x": 256,
+      "shots_z": 256,
+      "mismatch_x": 0,
+      "mismatch_z": 0,
+      "failure_x": 0,
+      "failure_z": 0,
+      "complete_x": true,
+      "complete_z": true,
+      "paper_ler": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.0037714717869175574
+      },
+      "failure_union_per_cycle": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.0037714717869175574
+      }
+    },
+    {
+      "code": "gb102",
+      "p": "0.0005",
+      "decoder": "mero",
+      "rounds": 9,
+      "shots_x": 256,
+      "shots_z": 256,
+      "mismatch_x": 0,
+      "mismatch_z": 0,
+      "failure_x": 0,
+      "failure_z": 0,
+      "complete_x": true,
+      "complete_z": true,
+      "paper_ler": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.0037714717869175574
+      },
+      "failure_union_per_cycle": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.0037714717869175574
+      }
+    },
+    {
+      "code": "gb102",
+      "p": "0.0005",
+      "decoder": "priortilt",
+      "rounds": 9,
+      "shots_x": 256,
+      "shots_z": 256,
+      "mismatch_x": 0,
+      "mismatch_z": 0,
+      "failure_x": 0,
+      "failure_z": 0,
+      "complete_x": true,
+      "complete_z": true,
+      "paper_ler": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.0037714717869175574
+      },
+      "failure_union_per_cycle": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.0037714717869175574
+      }
+    },
+    {
+      "code": "gb102",
+      "p": "0.0005",
+      "decoder": "relay",
+      "rounds": 9,
+      "shots_x": 256,
+      "shots_z": 256,
+      "mismatch_x": 0,
+      "mismatch_z": 0,
+      "failure_x": 0,
+      "failure_z": 0,
+      "complete_x": true,
+      "complete_z": true,
+      "paper_ler": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.0037714717869175574
+      },
+      "failure_union_per_cycle": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.0037714717869175574
+      }
+    },
+    {
+      "code": "gb102",
+      "p": "0.0005",
+      "decoder": "beamsearch",
+      "rounds": 9,
+      "shots_x": 256,
+      "shots_z": 256,
+      "mismatch_x": 0,
+      "mismatch_z": 0,
+      "failure_x": 0,
+      "failure_z": 0,
+      "complete_x": true,
+      "complete_z": true,
+      "paper_ler": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.0037714717869175574
+      },
+      "failure_union_per_cycle": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.0037714717869175574
+      }
+    },
+    {
+      "code": "gb102",
+      "p": "0.0008",
+      "decoder": "mero",
+      "rounds": 9,
+      "shots_x": 256,
+      "shots_z": 256,
+      "mismatch_x": 0,
+      "mismatch_z": 0,
+      "failure_x": 0,
+      "failure_z": 0,
+      "complete_x": true,
+      "complete_z": true,
+      "paper_ler": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.0037714717869175574
+      },
+      "failure_union_per_cycle": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.0037714717869175574
+      }
+    },
+    {
+      "code": "gb102",
+      "p": "0.0008",
+      "decoder": "priortilt",
+      "rounds": 9,
+      "shots_x": 256,
+      "shots_z": 256,
+      "mismatch_x": 0,
+      "mismatch_z": 0,
+      "failure_x": 0,
+      "failure_z": 0,
+      "complete_x": true,
+      "complete_z": true,
+      "paper_ler": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.0037714717869175574
+      },
+      "failure_union_per_cycle": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.0037714717869175574
+      }
+    },
+    {
+      "code": "gb102",
+      "p": "0.0008",
+      "decoder": "relay",
+      "rounds": 9,
+      "shots_x": 256,
+      "shots_z": 256,
+      "mismatch_x": 0,
+      "mismatch_z": 0,
+      "failure_x": 0,
+      "failure_z": 0,
+      "complete_x": true,
+      "complete_z": true,
+      "paper_ler": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.0037714717869175574
+      },
+      "failure_union_per_cycle": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.0037714717869175574
+      }
+    },
+    {
+      "code": "gb102",
+      "p": "0.0008",
+      "decoder": "beamsearch",
+      "rounds": 9,
+      "shots_x": 256,
+      "shots_z": 256,
+      "mismatch_x": 0,
+      "mismatch_z": 0,
+      "failure_x": 0,
+      "failure_z": 0,
+      "complete_x": true,
+      "complete_z": true,
+      "paper_ler": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.0037714717869175574
+      },
+      "failure_union_per_cycle": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.0037714717869175574
+      }
+    },
+    {
+      "code": "gb102",
+      "p": "0.001",
+      "decoder": "mero",
+      "rounds": 9,
+      "shots_x": 256,
+      "shots_z": 256,
+      "mismatch_x": 0,
+      "mismatch_z": 0,
+      "failure_x": 0,
+      "failure_z": 0,
+      "complete_x": true,
+      "complete_z": true,
+      "paper_ler": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.0037714717869175574
+      },
+      "failure_union_per_cycle": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.0037714717869175574
+      }
+    },
+    {
+      "code": "gb102",
+      "p": "0.001",
+      "decoder": "priortilt",
+      "rounds": 9,
+      "shots_x": 256,
+      "shots_z": 256,
+      "mismatch_x": 0,
+      "mismatch_z": 0,
+      "failure_x": 0,
+      "failure_z": 0,
+      "complete_x": true,
+      "complete_z": true,
+      "paper_ler": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.0037714717869175574
+      },
+      "failure_union_per_cycle": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.0037714717869175574
+      }
+    },
+    {
+      "code": "gb102",
+      "p": "0.001",
+      "decoder": "relay",
+      "rounds": 9,
+      "shots_x": 256,
+      "shots_z": 256,
+      "mismatch_x": 0,
+      "mismatch_z": 0,
+      "failure_x": 0,
+      "failure_z": 0,
+      "complete_x": true,
+      "complete_z": true,
+      "paper_ler": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.0037714717869175574
+      },
+      "failure_union_per_cycle": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.0037714717869175574
+      }
+    },
+    {
+      "code": "gb102",
+      "p": "0.001",
+      "decoder": "beamsearch",
+      "rounds": 9,
+      "shots_x": 256,
+      "shots_z": 256,
+      "mismatch_x": 0,
+      "mismatch_z": 0,
+      "failure_x": 0,
+      "failure_z": 0,
+      "complete_x": true,
+      "complete_z": true,
+      "paper_ler": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.0037714717869175574
+      },
+      "failure_union_per_cycle": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.0037714717869175574
+      }
+    },
+    {
+      "code": "gb102",
+      "p": "0.002",
+      "decoder": "mero",
+      "rounds": 9,
+      "shots_x": 256,
+      "shots_z": 256,
+      "mismatch_x": 0,
+      "mismatch_z": 0,
+      "failure_x": 0,
+      "failure_z": 0,
+      "complete_x": true,
+      "complete_z": true,
+      "paper_ler": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.0037714717869175574
+      },
+      "failure_union_per_cycle": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.0037714717869175574
+      }
+    },
+    {
+      "code": "gb102",
+      "p": "0.002",
+      "decoder": "priortilt",
+      "rounds": 9,
+      "shots_x": 256,
+      "shots_z": 256,
+      "mismatch_x": 0,
+      "mismatch_z": 0,
+      "failure_x": 0,
+      "failure_z": 0,
+      "complete_x": true,
+      "complete_z": true,
+      "paper_ler": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.0037714717869175574
+      },
+      "failure_union_per_cycle": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.0037714717869175574
+      }
+    },
+    {
+      "code": "gb102",
+      "p": "0.002",
+      "decoder": "relay",
+      "rounds": 9,
+      "shots_x": 256,
+      "shots_z": 256,
+      "mismatch_x": 0,
+      "mismatch_z": 0,
+      "failure_x": 0,
+      "failure_z": 0,
+      "complete_x": true,
+      "complete_z": true,
+      "paper_ler": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.0037714717869175574
+      },
+      "failure_union_per_cycle": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.0037714717869175574
+      }
+    },
+    {
+      "code": "gb102",
+      "p": "0.002",
+      "decoder": "beamsearch",
+      "rounds": 9,
+      "shots_x": 256,
+      "shots_z": 256,
+      "mismatch_x": 0,
+      "mismatch_z": 0,
+      "failure_x": 0,
+      "failure_z": 0,
+      "complete_x": true,
+      "complete_z": true,
+      "paper_ler": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.0037714717869175574
+      },
+      "failure_union_per_cycle": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.0037714717869175574
+      }
+    }
+  ],
+  "reference": [
+    {
+      "code": "bb144",
+      "decoder": "priortilt",
+      "p": 0.001,
+      "rounds": 12,
+      "published_csv": "simulation_results/paper_data/BB144_PriorTilt_3phase.csv",
+      "counts": {
+        "x": [
+          100,
+          890915135
+        ],
+        "z": [
+          100,
+          726585230
+        ]
+      },
+      "paper_ler": {
+        "estimate": 2.0822853284576558e-08,
+        "low": 1.643721367202459e-08,
+        "high": 2.599811684164814e-08
+      }
+    },
+    {
+      "code": "bb144",
+      "decoder": "priortilt",
+      "p": 0.002,
+      "rounds": 12,
+      "published_csv": "simulation_results/paper_data/BB144_PriorTilt_3phase.csv",
+      "counts": {
+        "x": [
+          207,
+          15124003
+        ],
+        "z": [
+          204,
+          12818966
+        ]
+      },
+      "paper_ler": {
+        "estimate": 2.466731055052689e-06,
+        "low": 2.0971380255254e-06,
+        "high": 2.881478259965842e-06
+      }
+    },
+    {
+      "code": "bb144",
+      "decoder": "priortilt",
+      "p": 0.003,
+      "rounds": 12,
+      "published_csv": "simulation_results/paper_data/BB144_PriorTilt_3phase.csv",
+      "counts": {
+        "x": [
+          216,
+          613269
+        ],
+        "z": [
+          227,
+          674268
+        ]
+      },
+      "paper_ler": {
+        "estimate": 5.740602031388392e-05,
+        "low": 4.9107311403981136e-05,
+        "high": 6.66788593363306e-05
+      }
+    },
+    {
+      "code": "bb144",
+      "decoder": "priortilt",
+      "p": 0.004,
+      "rounds": 12,
+      "published_csv": "simulation_results/paper_data/BB144_PriorTilt_3phase.csv",
+      "counts": {
+        "x": [
+          221,
+          57562
+        ],
+        "z": [
+          222,
+          51942
+        ]
+      },
+      "paper_ler": {
+        "estimate": 0.0006761113644340866,
+        "low": 0.0005785752504195103,
+        "high": 0.0007850201837497549
+      }
+    },
+    {
+      "code": "bb144",
+      "decoder": "priortilt",
+      "p": 0.005,
+      "rounds": 12,
+      "published_csv": "simulation_results/paper_data/BB144_PriorTilt_3phase.csv",
+      "counts": {
+        "x": [
+          245,
+          9322
+        ],
+        "z": [
+          256,
+          9677
+        ]
+      },
+      "paper_ler": {
+        "estimate": 0.00439469945387781,
+        "low": 0.003802584600676949,
+        "high": 0.0050492039502821355
+      }
+    },
+    {
+      "code": "bb144",
+      "decoder": "relay",
+      "p": 0.001,
+      "rounds": 12,
+      "published_csv": "simulation_results/paper_data/BB144_RelayBP.csv",
+      "counts": {
+        "x": [
+          100,
+          165064656
+        ],
+        "z": [
+          100,
+          212677519
+        ]
+      },
+      "paper_ler": {
+        "estimate": 8.966822110399222e-08,
+        "low": 7.078260370358147e-08,
+        "high": 1.1195414651473135e-07
+      }
+    },
+    {
+      "code": "bb144",
+      "decoder": "relay",
+      "p": 0.002,
+      "rounds": 12,
+      "published_csv": "simulation_results/paper_data/BB144_RelayBP.csv",
+      "counts": {
+        "x": [
+          209,
+          6798757
+        ],
+        "z": [
+          225,
+          6391580
+        ]
+      },
+      "paper_ler": {
+        "estimate": 5.4952897290183425e-06,
+        "low": 4.693900007823481e-06,
+        "high": 6.391720050990883e-06
+      }
+    },
+    {
+      "code": "bb144",
+      "decoder": "relay",
+      "p": 0.003,
+      "rounds": 12,
+      "published_csv": "simulation_results/paper_data/BB144_RelayBP.csv",
+      "counts": {
+        "x": [
+          215,
+          341015
+        ],
+        "z": [
+          221,
+          329210
+        ]
+      },
+      "paper_ler": {
+        "estimate": 0.00010848123593886951,
+        "low": 9.269083572394073e-05,
+        "high": 0.00012613848370409038
+      }
+    },
+    {
+      "code": "bb144",
+      "decoder": "relay",
+      "p": 0.004,
+      "rounds": 12,
+      "published_csv": "simulation_results/paper_data/BB144_RelayBP.csv",
+      "counts": {
+        "x": [
+          238,
+          37608
+        ],
+        "z": [
+          229,
+          32304
+        ]
+      },
+      "paper_ler": {
+        "estimate": 0.0011181121796664932,
+        "low": 0.0009609042041427597,
+        "high": 0.0012930845215738688
+      }
+    },
+    {
+      "code": "bb144",
+      "decoder": "relay",
+      "p": 0.005,
+      "rounds": 12,
+      "published_csv": "simulation_results/paper_data/BB144_RelayBP.csv",
+      "counts": {
+        "x": [
+          222,
+          4719
+        ],
+        "z": [
+          224,
+          4738
+        ]
+      },
+      "paper_ler": {
+        "estimate": 0.007860099786113831,
+        "low": 0.006750343419005568,
+        "high": 0.009089787529351578
+      }
+    },
+    {
+      "code": "bb144",
+      "decoder": "beamsearch",
+      "p": 0.001,
+      "rounds": 12,
+      "published_csv": "simulation_results/paper_data/BB144_BeamSearch32.csv",
+      "counts": {
+        "x": [
+          45,
+          100000000
+        ],
+        "z": [
+          33,
+          100000000
+        ]
+      },
+      "paper_ler": {
+        "estimate": 6.5e-08,
+        "low": 4.400328500329863e-08,
+        "high": 9.242438312565835e-08
+      }
+    },
+    {
+      "code": "bb144",
+      "decoder": "beamsearch",
+      "p": 0.002,
+      "rounds": 12,
+      "published_csv": "simulation_results/paper_data/BB144_BeamSearch32.csv",
+      "counts": {
+        "x": [
+          500,
+          16368185
+        ],
+        "z": [
+          500,
+          14389758
+        ]
+      },
+      "paper_ler": {
+        "estimate": 5.441166691720201e-06,
+        "low": 4.910413263674818e-06,
+        "high": 6.012532746309475e-06
+      }
+    },
+    {
+      "code": "bb144",
+      "decoder": "beamsearch",
+      "p": 0.003,
+      "rounds": 12,
+      "published_csv": "simulation_results/paper_data/BB144_BeamSearch32.csv",
+      "counts": {
+        "x": [
+          503,
+          813258
+        ],
+        "z": [
+          503,
+          715303
+        ]
+      },
+      "paper_ler": {
+        "estimate": 0.00011014153457726738,
+        "low": 9.943207185414092e-05,
+        "high": 0.00012166712420413065
+      }
+    },
+    {
+      "code": "bb144",
+      "decoder": "beamsearch",
+      "p": 0.004,
+      "rounds": 12,
+      "published_csv": "simulation_results/paper_data/BB144_BeamSearch32.csv",
+      "counts": {
+        "x": [
+          512,
+          67579
+        ],
+        "z": [
+          543,
+          65322
+        ]
+      },
+      "paper_ler": {
+        "estimate": 0.0013240820474950843,
+        "low": 0.0011987329252641698,
+        "high": 0.0014586429186440077
+      }
+    },
+    {
+      "code": "bb144",
+      "decoder": "beamsearch",
+      "p": 0.005,
+      "rounds": 12,
+      "published_csv": "simulation_results/paper_data/BB144_BeamSearch32.csv",
+      "counts": {
+        "x": [
+          557,
+          8010
+        ],
+        "z": [
+          540,
+          8367
+        ]
+      },
+      "paper_ler": {
+        "estimate": 0.011173111565604544,
+        "low": 0.0101631153154074,
+        "high": 0.012248886359301053
+      }
+    },
+    {
+      "code": "bb70",
+      "decoder": "priortilt",
+      "p": 0.0005,
+      "rounds": 9,
+      "published_csv": "simulation_results/paper_data/BB70_PriorTilt_3phase.csv",
+      "counts": {
+        "x": [
+          74,
+          1000000000
+        ],
+        "z": [
+          103,
+          665166014
+        ]
+      },
+      "paper_ler": {
+        "estimate": 2.5427617873185898e-08,
+        "low": 1.9861721128192008e-08,
+        "high": 3.2049958836745e-08
+      }
+    },
+    {
+      "code": "bb70",
+      "decoder": "priortilt",
+      "p": 0.0008,
+      "rounds": 9,
+      "published_csv": "simulation_results/paper_data/BB70_PriorTilt_3phase.csv",
+      "counts": {
+        "x": [
+          102,
+          195090275
+        ],
+        "z": [
+          103,
+          116204678
+        ]
+      },
+      "paper_ler": {
+        "estimate": 1.5657799418802937e-07,
+        "low": 1.239978173667851e-07,
+        "high": 1.9494169333054878e-07
+      }
+    },
+    {
+      "code": "bb70",
+      "decoder": "priortilt",
+      "p": 0.001,
+      "rounds": 9,
+      "published_csv": "simulation_results/paper_data/BB70_PriorTilt_3phase.csv",
+      "counts": {
+        "x": [
+          104,
+          57191695
+        ],
+        "z": [
+          102,
+          42648506
+        ]
+      },
+      "paper_ler": {
+        "estimate": 4.6778764699367433e-07,
+        "low": 3.7055396397348244e-07,
+        "high": 5.822611984027551e-07
+      }
+    },
+    {
+      "code": "bb70",
+      "decoder": "priortilt",
+      "p": 0.002,
+      "rounds": 9,
+      "published_csv": "simulation_results/paper_data/BB70_PriorTilt_3phase.csv",
+      "counts": {
+        "x": [
+          235,
+          3434389
+        ],
+        "z": [
+          235,
+          3489534
+        ]
+      },
+      "paper_ler": {
+        "estimate": 1.5085533154519537e-05,
+        "low": 1.2966477021191134e-05,
+        "high": 1.7445581070753247e-05
+      }
+    },
+    {
+      "code": "bb70",
+      "decoder": "relay",
+      "p": 0.0005,
+      "rounds": 9,
+      "published_csv": "simulation_results/paper_data/BB70_RelayBP.csv",
+      "counts": {
+        "x": [
+          100,
+          263170640
+        ],
+        "z": [
+          104,
+          242515855
+        ]
+      },
+      "paper_ler": {
+        "estimate": 8.986883756324493e-08,
+        "low": 7.112349307051291e-08,
+        "high": 1.1195165279077969e-07
+      }
+    },
+    {
+      "code": "bb70",
+      "decoder": "relay",
+      "p": 0.0008,
+      "rounds": 9,
+      "published_csv": "simulation_results/paper_data/BB70_RelayBP.csv",
+      "counts": {
+        "x": [
+          104,
+          54131333
+        ],
+        "z": [
+          106,
+          43913256
+        ]
+      },
+      "paper_ler": {
+        "estimate": 4.816781071295067e-07,
+        "low": 3.825666512763329e-07,
+        "high": 5.981561540391457e-07
+      }
+    },
+    {
+      "code": "bb70",
+      "decoder": "relay",
+      "p": 0.001,
+      "rounds": 9,
+      "published_csv": "simulation_results/paper_data/BB70_RelayBP.csv",
+      "counts": {
+        "x": [
+          107,
+          24762191
+        ],
+        "z": [
+          110,
+          19309370
+        ]
+      },
+      "paper_ler": {
+        "estimate": 1.1130911166357822e-06,
+        "low": 8.876310507708177e-07,
+        "high": 1.3773426145478572e-06
+      }
+    },
+    {
+      "code": "bb70",
+      "decoder": "relay",
+      "p": 0.002,
+      "rounds": 9,
+      "published_csv": "simulation_results/paper_data/BB70_RelayBP.csv",
+      "counts": {
+        "x": [
+          238,
+          2287988
+        ],
+        "z": [
+          245,
+          2138964
+        ]
+      },
+      "paper_ler": {
+        "estimate": 2.428477297730926e-05,
+        "low": 2.0918791359335475e-05,
+        "high": 2.8027949566270965e-05
+      }
+    },
+    {
+      "code": "bb70",
+      "decoder": "beamsearch",
+      "p": 0.0005,
+      "rounds": 9,
+      "published_csv": "simulation_results/paper_data/BB70_BeamSearch32.csv",
+      "counts": {
+        "x": [
+          80,
+          400000000
+        ],
+        "z": [
+          171,
+          400000000
+        ]
+      },
+      "paper_ler": {
+        "estimate": 6.972222222222221e-08,
+        "low": 5.6762675066057687e-08,
+        "high": 8.478495908415598e-08
+      }
+    },
+    {
+      "code": "bb70",
+      "decoder": "beamsearch",
+      "p": 0.0008,
+      "rounds": 9,
+      "published_csv": "simulation_results/paper_data/BB70_BeamSearch32.csv",
+      "counts": {
+        "x": [
+          111,
+          80000000
+        ],
+        "z": [
+          160,
+          80000000
+        ]
+      },
+      "paper_ler": {
+        "estimate": 3.763888888888889e-07,
+        "low": 3.0796633130949044e-07,
+        "high": 4.553062553482914e-07
+      }
+    },
+    {
+      "code": "bb70",
+      "decoder": "beamsearch",
+      "p": 0.001,
+      "rounds": 9,
+      "published_csv": "simulation_results/paper_data/BB70_BeamSearch32.csv",
+      "counts": {
+        "x": [
+          249,
+          70000000
+        ],
+        "z": [
+          369,
+          70000000
+        ]
+      },
+      "paper_ler": {
+        "estimate": 9.80952380952381e-07,
+        "low": 8.607483275149737e-07,
+        "high": 1.1130497949006412e-06
+      }
+    },
+    {
+      "code": "bb70",
+      "decoder": "beamsearch",
+      "p": 0.002,
+      "rounds": 9,
+      "published_csv": "simulation_results/paper_data/BB70_BeamSearch32.csv",
+      "counts": {
+        "x": [
+          401,
+          3394451
+        ],
+        "z": [
+          409,
+          2958436
+        ]
+      },
+      "paper_ler": {
+        "estimate": 2.8486966820419017e-05,
+        "low": 2.541017206866116e-05,
+        "high": 3.1826415918261735e-05
+      }
+    },
+    {
+      "code": "gb102",
+      "decoder": "priortilt",
+      "p": 0.0005,
+      "rounds": 9,
+      "published_csv": "simulation_results/paper_data/GB102_PriorTilt_3phase.csv",
+      "counts": {
+        "x": [
+          50,
+          1000000000
+        ],
+        "z": [
+          55,
+          1000000000
+        ]
+      },
+      "paper_ler": {
+        "estimate": 1.1666666666666667e-08,
+        "low": 8.359994649196373e-09,
+        "high": 1.5824973875055916e-08
+      }
+    },
+    {
+      "code": "gb102",
+      "decoder": "priortilt",
+      "p": 0.0008,
+      "rounds": 9,
+      "published_csv": "simulation_results/paper_data/GB102_PriorTilt_3phase.csv",
+      "counts": {
+        "x": [
+          102,
+          205579875
+        ],
+        "z": [
+          100,
+          193846406
+        ]
+      },
+      "paper_ler": {
+        "estimate": 1.1244776224975803e-07,
+        "low": 8.887146645638339e-08,
+        "high": 1.4024662982929293e-07
+      }
+    },
+    {
+      "code": "gb102",
+      "decoder": "priortilt",
+      "p": 0.001,
+      "rounds": 9,
+      "published_csv": "simulation_results/paper_data/GB102_PriorTilt_3phase.csv",
+      "counts": {
+        "x": [
+          100,
+          64696463
+        ],
+        "z": [
+          101,
+          58462458
+        ]
+      },
+      "paper_ler": {
+        "estimate": 3.6369821759844206e-07,
+        "low": 2.87285091598708e-07,
+        "high": 4.5383003328660127e-07
+      }
+    },
+    {
+      "code": "gb102",
+      "decoder": "priortilt",
+      "p": 0.002,
+      "rounds": 9,
+      "published_csv": "simulation_results/paper_data/GB102_PriorTilt_3phase.csv",
+      "counts": {
+        "x": [
+          217,
+          2188726
+        ],
+        "z": [
+          227,
+          2529118
+        ]
+      },
+      "paper_ler": {
+        "estimate": 2.098878265545429e-05,
+        "low": 1.795687391312772e-05,
+        "high": 2.4376381457674884e-05
+      }
+    },
+    {
+      "code": "gb102",
+      "decoder": "relay",
+      "p": 0.0005,
+      "rounds": 9,
+      "published_csv": "simulation_results/paper_data/GB102_RelayBP.csv",
+      "counts": {
+        "x": [
+          35,
+          500000000
+        ],
+        "z": [
+          33,
+          500000000
+        ]
+      },
+      "paper_ler": {
+        "estimate": 1.511111111111111e-08,
+        "low": 9.90689171505567e-09,
+        "high": 2.203394591473697e-08
+      }
+    },
+    {
+      "code": "gb102",
+      "decoder": "relay",
+      "p": 0.0008,
+      "rounds": 9,
+      "published_csv": "simulation_results/paper_data/GB102_RelayBP.csv",
+      "counts": {
+        "x": [
+          101,
+          138758221
+        ],
+        "z": [
+          101,
+          117946152
+        ]
+      },
+      "paper_ler": {
+        "estimate": 1.760230863746578e-07,
+        "low": 1.3912185140093323e-07,
+        "high": 2.195322761087659e-07
+      }
+    },
+    {
+      "code": "gb102",
+      "decoder": "relay",
+      "p": 0.001,
+      "rounds": 9,
+      "published_csv": "simulation_results/paper_data/GB102_RelayBP.csv",
+      "counts": {
+        "x": [
+          100,
+          46591215
+        ],
+        "z": [
+          100,
+          44826874
+        ]
+      },
+      "paper_ler": {
+        "estimate": 4.86348004894521e-07,
+        "low": 3.8391509658046015e-07,
+        "high": 6.072236519352509e-07
+      }
+    },
+    {
+      "code": "gb102",
+      "decoder": "relay",
+      "p": 0.002,
+      "rounds": 9,
+      "published_csv": "simulation_results/paper_data/GB102_RelayBP.csv",
+      "counts": {
+        "x": [
+          207,
+          1868198
+        ],
+        "z": [
+          220,
+          1996916
+        ]
+      },
+      "paper_ler": {
+        "estimate": 2.455242688017085e-05,
+        "low": 2.094012299620908e-05,
+        "high": 2.8597264059094886e-05
+      }
+    },
+    {
+      "code": "gb102",
+      "decoder": "beamsearch",
+      "p": 0.0005,
+      "rounds": 9,
+      "published_csv": "simulation_results/paper_data/GB102_BeamSearch32.csv",
+      "counts": {
+        "x": [
+          39,
+          400000000
+        ],
+        "z": [
+          44,
+          400000000
+        ]
+      },
+      "paper_ler": {
+        "estimate": 2.3055555555555558e-08,
+        "low": 1.5791477522338046e-08,
+        "high": 3.24587047300243e-08
+      }
+    },
+    {
+      "code": "gb102",
+      "decoder": "beamsearch",
+      "p": 0.0008,
+      "rounds": 9,
+      "published_csv": "simulation_results/paper_data/GB102_BeamSearch32.csv",
+      "counts": {
+        "x": [
+          133,
+          150000000
+        ],
+        "z": [
+          125,
+          150000000
+        ]
+      },
+      "paper_ler": {
+        "estimate": 1.911111111111111e-07,
+        "low": 1.5540267454345826e-07,
+        "high": 2.3241855090194985e-07
+      }
+    },
+    {
+      "code": "gb102",
+      "decoder": "beamsearch",
+      "p": 0.001,
+      "rounds": 9,
+      "published_csv": "simulation_results/paper_data/GB102_BeamSearch32.csv",
+      "counts": {
+        "x": [
+          118,
+          50000000
+        ],
+        "z": [
+          143,
+          50000000
+        ]
+      },
+      "paper_ler": {
+        "estimate": 5.8e-07,
+        "low": 4.7233602152521636e-07,
+        "high": 7.044597816482515e-07
+      }
+    },
+    {
+      "code": "gb102",
+      "decoder": "beamsearch",
+      "p": 0.002,
+      "rounds": 9,
+      "published_csv": "simulation_results/paper_data/GB102_BeamSearch32.csv",
+      "counts": {
+        "x": [
+          402,
+          3264366
+        ],
+        "z": [
+          402,
+          2994187
+        ]
+      },
+      "paper_ler": {
+        "estimate": 2.8600900806211423e-05,
+        "low": 2.5499595272392072e-05,
+        "high": 3.1968074771694244e-05
+      }
+    }
+  ]
+}

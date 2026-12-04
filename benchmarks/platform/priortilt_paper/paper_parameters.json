@@ -1,0 +1,119 @@
+{
+  "provenance": {
+    "prior_tilt_paper": "https://arxiv.org/abs/2611.13373v1",
+    "prior_tilt_revision": "8eefd37d694b5942fe60ec6d5c82ce97f3d2a450",
+    "beamsearch_paper": "https://arxiv.org/abs/2512.07057v2",
+    "beamsearch_revision": "5100dc0520672ed2c5b3801f02e62eeb88bd3613",
+    "beamsearch_preset": "beam32_340iters",
+    "relay_revision": "5eb5b8fc61b2169066962ef90e4a6826024b5565"
+  },
+  "prior_tilt_common": {
+    "initial_iters": 60,
+    "round_len": 6,
+    "max_rounds": 3000,
+    "precision": "float64",
+    "seed": 2026120401
+  },
+  "phase_order": ["prob_positive", "pos_coef", "neg_coef", "threshold_factor"],
+  "schedules": {
+    "bb144": {
+      "0.001": {
+        "ends": [100, 800],
+        "phases": [[0.2744, 0.5, 0.476, 1.4], [0.1949, 0.5, 0.7683, 1.19], [0.0977, 0.4626, 2.45, 2.5671]],
+        "optimized_at": "0.001"
+      },
+      "0.002": {
+        "ends": [100, 800],
+        "phases": [[0.196, 0.5, 0.56, 1.4], [0.1392, 0.5, 0.5488, 1.4], [0.0977, 0.3304, 2.45, 2.1755]],
+        "optimized_at": "0.002"
+      },
+      "0.003": {
+        "ends": [120, 1000],
+        "phases": [[0.196, 0.5, 0.392, 1.4], [0.118, 0.5, 0.56, 1.4], [0.1396, 0.2, 1.75, 2.1755]],
+        "optimized_at": "0.003"
+      },
+      "0.004": {
+        "ends": [120, 1000],
+        "phases": [[0.1372, 0.59, 0.392, 1.4], [0.118, 0.425, 0.56, 1.4], [0.1153, 0.2, 1.75, 1.8492]],
+        "optimized_at": "0.004"
+      },
+      "0.005": {
+        "ends": [70, 1000],
+        "phases": [[0.196, 0.5, 0.392, 1.4], [0.0826, 0.413, 0.476, 1.652], [0.1153, 0.17, 1.4875, 1.8492]],
+        "optimized_at": "0.005"
+      }
+    },
+    "bb70": {
+      "0.0005": {
+        "ends": [80, 860],
+        "phases": [[0.5476, 0.59, 0.476, 2.0], [0.5488, 0.2499, 1.029, 2.0], [0.2808, 0.3499, 3.4692, 2.36]],
+        "optimized_at": "0.0005"
+      },
+      "0.0008": {
+        "ends": [80, 860],
+        "phases": [[0.6442, 0.59, 0.476, 2.0], [0.5488, 0.2499, 1.029, 2.0], [0.2006, 0.2499, 2.478, 2.36]],
+        "optimized_at": "0.0008"
+      },
+      "0.001": {
+        "ends": [80, 860],
+        "phases": [[0.5459, 0.59, 0.56, 2.0], [0.5488, 0.2499, 1.029, 2.0], [0.2006, 0.2499, 2.478, 2.36]],
+        "optimized_at": "0.001"
+      },
+      "0.002": {
+        "ends": [100, 1070],
+        "phases": [[0.4626, 0.5, 0.392, 2.0], [0.392, 0.2499, 0.735, 2.0], [0.17, 0.1785, 1.77, 2.0]],
+        "optimized_at": "0.002"
+      }
+    },
+    "gb102": {
+      "0.0005": {
+        "ends": [100, 1560],
+        "phases": [[0.6997, 0.59, 0.392, 1.0115], [0.588, 0.595, 0.476, 1.7], [0.3009, 0.2832, 1.0413, 1.4]],
+        "optimized_at": "0.0008"
+      },
+      "0.0008": {
+        "ends": [100, 1560],
+        "phases": [[0.6997, 0.59, 0.392, 1.0115], [0.588, 0.595, 0.476, 1.7], [0.3009, 0.2832, 1.0413, 1.4]],
+        "optimized_at": "0.0008"
+      },
+      "0.001": {
+        "ends": [100, 1560],
+        "phases": [[0.4998, 0.59, 0.392, 1.19], [0.588, 0.425, 0.476, 1.7], [0.3009, 0.2832, 1.0413, 1.4]],
+        "optimized_at": "0.001"
+      },
+      "0.002": {
+        "ends": [200, 1560],
+        "phases": [[0.4213, 0.59, 0.2744, 0.98], [0.42, 0.425, 0.476, 2.36], [0.255, 0.2023, 1.4875, 1.4]],
+        "optimized_at": "0.002"
+      }
+    }
+  },
+  "relay_common": {
+    "implementation": "RelayDecoderF64",
+    "alpha": null,
+    "alpha_iteration_scaling_factor": 1.0,
+    "data_scale_value": null,
+    "max_data_value": null,
+    "pre_iter": 80,
+    "num_sets": 300,
+    "set_max_iter": 60,
+    "explicit_gammas": null,
+    "stop_nconv": 1,
+    "stopping_criterion": "nconv",
+    "logging": false,
+    "seed": 0,
+    "min_log_prior_ratio": null
+  },
+  "relay": {
+    "bb144": {"gamma0": 0.125, "gamma_dist_interval": [-0.24, 0.66]},
+    "bb70": {"gamma0": 0.125, "gamma_dist_interval": [-0.24, 0.5]},
+    "gb102": {"gamma0": 0.03, "gamma_dist_interval": [-0.3, 0.45]}
+  },
+  "beam": {
+    "beam_width": 32,
+    "initial_iters": 40,
+    "iters_per_round": 30,
+    "max_rounds": 10,
+    "num_results": 1
+  }
+}
