@@ -36,3 +36,7 @@ artifacts/benchmarks/local/
 !tests/fixtures/**
 scripts/extract.sh
 scripts/fetch_cluster.sh
+cluster/
+runtime.yaml
+work/
+wheels/
