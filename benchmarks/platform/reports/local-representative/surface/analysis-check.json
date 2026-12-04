@@ -1,0 +1,59 @@
+{
+  "case_results": {
+    "mero_bp_matrix/xyz": {
+      "errors": 0,
+      "logical_or_syndrome_inconsistent_count": 0,
+      "native_nonconverged_count": null,
+      "syndrome_inconsistent_count": 0
+    },
+    "mero_bp_matrix/z_only": {
+      "errors": 0,
+      "logical_or_syndrome_inconsistent_count": 0,
+      "native_nonconverged_count": null,
+      "syndrome_inconsistent_count": 0
+    },
+    "pymatching/xyz": {
+      "errors": 0,
+      "logical_or_syndrome_inconsistent_count": null,
+      "native_nonconverged_count": null,
+      "syndrome_inconsistent_count": null
+    },
+    "pymatching/z_only": {
+      "errors": 0,
+      "logical_or_syndrome_inconsistent_count": null,
+      "native_nonconverged_count": null,
+      "syndrome_inconsistent_count": null
+    },
+    "relay_bp_matrix/xyz": {
+      "errors": 0,
+      "logical_or_syndrome_inconsistent_count": 0,
+      "native_nonconverged_count": null,
+      "syndrome_inconsistent_count": 0
+    },
+    "relay_bp_matrix/z_only": {
+      "errors": 0,
+      "logical_or_syndrome_inconsistent_count": 0,
+      "native_nonconverged_count": null,
+      "syndrome_inconsistent_count": 0
+    }
+  },
+  "committed_bytes": 189513,
+  "committed_segments": 3,
+  "covering_lock_sha256": "5d0fe28014138caac575fd1424d2b5135b06e9d450165bfa7f65b5e4134946c5",
+  "distance": 5,
+  "family": "surface",
+  "figure_sha256": {
+    "smoke.pdf": "39f27dc4d7355b76461fe35cf5e43499d24766a433ac8657f442968bcc6204a9",
+    "smoke.png": "7b7c88c1044f74d10d709d7f2c200bdbee52ebd572c3a1b2d392146470c8e44e"
+  },
+  "figure_source_date_epoch": 1796355472,
+  "generation": 3,
+  "max_observed_process_tree_rss_bytes": 653250560,
+  "p": 0.0008,
+  "physical_shots": 10000,
+  "point_store_id": "cda7b038111d67b27f48d5f587562eb1e7e4c2ef4a80914f74a3d8ccd8fc849e",
+  "progress_sha256": "20527426061b0e220e09cc735cf4f03528d4e6cd357dcc3e329b56f8a99dbee8",
+  "representative_subset": true,
+  "rows": 60000,
+  "sample_set_id": "ab1dd5d2e749c655dcaac9b542629fc0b50ca4bde003691ff51a3e9268794ff2"
+}

@@ -1,0 +1,221 @@
+{
+  "decoder_builds": {
+    "chromobius_stock": {
+      "profile": "chromobius-stock-defaults-v1",
+      "sha256": "b22d4ca6c19675f06cca08a84daf2c12f173d89bb430ca47a3cff237ef6c6500",
+      "version": "1.1.1"
+    },
+    "mero_bp_matrix": {
+      "profile": "mero-bp-matrix-defaults-v1",
+      "sha256": "f551ca1fa2084c415db1d73775a499b65737445e3ea8305328d33bc035325a4b",
+      "version": "0.1.0.dev0"
+    },
+    "relay_bp_matrix": {
+      "profile": "relay-bp-matrix-defaults-v1",
+      "sha256": "fa0c27b05cbe777764e0d87623f6dde8a44a1ea62313995e409c1b64b3e08453",
+      "version": "0.3.0"
+    }
+  },
+  "decoder_rows": 50000,
+  "expected_shots": 10000,
+  "family": "color",
+  "physical_shots": 10000,
+  "rows": [
+    {
+      "adapter": "relay_bp_matrix",
+      "analysis_metric": "logical_bit_parity_per_round",
+      "construction": "superdense_d3_z",
+      "decoder_case_id": "20b6d6796244471554f0b01985bfa0a6d3b746fe923272c1cfc5e118b890a894",
+      "distance": 3,
+      "endpoint_ci_high": 0.014114646920668732,
+      "endpoint_ci_low": 0.00977664587835555,
+      "endpoint_ler": 0.0118,
+      "errors": 118,
+      "logical_or_syndrome_inconsistent_count": 118,
+      "matrix_model_hash": "e09190d2950aeda851afeef57b30be815f33412d46bf07becc84817b6f62546e",
+      "memory_basis": "Z",
+      "mode": "xyz",
+      "native_nonconverged_count": null,
+      "p": 0.0008,
+      "per_observable_errors": [
+        118
+      ],
+      "per_round_ci_high": 0.004749861797723584,
+      "per_round_ci_low": 0.0032803563698716874,
+      "per_round_interval_reason": null,
+      "per_round_rate": 0.003964687737808861,
+      "physical_point_id": "95d751e456f9e58831498de49da64e6f025f4335f3104108572602126fc18364",
+      "point_store_id": "6499107456a1a218069871eff6e3032272e99a6ee54ab6152089d53a527ec1f6",
+      "provider": "builtin.superdense_color_memory",
+      "rounds": 3,
+      "sample_set_id": "02e5d7cf111ebce64305fd9e340cdbda0a4d64909db9ad0312463fbcad048876",
+      "shots": 10000,
+      "syndrome_inconsistent_count": 0,
+      "truth_digest": "5b81d196b612f2e851bb161fbd76c56156274cbe47addca3587e43fc693605b9",
+      "weight": {
+        "formula": "prior_log_odds_sum",
+        "log_base": "e",
+        "model_hash": "e09190d2950aeda851afeef57b30be815f33412d46bf07becc84817b6f62546e",
+        "probability_source": "dem_matrix_original_priors",
+        "variable_domain": "dem_matrix_variable"
+      }
+    },
+    {
+      "adapter": "mero_bp_matrix",
+      "analysis_metric": "logical_bit_parity_per_round",
+      "construction": "superdense_d3_z",
+      "decoder_case_id": "2cf8ce0e1198cf5603b065e8ef9666ded3875b630e96d598b7188a87fcd482b2",
+      "distance": 3,
+      "endpoint_ci_high": 0.012149504886061608,
+      "endpoint_ci_low": 0.008143596567611065,
+      "endpoint_ler": 0.01,
+      "errors": 100,
+      "logical_or_syndrome_inconsistent_count": 100,
+      "matrix_model_hash": "105f89ce006f82cc99808419822964243ae0e4a6ec94bf545a122f49ab7e3821",
+      "memory_basis": "Z",
+      "mode": "z_only",
+      "native_nonconverged_count": null,
+      "p": 0.0008,
+      "per_observable_errors": [
+        100
+      ],
+      "per_round_ci_high": 0.0040830874053923395,
+      "per_round_ci_low": 0.0027294043748836198,
+      "per_round_interval_reason": null,
+      "per_round_rate": 0.003355805810365667,
+      "physical_point_id": "95d751e456f9e58831498de49da64e6f025f4335f3104108572602126fc18364",
+      "point_store_id": "6499107456a1a218069871eff6e3032272e99a6ee54ab6152089d53a527ec1f6",
+      "provider": "builtin.superdense_color_memory",
+      "rounds": 3,
+      "sample_set_id": "02e5d7cf111ebce64305fd9e340cdbda0a4d64909db9ad0312463fbcad048876",
+      "shots": 10000,
+      "syndrome_inconsistent_count": 0,
+      "truth_digest": "5b81d196b612f2e851bb161fbd76c56156274cbe47addca3587e43fc693605b9",
+      "weight": {
+        "formula": "prior_log_odds_sum",
+        "log_base": "e",
+        "model_hash": "105f89ce006f82cc99808419822964243ae0e4a6ec94bf545a122f49ab7e3821",
+        "probability_source": "dem_matrix_original_priors",
+        "variable_domain": "dem_matrix_variable"
+      }
+    },
+    {
+      "adapter": "relay_bp_matrix",
+      "analysis_metric": "logical_bit_parity_per_round",
+      "construction": "superdense_d3_z",
+      "decoder_case_id": "5674e9235a6c3fe0602dfcc080e0221e16698e99e4f17d793b328fb84b0cf851",
+      "distance": 3,
+      "endpoint_ci_high": 0.016715720786543726,
+      "endpoint_ci_low": 0.011973392181493387,
+      "endpoint_ler": 0.0142,
+      "errors": 142,
+      "logical_or_syndrome_inconsistent_count": 142,
+      "matrix_model_hash": "105f89ce006f82cc99808419822964243ae0e4a6ec94bf545a122f49ab7e3821",
+      "memory_basis": "Z",
+      "mode": "z_only",
+      "native_nonconverged_count": null,
+      "p": 0.0008,
+      "per_observable_errors": [
+        142
+      ],
+      "per_round_ci_high": 0.0056351788141055445,
+      "per_round_ci_low": 0.004023419698315175,
+      "per_round_interval_reason": null,
+      "per_round_rate": 0.004778862877570229,
+      "physical_point_id": "95d751e456f9e58831498de49da64e6f025f4335f3104108572602126fc18364",
+      "point_store_id": "6499107456a1a218069871eff6e3032272e99a6ee54ab6152089d53a527ec1f6",
+      "provider": "builtin.superdense_color_memory",
+      "rounds": 3,
+      "sample_set_id": "02e5d7cf111ebce64305fd9e340cdbda0a4d64909db9ad0312463fbcad048876",
+      "shots": 10000,
+      "syndrome_inconsistent_count": 0,
+      "truth_digest": "5b81d196b612f2e851bb161fbd76c56156274cbe47addca3587e43fc693605b9",
+      "weight": {
+        "formula": "prior_log_odds_sum",
+        "log_base": "e",
+        "model_hash": "105f89ce006f82cc99808419822964243ae0e4a6ec94bf545a122f49ab7e3821",
+        "probability_source": "dem_matrix_original_priors",
+        "variable_domain": "dem_matrix_variable"
+      }
+    },
+    {
+      "adapter": "chromobius_stock",
+      "analysis_metric": "logical_bit_parity_per_round",
+      "construction": "superdense_d3_z",
+      "decoder_case_id": "6e0ab7ddc236b62ffa46f172e9adbf7aad9f8f2cc287851d6ed7bda196cd9165",
+      "distance": 3,
+      "endpoint_ci_high": 0.005558044736677885,
+      "endpoint_ci_low": 0.0029437890949241415,
+      "endpoint_ler": 0.0041,
+      "errors": 41,
+      "logical_or_syndrome_inconsistent_count": null,
+      "matrix_model_hash": null,
+      "memory_basis": "Z",
+      "mode": "xyz",
+      "native_nonconverged_count": null,
+      "p": 0.0008,
+      "per_observable_errors": [
+        41
+      ],
+      "per_round_ci_high": 0.0018595891483703757,
+      "per_round_ci_low": 0.0009831951096516045,
+      "per_round_interval_reason": null,
+      "per_round_rate": 0.0013704193333452625,
+      "physical_point_id": "95d751e456f9e58831498de49da64e6f025f4335f3104108572602126fc18364",
+      "point_store_id": "6499107456a1a218069871eff6e3032272e99a6ee54ab6152089d53a527ec1f6",
+      "provider": "builtin.superdense_color_memory",
+      "rounds": 3,
+      "sample_set_id": "02e5d7cf111ebce64305fd9e340cdbda0a4d64909db9ad0312463fbcad048876",
+      "shots": 10000,
+      "syndrome_inconsistent_count": null,
+      "truth_digest": "5b81d196b612f2e851bb161fbd76c56156274cbe47addca3587e43fc693605b9",
+      "weight": {
+        "formula": "native_matching_weight",
+        "log_base": "e",
+        "model_hash": "ca5dce5fa966435bb96ef54c893e84e78c59ef1e7caf544528d7b20172d6c74f",
+        "probability_source": "quantized_mobius_graph",
+        "variable_domain": "chromobius_mobius_graph_edge"
+      }
+    },
+    {
+      "adapter": "mero_bp_matrix",
+      "analysis_metric": "logical_bit_parity_per_round",
+      "construction": "superdense_d3_z",
+      "decoder_case_id": "ed3d325c1b741ebe251161ccdf91255e96591c1e5f660df0db521213f9af1fb5",
+      "distance": 3,
+      "endpoint_ci_high": 0.0054429223951529045,
+      "endpoint_ci_low": 0.00285915003876702,
+      "endpoint_ler": 0.004,
+      "errors": 40,
+      "logical_or_syndrome_inconsistent_count": 40,
+      "matrix_model_hash": "e09190d2950aeda851afeef57b30be815f33412d46bf07becc84817b6f62546e",
+      "memory_basis": "Z",
+      "mode": "xyz",
+      "native_nonconverged_count": null,
+      "p": 0.0008,
+      "per_observable_errors": [
+        40
+      ],
+      "per_round_ci_high": 0.001820930993988428,
+      "per_round_ci_low": 0.0009548724147327233,
+      "per_round_interval_reason": null,
+      "per_round_rate": 0.0013369047761353984,
+      "physical_point_id": "95d751e456f9e58831498de49da64e6f025f4335f3104108572602126fc18364",
+      "point_store_id": "6499107456a1a218069871eff6e3032272e99a6ee54ab6152089d53a527ec1f6",
+      "provider": "builtin.superdense_color_memory",
+      "rounds": 3,
+      "sample_set_id": "02e5d7cf111ebce64305fd9e340cdbda0a4d64909db9ad0312463fbcad048876",
+      "shots": 10000,
+      "syndrome_inconsistent_count": 0,
+      "truth_digest": "5b81d196b612f2e851bb161fbd76c56156274cbe47addca3587e43fc693605b9",
+      "weight": {
+        "formula": "prior_log_odds_sum",
+        "log_base": "e",
+        "model_hash": "e09190d2950aeda851afeef57b30be815f33412d46bf07becc84817b6f62546e",
+        "probability_source": "dem_matrix_original_priors",
+        "variable_domain": "dem_matrix_variable"
+      }
+    }
+  ],
+  "schema_version": 1
+}

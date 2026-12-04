@@ -1,0 +1,47 @@
+{
+  "case_results": {
+    "mero_bp_matrix/xyz": {
+      "errors": 0,
+      "logical_or_syndrome_inconsistent_count": 0,
+      "native_nonconverged_count": null,
+      "syndrome_inconsistent_count": 0
+    },
+    "mero_bp_matrix/z_only": {
+      "errors": 0,
+      "logical_or_syndrome_inconsistent_count": 0,
+      "native_nonconverged_count": null,
+      "syndrome_inconsistent_count": 0
+    },
+    "relay_bp_matrix/xyz": {
+      "errors": 0,
+      "logical_or_syndrome_inconsistent_count": 0,
+      "native_nonconverged_count": null,
+      "syndrome_inconsistent_count": 0
+    },
+    "relay_bp_matrix/z_only": {
+      "errors": 0,
+      "logical_or_syndrome_inconsistent_count": 0,
+      "native_nonconverged_count": null,
+      "syndrome_inconsistent_count": 0
+    }
+  },
+  "committed_bytes": 260590,
+  "committed_segments": 2,
+  "covering_lock_sha256": "cf7846adb9fecbdcc48dbb8d50c3cc143ea7dc8a80026482945d07ba49971111",
+  "distance": 6,
+  "family": "bb",
+  "figure_sha256": {
+    "smoke.pdf": "523c216b0ab3c85fb60fcf0b579b37067579b4753b54ab2f5f80a2f5add8c591",
+    "smoke.png": "4fbf16fa77d525edff2b61bcb92be989b0b875cec9664e91fa5188c235f8346f"
+  },
+  "figure_source_date_epoch": 1796355472,
+  "generation": 3,
+  "max_observed_process_tree_rss_bytes": 524320768,
+  "p": 0.0008,
+  "physical_shots": 10000,
+  "point_store_id": "b0af8bfae7b3aa800b32223f4733d08a0034a81a37d3232ca719c92235934f11",
+  "progress_sha256": "53c22ec2fd8b39ce946f01f08464c54ad5caa1aec4b016636298404e56730ee3",
+  "representative_subset": true,
+  "rows": 40000,
+  "sample_set_id": "fb6aa8912c363856ae5e8919f808c9364fd53619e66780e80555b0e4c6dfbc1a"
+}

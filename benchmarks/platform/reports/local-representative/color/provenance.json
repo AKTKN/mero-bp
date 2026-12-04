@@ -1,0 +1,826 @@
+{
+  "dataset": "/home/quantum_teresheys/workspace/qec-integration-control/artifacts/local-smoke-43a0a1b/color/representative/results",
+  "inventory": {
+    "6499107456a1a218069871eff6e3032272e99a6ee54ab6152089d53a527ec1f6": {
+      "cases": [
+        {
+          "adapter": "relay_bp_matrix",
+          "artifacts": {
+            "detector_map.json": "4f06ec74f19244e77bf08536cbf44117be74d100b4a99be99a8df27d1f82ab80",
+            "view.raw.dem": "fd9f0c382c650e18759b7bbc1165f6806aa86c7c20a4d955ae6b2ee63b44646e",
+            "weight.json": "e09190d2950aeda851afeef57b30be815f33412d46bf07becc84817b6f62546e"
+          },
+          "decoder": "relay",
+          "decoder_case_id": "20b6d6796244471554f0b01985bfa0a6d3b746fe923272c1cfc5e118b890a894",
+          "descriptor": {
+            "batch_invariant": true,
+            "correction_weight": {
+              "formula": "prior_log_odds_sum",
+              "log_base": "e",
+              "model_hash": "e09190d2950aeda851afeef57b30be815f33412d46bf07becc84817b6f62546e",
+              "probability_source": "dem_matrix_original_priors",
+              "variable_domain": "dem_matrix_variable"
+            },
+            "dem_kind": "raw",
+            "iteration_units": [
+              [
+                "relay_bp.iterations",
+                "bp_iteration"
+              ]
+            ],
+            "metadata_roles": [
+              [
+                "syndrome_consistent",
+                "relay_bp.converged"
+              ]
+            ],
+            "metadata_schema": {
+              "fields": [
+                {
+                  "description": "Total iterations across the initial BP stage and executed relay stages.",
+                  "dtype": "uint32",
+                  "name": "relay_bp.iterations",
+                  "trailing_shape": [],
+                  "unit": "bp_iteration"
+                },
+                {
+                  "description": "Native success: the returned correction reproduces the input syndrome.",
+                  "dtype": "bool",
+                  "name": "relay_bp.converged",
+                  "trailing_shape": [],
+                  "unit": null
+                }
+              ],
+              "version": 1
+            },
+            "protocol_version": 2
+          },
+          "implementation": {
+            "profile": "relay-bp-matrix-defaults-v1",
+            "protocol_version": 2,
+            "receipt": {
+              "abi": "cpython-312",
+              "byteorder": "little",
+              "dependencies": [
+                {
+                  "archive_sha256": null,
+                  "distribution": "relay-bp",
+                  "module": "relay_bp",
+                  "sha256": "932b62aa25129a3da0b34ea04f5ff54294b1b5b7fc649b0e24a3b8ed11668587",
+                  "source_commit": null,
+                  "version": "0.3.0"
+                },
+                {
+                  "archive_sha256": null,
+                  "distribution": "relay-bp",
+                  "module": "relay_bp._relay_bp",
+                  "sha256": "fa0c27b05cbe777764e0d87623f6dde8a44a1ea62313995e409c1b64b3e08453",
+                  "source_commit": null,
+                  "version": "0.3.0"
+                }
+              ],
+              "factory": "qec_decoder_sim.decoders.adapters.relay_matrix:create_relay_matrix",
+              "machine": "x86_64",
+              "numerical_packages": {
+                "numpy": "2.5.5",
+                "scipy": "1.18.1",
+                "stim": "1.16.0"
+              },
+              "python": "3.12.16",
+              "sources": {
+                "qec_decoder_sim.decoder_api._context": "bc51f57123d9df66ecfd28a0176a0819fb44a1b8b2ddcf8283f2f7dda737d337",
+                "qec_decoder_sim.decoder_api._types": "e0d36770890664121112b7b2771fb20f89d09159ed3f4bcae46c6b5f40dc9b36",
+                "qec_decoder_sim.decoders._compile": "238a0fd7768f3ff5168fcd07f8ddfcf8c87673d0d9c1f5341f32692a1b62a92f",
+                "qec_decoder_sim.decoders.adapters.relay": "82d006e19a23b57a91c1b0fce70daedf86e7d0b8bc298b9757257beecacd3393",
+                "qec_decoder_sim.decoders.adapters.relay_matrix": "a0eada21dc8d7c64c89f2771aef43caf43816eb28906f437cb7e4bf2f89ef028",
+                "qec_decoder_sim.decoders.profiles": "c3fb1863cd55ae30a4348aa4ada56956a9a9056d77ef4f6071b568fac42be893"
+              },
+              "system": "Linux",
+              "version": 1
+            },
+            "rng": {
+              "effective_seed": 0,
+              "native_version": null,
+              "policy": "relay-fixed-per-shot-v1",
+              "requested_seed": 0,
+              "rng_stream_id": null
+            },
+            "version": 2
+          },
+          "mode": "xyz",
+          "parameters": {
+            "alpha": null,
+            "alpha_iteration_scaling_factor": 1.0,
+            "data_scale_value": null,
+            "explicit_gammas": null,
+            "gamma0": 0.1,
+            "gamma_dist_interval": [
+              -0.24,
+              0.66
+            ],
+            "implementation": "RelayDecoderF64",
+            "logging": false,
+            "max_data_value": null,
+            "min_log_prior_ratio": null,
+            "num_sets": 300,
+            "pre_iter": 80,
+            "seed": 0,
+            "set_max_iter": 60,
+            "stop_nconv": 1,
+            "stopping_criterion": "nconv"
+          },
+          "view": {
+            "color_coordinates": true,
+            "decomposed_dem_sha256": null,
+            "detector_map_sha256": "4f06ec74f19244e77bf08536cbf44117be74d100b4a99be99a8df27d1f82ab80",
+            "matrix_model_hash": "e09190d2950aeda851afeef57b30be815f33412d46bf07becc84817b6f62546e",
+            "model_hash": "5592d0a7c24723a4c422be8e7a2414e9645034c93e89897e9cc047fc579df626",
+            "num_detectors": 18,
+            "num_observables": 1,
+            "preprocessing": {
+              "input_dem": "raw",
+              "merge_policy": "detector_and_observable",
+              "observable_conflicts": "error",
+              "version": 1
+            },
+            "preprocessing_route": null,
+            "projection_policy": null,
+            "projection_sha256": null,
+            "raw_dem_sha256": "fd9f0c382c650e18759b7bbc1165f6806aa86c7c20a4d955ae6b2ee63b44646e"
+          }
+        },
+        {
+          "adapter": "mero_bp_matrix",
+          "artifacts": {
+            "detector_map.json": "14180764fad6dbe0853760f978e37e2ed99184510ac012f9be833d20954e9510",
+            "view.raw.dem": "de388334258ce9444759babc15e3d2263ee4811077582131ba06c3a1c1c603d4",
+            "weight.json": "105f89ce006f82cc99808419822964243ae0e4a6ec94bf545a122f49ab7e3821"
+          },
+          "decoder": "mero",
+          "decoder_case_id": "2cf8ce0e1198cf5603b065e8ef9666ded3875b630e96d598b7188a87fcd482b2",
+          "descriptor": {
+            "batch_invariant": true,
+            "correction_weight": {
+              "formula": "prior_log_odds_sum",
+              "log_base": "e",
+              "model_hash": "105f89ce006f82cc99808419822964243ae0e4a6ec94bf545a122f49ab7e3821",
+              "probability_source": "dem_matrix_original_priors",
+              "variable_domain": "dem_matrix_variable"
+            },
+            "dem_kind": "raw",
+            "iteration_units": [
+              [
+                "mero_bp.iterations",
+                "bp_iteration"
+              ]
+            ],
+            "metadata_roles": [
+              [
+                "syndrome_consistent",
+                "mero_bp.converged"
+              ]
+            ],
+            "metadata_schema": {
+              "fields": [
+                {
+                  "description": "Completed BP iterations",
+                  "dtype": "uint32",
+                  "name": "mero_bp.iterations",
+                  "trailing_shape": [],
+                  "unit": "bp_iteration"
+                },
+                {
+                  "description": "Final correction matches the supplied syndrome",
+                  "dtype": "bool",
+                  "name": "mero_bp.converged",
+                  "trailing_shape": [],
+                  "unit": null
+                }
+              ],
+              "version": 1
+            },
+            "protocol_version": 2
+          },
+          "implementation": {
+            "profile": "mero-bp-matrix-defaults-v1",
+            "protocol_version": 2,
+            "receipt": {
+              "abi": "cpython-312",
+              "byteorder": "little",
+              "dependencies": [
+                {
+                  "archive_sha256": null,
+                  "distribution": "mero-bp",
+                  "module": "mero_bp._core",
+                  "sha256": "f551ca1fa2084c415db1d73775a499b65737445e3ea8305328d33bc035325a4b",
+                  "source_commit": null,
+                  "version": "0.1.0.dev0"
+                },
+                {
+                  "archive_sha256": null,
+                  "distribution": "mero-bp",
+                  "module": "mero_bp.decoder",
+                  "sha256": "4a318b557cc3a2066bbe5ca015028cb8b3678b5619fbc1e9753d532bca2bbd49",
+                  "source_commit": null,
+                  "version": "0.1.0.dev0"
+                },
+                {
+                  "archive_sha256": null,
+                  "distribution": "mero-bp",
+                  "module": "mero_bp.parameters",
+                  "sha256": "9b1e7d49a5e41b0c3905cd8ab181243250c7211d08a9f0cb8f3c3dc721c60c93",
+                  "source_commit": null,
+                  "version": "0.1.0.dev0"
+                }
+              ],
+              "factory": "qec_decoder_sim.decoders.adapters.mero:create_mero",
+              "machine": "x86_64",
+              "numerical_packages": {
+                "numpy": "2.5.5",
+                "scipy": "1.18.1",
+                "stim": "1.16.0"
+              },
+              "python": "3.12.16",
+              "sources": {
+                "qec_decoder_sim.decoder_api._context": "bc51f57123d9df66ecfd28a0176a0819fb44a1b8b2ddcf8283f2f7dda737d337",
+                "qec_decoder_sim.decoder_api._types": "e0d36770890664121112b7b2771fb20f89d09159ed3f4bcae46c6b5f40dc9b36",
+                "qec_decoder_sim.decoders._compile": "238a0fd7768f3ff5168fcd07f8ddfcf8c87673d0d9c1f5341f32692a1b62a92f",
+                "qec_decoder_sim.decoders.adapters.mero": "0167be372531a42cc08cdb6189901c76dbe01d2a8be15c035ab91c98dd800c0b"
+              },
+              "system": "Linux",
+              "version": 1
+            },
+            "rng": {
+              "effective_seed": 7797107677359013339,
+              "native_version": "mero-keyed-offset-v1",
+              "policy": "mero-global-shot-v1",
+              "requested_seed": 2026120101,
+              "rng_stream_id": "mero-platform-smoke-v1"
+            },
+            "version": 2
+          },
+          "mode": "z_only",
+          "parameters": {
+            "llr_clip": 128.0,
+            "max_iterations": 18060,
+            "memory": {
+              "absolute_window": 8,
+              "destination_history_weight": 0.5,
+              "mean_window": 8,
+              "oscillation_coefficient": 0.8,
+              "prior_coefficient": 0.2,
+              "recompute_interval": 8,
+              "warmup_iterations": 2
+            },
+            "offset": {
+              "enabled": true,
+              "first_iteration": 61,
+              "period": 6,
+              "phases": [
+                {
+                  "negative_scale": 0.392,
+                  "positive_probability": 0.196,
+                  "positive_scale": 0.5,
+                  "threshold": 1.4,
+                  "through_iteration": 780
+                },
+                {
+                  "negative_scale": 0.56,
+                  "positive_probability": 0.118,
+                  "positive_scale": 0.5,
+                  "threshold": 1.4,
+                  "through_iteration": 6060
+                },
+                {
+                  "negative_scale": 1.75,
+                  "positive_probability": 0.1396,
+                  "positive_scale": 0.2,
+                  "threshold": 2.1755,
+                  "through_iteration": null
+                }
+              ],
+              "window": 6
+            },
+            "rng_seed": 7797107677359013339,
+            "schema_version": 1
+          },
+          "view": {
+            "color_coordinates": true,
+            "decomposed_dem_sha256": null,
+            "detector_map_sha256": "14180764fad6dbe0853760f978e37e2ed99184510ac012f9be833d20954e9510",
+            "matrix_model_hash": "105f89ce006f82cc99808419822964243ae0e4a6ec94bf545a122f49ab7e3821",
+            "model_hash": "277f6208a538d6caa1aa663b33d4f3a641e40538569ffc7bf50a87be712c1d8a",
+            "num_detectors": 12,
+            "num_observables": 1,
+            "preprocessing": {
+              "input_dem": "raw",
+              "merge_policy": "detector_and_observable",
+              "observable_conflicts": "error",
+              "version": 1
+            },
+            "preprocessing_route": null,
+            "projection_policy": null,
+            "projection_sha256": null,
+            "raw_dem_sha256": "de388334258ce9444759babc15e3d2263ee4811077582131ba06c3a1c1c603d4"
+          }
+        },
+        {
+          "adapter": "relay_bp_matrix",
+          "artifacts": {
+            "detector_map.json": "14180764fad6dbe0853760f978e37e2ed99184510ac012f9be833d20954e9510",
+            "view.raw.dem": "de388334258ce9444759babc15e3d2263ee4811077582131ba06c3a1c1c603d4",
+            "weight.json": "105f89ce006f82cc99808419822964243ae0e4a6ec94bf545a122f49ab7e3821"
+          },
+          "decoder": "relay",
+          "decoder_case_id": "5674e9235a6c3fe0602dfcc080e0221e16698e99e4f17d793b328fb84b0cf851",
+          "descriptor": {
+            "batch_invariant": true,
+            "correction_weight": {
+              "formula": "prior_log_odds_sum",
+              "log_base": "e",
+              "model_hash": "105f89ce006f82cc99808419822964243ae0e4a6ec94bf545a122f49ab7e3821",
+              "probability_source": "dem_matrix_original_priors",
+              "variable_domain": "dem_matrix_variable"
+            },
+            "dem_kind": "raw",
+            "iteration_units": [
+              [
+                "relay_bp.iterations",
+                "bp_iteration"
+              ]
+            ],
+            "metadata_roles": [
+              [
+                "syndrome_consistent",
+                "relay_bp.converged"
+              ]
+            ],
+            "metadata_schema": {
+              "fields": [
+                {
+                  "description": "Total iterations across the initial BP stage and executed relay stages.",
+                  "dtype": "uint32",
+                  "name": "relay_bp.iterations",
+                  "trailing_shape": [],
+                  "unit": "bp_iteration"
+                },
+                {
+                  "description": "Native success: the returned correction reproduces the input syndrome.",
+                  "dtype": "bool",
+                  "name": "relay_bp.converged",
+                  "trailing_shape": [],
+                  "unit": null
+                }
+              ],
+              "version": 1
+            },
+            "protocol_version": 2
+          },
+          "implementation": {
+            "profile": "relay-bp-matrix-defaults-v1",
+            "protocol_version": 2,
+            "receipt": {
+              "abi": "cpython-312",
+              "byteorder": "little",
+              "dependencies": [
+                {
+                  "archive_sha256": null,
+                  "distribution": "relay-bp",
+                  "module": "relay_bp",
+                  "sha256": "932b62aa25129a3da0b34ea04f5ff54294b1b5b7fc649b0e24a3b8ed11668587",
+                  "source_commit": null,
+                  "version": "0.3.0"
+                },
+                {
+                  "archive_sha256": null,
+                  "distribution": "relay-bp",
+                  "module": "relay_bp._relay_bp",
+                  "sha256": "fa0c27b05cbe777764e0d87623f6dde8a44a1ea62313995e409c1b64b3e08453",
+                  "source_commit": null,
+                  "version": "0.3.0"
+                }
+              ],
+              "factory": "qec_decoder_sim.decoders.adapters.relay_matrix:create_relay_matrix",
+              "machine": "x86_64",
+              "numerical_packages": {
+                "numpy": "2.5.5",
+                "scipy": "1.18.1",
+                "stim": "1.16.0"
+              },
+              "python": "3.12.16",
+              "sources": {
+                "qec_decoder_sim.decoder_api._context": "bc51f57123d9df66ecfd28a0176a0819fb44a1b8b2ddcf8283f2f7dda737d337",
+                "qec_decoder_sim.decoder_api._types": "e0d36770890664121112b7b2771fb20f89d09159ed3f4bcae46c6b5f40dc9b36",
+                "qec_decoder_sim.decoders._compile": "238a0fd7768f3ff5168fcd07f8ddfcf8c87673d0d9c1f5341f32692a1b62a92f",
+                "qec_decoder_sim.decoders.adapters.relay": "82d006e19a23b57a91c1b0fce70daedf86e7d0b8bc298b9757257beecacd3393",
+                "qec_decoder_sim.decoders.adapters.relay_matrix": "a0eada21dc8d7c64c89f2771aef43caf43816eb28906f437cb7e4bf2f89ef028",
+                "qec_decoder_sim.decoders.profiles": "c3fb1863cd55ae30a4348aa4ada56956a9a9056d77ef4f6071b568fac42be893"
+              },
+              "system": "Linux",
+              "version": 1
+            },
+            "rng": {
+              "effective_seed": 0,
+              "native_version": null,
+              "policy": "relay-fixed-per-shot-v1",
+              "requested_seed": 0,
+              "rng_stream_id": null
+            },
+            "version": 2
+          },
+          "mode": "z_only",
+          "parameters": {
+            "alpha": null,
+            "alpha_iteration_scaling_factor": 1.0,
+            "data_scale_value": null,
+            "explicit_gammas": null,
+            "gamma0": 0.1,
+            "gamma_dist_interval": [
+              -0.24,
+              0.66
+            ],
+            "implementation": "RelayDecoderF64",
+            "logging": false,
+            "max_data_value": null,
+            "min_log_prior_ratio": null,
+            "num_sets": 300,
+            "pre_iter": 80,
+            "seed": 0,
+            "set_max_iter": 60,
+            "stop_nconv": 1,
+            "stopping_criterion": "nconv"
+          },
+          "view": {
+            "color_coordinates": true,
+            "decomposed_dem_sha256": null,
+            "detector_map_sha256": "14180764fad6dbe0853760f978e37e2ed99184510ac012f9be833d20954e9510",
+            "matrix_model_hash": "105f89ce006f82cc99808419822964243ae0e4a6ec94bf545a122f49ab7e3821",
+            "model_hash": "277f6208a538d6caa1aa663b33d4f3a641e40538569ffc7bf50a87be712c1d8a",
+            "num_detectors": 12,
+            "num_observables": 1,
+            "preprocessing": {
+              "input_dem": "raw",
+              "merge_policy": "detector_and_observable",
+              "observable_conflicts": "error",
+              "version": 1
+            },
+            "preprocessing_route": null,
+            "projection_policy": null,
+            "projection_sha256": null,
+            "raw_dem_sha256": "de388334258ce9444759babc15e3d2263ee4811077582131ba06c3a1c1c603d4"
+          }
+        },
+        {
+          "adapter": "chromobius_stock",
+          "artifacts": {
+            "detector_map.json": "4f06ec74f19244e77bf08536cbf44117be74d100b4a99be99a8df27d1f82ab80",
+            "view.raw.dem": "fd9f0c382c650e18759b7bbc1165f6806aa86c7c20a4d955ae6b2ee63b44646e",
+            "weight.json": "ca5dce5fa966435bb96ef54c893e84e78c59ef1e7caf544528d7b20172d6c74f"
+          },
+          "decoder": "chromobius",
+          "decoder_case_id": "6e0ab7ddc236b62ffa46f172e9adbf7aad9f8f2cc287851d6ed7bda196cd9165",
+          "descriptor": {
+            "batch_invariant": true,
+            "correction_weight": {
+              "formula": "native_matching_weight",
+              "log_base": "e",
+              "model_hash": "ca5dce5fa966435bb96ef54c893e84e78c59ef1e7caf544528d7b20172d6c74f",
+              "probability_source": "quantized_mobius_graph",
+              "variable_domain": "chromobius_mobius_graph_edge"
+            },
+            "dem_kind": "raw",
+            "iteration_units": [],
+            "metadata_roles": [],
+            "metadata_schema": {
+              "fields": [],
+              "version": 1
+            },
+            "protocol_version": 2
+          },
+          "implementation": {
+            "profile": "chromobius-stock-defaults-v1",
+            "protocol_version": 2,
+            "receipt": {
+              "abi": "cpython-312",
+              "byteorder": "little",
+              "dependencies": [
+                {
+                  "archive_sha256": null,
+                  "distribution": "chromobius",
+                  "module": "chromobius",
+                  "sha256": "b22d4ca6c19675f06cca08a84daf2c12f173d89bb430ca47a3cff237ef6c6500",
+                  "source_commit": null,
+                  "version": "1.1.1"
+                }
+              ],
+              "factory": "qec_decoder_sim.decoders.adapters.chromobius_stock:create_chromobius_stock",
+              "machine": "x86_64",
+              "numerical_packages": {
+                "numpy": "2.5.5",
+                "scipy": "1.18.1",
+                "stim": "1.16.0"
+              },
+              "python": "3.12.16",
+              "sources": {
+                "qec_decoder_sim.decoder_api._context": "bc51f57123d9df66ecfd28a0176a0819fb44a1b8b2ddcf8283f2f7dda737d337",
+                "qec_decoder_sim.decoder_api._types": "e0d36770890664121112b7b2771fb20f89d09159ed3f4bcae46c6b5f40dc9b36",
+                "qec_decoder_sim.decoders._compile": "238a0fd7768f3ff5168fcd07f8ddfcf8c87673d0d9c1f5341f32692a1b62a92f",
+                "qec_decoder_sim.decoders.adapters.chromobius": "0278a1b20fead0e5d417c6a554e89a291c714abb2176cdae2204625541a5bebf",
+                "qec_decoder_sim.decoders.adapters.chromobius_stock": "f9d199660a22d74f2e43645fe3e41cc5a7be01591ffece93c9609e53a45aebc4"
+              },
+              "system": "Linux",
+              "version": 1
+            },
+            "rng": {
+              "effective_seed": null,
+              "native_version": null,
+              "policy": "deterministic-v1",
+              "requested_seed": null,
+              "rng_stream_id": null
+            },
+            "version": 2
+          },
+          "mode": "xyz",
+          "parameters": {},
+          "view": {
+            "color_coordinates": true,
+            "decomposed_dem_sha256": null,
+            "detector_map_sha256": "4f06ec74f19244e77bf08536cbf44117be74d100b4a99be99a8df27d1f82ab80",
+            "model_hash": "5592d0a7c24723a4c422be8e7a2414e9645034c93e89897e9cc047fc579df626",
+            "num_detectors": 18,
+            "num_observables": 1,
+            "preprocessing_route": null,
+            "projection_policy": null,
+            "projection_sha256": null,
+            "raw_dem_sha256": "fd9f0c382c650e18759b7bbc1165f6806aa86c7c20a4d955ae6b2ee63b44646e"
+          }
+        },
+        {
+          "adapter": "mero_bp_matrix",
+          "artifacts": {
+            "detector_map.json": "4f06ec74f19244e77bf08536cbf44117be74d100b4a99be99a8df27d1f82ab80",
+            "view.raw.dem": "fd9f0c382c650e18759b7bbc1165f6806aa86c7c20a4d955ae6b2ee63b44646e",
+            "weight.json": "e09190d2950aeda851afeef57b30be815f33412d46bf07becc84817b6f62546e"
+          },
+          "decoder": "mero",
+          "decoder_case_id": "ed3d325c1b741ebe251161ccdf91255e96591c1e5f660df0db521213f9af1fb5",
+          "descriptor": {
+            "batch_invariant": true,
+            "correction_weight": {
+              "formula": "prior_log_odds_sum",
+              "log_base": "e",
+              "model_hash": "e09190d2950aeda851afeef57b30be815f33412d46bf07becc84817b6f62546e",
+              "probability_source": "dem_matrix_original_priors",
+              "variable_domain": "dem_matrix_variable"
+            },
+            "dem_kind": "raw",
+            "iteration_units": [
+              [
+                "mero_bp.iterations",
+                "bp_iteration"
+              ]
+            ],
+            "metadata_roles": [
+              [
+                "syndrome_consistent",
+                "mero_bp.converged"
+              ]
+            ],
+            "metadata_schema": {
+              "fields": [
+                {
+                  "description": "Completed BP iterations",
+                  "dtype": "uint32",
+                  "name": "mero_bp.iterations",
+                  "trailing_shape": [],
+                  "unit": "bp_iteration"
+                },
+                {
+                  "description": "Final correction matches the supplied syndrome",
+                  "dtype": "bool",
+                  "name": "mero_bp.converged",
+                  "trailing_shape": [],
+                  "unit": null
+                }
+              ],
+              "version": 1
+            },
+            "protocol_version": 2
+          },
+          "implementation": {
+            "profile": "mero-bp-matrix-defaults-v1",
+            "protocol_version": 2,
+            "receipt": {
+              "abi": "cpython-312",
+              "byteorder": "little",
+              "dependencies": [
+                {
+                  "archive_sha256": null,
+                  "distribution": "mero-bp",
+                  "module": "mero_bp._core",
+                  "sha256": "f551ca1fa2084c415db1d73775a499b65737445e3ea8305328d33bc035325a4b",
+                  "source_commit": null,
+                  "version": "0.1.0.dev0"
+                },
+                {
+                  "archive_sha256": null,
+                  "distribution": "mero-bp",
+                  "module": "mero_bp.decoder",
+                  "sha256": "4a318b557cc3a2066bbe5ca015028cb8b3678b5619fbc1e9753d532bca2bbd49",
+                  "source_commit": null,
+                  "version": "0.1.0.dev0"
+                },
+                {
+                  "archive_sha256": null,
+                  "distribution": "mero-bp",
+                  "module": "mero_bp.parameters",
+                  "sha256": "9b1e7d49a5e41b0c3905cd8ab181243250c7211d08a9f0cb8f3c3dc721c60c93",
+                  "source_commit": null,
+                  "version": "0.1.0.dev0"
+                }
+              ],
+              "factory": "qec_decoder_sim.decoders.adapters.mero:create_mero",
+              "machine": "x86_64",
+              "numerical_packages": {
+                "numpy": "2.5.5",
+                "scipy": "1.18.1",
+                "stim": "1.16.0"
+              },
+              "python": "3.12.16",
+              "sources": {
+                "qec_decoder_sim.decoder_api._context": "bc51f57123d9df66ecfd28a0176a0819fb44a1b8b2ddcf8283f2f7dda737d337",
+                "qec_decoder_sim.decoder_api._types": "e0d36770890664121112b7b2771fb20f89d09159ed3f4bcae46c6b5f40dc9b36",
+                "qec_decoder_sim.decoders._compile": "238a0fd7768f3ff5168fcd07f8ddfcf8c87673d0d9c1f5341f32692a1b62a92f",
+                "qec_decoder_sim.decoders.adapters.mero": "0167be372531a42cc08cdb6189901c76dbe01d2a8be15c035ab91c98dd800c0b"
+              },
+              "system": "Linux",
+              "version": 1
+            },
+            "rng": {
+              "effective_seed": 7797107677359013339,
+              "native_version": "mero-keyed-offset-v1",
+              "policy": "mero-global-shot-v1",
+              "requested_seed": 2026120101,
+              "rng_stream_id": "mero-platform-smoke-v1"
+            },
+            "version": 2
+          },
+          "mode": "xyz",
+          "parameters": {
+            "llr_clip": 128.0,
+            "max_iterations": 18060,
+            "memory": {
+              "absolute_window": 8,
+              "destination_history_weight": 0.5,
+              "mean_window": 8,
+              "oscillation_coefficient": 0.8,
+              "prior_coefficient": 0.2,
+              "recompute_interval": 8,
+              "warmup_iterations": 2
+            },
+            "offset": {
+              "enabled": true,
+              "first_iteration": 61,
+              "period": 6,
+              "phases": [
+                {
+                  "negative_scale": 0.392,
+                  "positive_probability": 0.196,
+                  "positive_scale": 0.5,
+                  "threshold": 1.4,
+                  "through_iteration": 780
+                },
+                {
+                  "negative_scale": 0.56,
+                  "positive_probability": 0.118,
+                  "positive_scale": 0.5,
+                  "threshold": 1.4,
+                  "through_iteration": 6060
+                },
+                {
+                  "negative_scale": 1.75,
+                  "positive_probability": 0.1396,
+                  "positive_scale": 0.2,
+                  "threshold": 2.1755,
+                  "through_iteration": null
+                }
+              ],
+              "window": 6
+            },
+            "rng_seed": 7797107677359013339,
+            "schema_version": 1
+          },
+          "view": {
+            "color_coordinates": true,
+            "decomposed_dem_sha256": null,
+            "detector_map_sha256": "4f06ec74f19244e77bf08536cbf44117be74d100b4a99be99a8df27d1f82ab80",
+            "matrix_model_hash": "e09190d2950aeda851afeef57b30be815f33412d46bf07becc84817b6f62546e",
+            "model_hash": "5592d0a7c24723a4c422be8e7a2414e9645034c93e89897e9cc047fc579df626",
+            "num_detectors": 18,
+            "num_observables": 1,
+            "preprocessing": {
+              "input_dem": "raw",
+              "merge_policy": "detector_and_observable",
+              "observable_conflicts": "error",
+              "version": 1
+            },
+            "preprocessing_route": null,
+            "projection_policy": null,
+            "projection_sha256": null,
+            "raw_dem_sha256": "fd9f0c382c650e18759b7bbc1165f6806aa86c7c20a4d955ae6b2ee63b44646e"
+          }
+        }
+      ],
+      "point": {
+        "created_at": "2026-12-04T03:39:03.318839+00:00",
+        "dataset_id": "ce32d792543c9b43a510ee2a3548a868c6783ea386820eba6d21a16751f5c3f9",
+        "manifest_sha256": "d7117726adade495c8cc3449f6e99b2e516c45b6e8fef648c1ae5c3a9365078b",
+        "physical_identity": {
+          "artifacts": {
+            "circuit.stim": "72108fd29c88c6ba3edcdf9deb22eed3844c76df2a085112b8221fb9ed684783",
+            "circuit_metadata.json": "9f8520ec4f95fd274fce33435838ff8a5ad03ec1e72e27fafbf6c1a9e6fd0dbd",
+            "sampling.raw.dem": "fd9f0c382c650e18759b7bbc1165f6806aa86c7c20a4d955ae6b2ee63b44646e"
+          },
+          "point": {
+            "construction": "superdense_d3_z",
+            "distance": 3,
+            "k": 1,
+            "memory_basis": "Z",
+            "n": 7,
+            "noise_profile": "chromobius.uniform_depolarizing.v1",
+            "observables": [
+              {
+                "basis": "Z",
+                "logical_id": "superdense_color_code_Z:L0",
+                "observable_id": 0,
+                "support": []
+              }
+            ],
+            "p": 0.0008,
+            "parameters": {
+              "convert_to_cz": false,
+              "distance": 3,
+              "memory_basis": "Z",
+              "noise_profile": "chromobius.uniform_depolarizing.v1",
+              "p": 0.0008,
+              "rounds": 3
+            },
+            "provider": "builtin.superdense_color_memory",
+            "provider_version": 1,
+            "rounds": 3
+          },
+          "provenance": {
+            "convert_to_cz": false,
+            "detector_labels": "times 0 and rounds are Z boundaries; tags 0-2 X and 3-5 Z",
+            "gate_schedule": "superdense_cx.v1",
+            "noise_profile": "chromobius.uniform_depolarizing.v1",
+            "p": 0.0008,
+            "round_semantics": "first round, repeated middle rounds, and time-reversed final round",
+            "source_commit": "c407dd3c8cbac1ace62dcf39d42b7df364461673",
+            "source_license": "Apache-2.0",
+            "source_license_resource": "qec_decoder_sim.benchmark.providers._color_vendor/LICENSE",
+            "source_manifest": "qec_decoder_sim.benchmark.providers._color_vendor/SOURCES.json",
+            "source_manifest_sha256": "2858ffa6d75f32e8fa77380c118fe8d1fc024eb861b35ade5f2ec804c42bd7ca",
+            "source_repository": "https://github.com/quantumlib/chromobius",
+            "upstream_construction": "superdense_color_code_Z"
+          }
+        },
+        "physical_point_id": "95d751e456f9e58831498de49da64e6f025f4335f3104108572602126fc18364",
+        "point_store_id": "6499107456a1a218069871eff6e3032272e99a6ee54ab6152089d53a527ec1f6",
+        "resolved_config_sha256": "7dc4f2206a696f6092a2bc0e2e99b2423a58e410448a4156abb23161d87845e3",
+        "revision": null,
+        "sample_set_id": "02e5d7cf111ebce64305fd9e340cdbda0a4d64909db9ad0312463fbcad048876",
+        "sampler_fingerprint": {
+          "architecture": "avx2",
+          "architecture_detector_sha256": "08953c6832c769baf0eb0537d160d2868dfbd55cc878c0fb5b6edf3315f235cd",
+          "byteorder": "little",
+          "loader_sha256": "b0fa233a3f66c23ca893911752dd4ff873c346552891457c7377b5230aa82a97",
+          "machine": "x86_64",
+          "native_module": "stim._stim_sse2",
+          "native_sha256": "97494a730aa9c2bbc8aae4053cd1beb21aca5f076f4ae95e440733baa8fa2d89",
+          "stim_version": "1.16.0",
+          "system": "Linux"
+        },
+        "sampling_identity": {
+          "backend": "dem",
+          "block_size": 256,
+          "root_seed": 2026120401,
+          "sample_model_hash": "d4810ae2e812d64705a51583d124940433737167298b2af676b82bc68944221c",
+          "seed_scheme_version": 1,
+          "stim_version": "1.16.0"
+        },
+        "version": 1
+      },
+      "progress_generation": 3,
+      "progress_sha256": "f51f16742e4358874cfd903b1115884798bfadea9e62208554686117f6a61dfa"
+    }
+  },
+  "renderer_sha256": "1724c80497e2ce8e2119f41228498050e0e0ff5132071d79341abcd048817985",
+  "resolved_plan_sha256": {
+    "benchmark.lock.json": "46aaec6804994daa5be492854bd343b45fee366b1c293a8f5314dc104a4677b9",
+    "implementations.json": "5f9e7d1575131585b23a76220d199091a64fa722a9211bf52ad6a02b7e0ce0ea",
+    "plan.json": "5854989dd463502b038ef98eab800fab0ecde67a44b0718d004d7b181d960ca5"
+  },
+  "truth_digest_scheme": "sum modulo 2^256 of little-endian SHA-256 shot/truth hashes",
+  "verification": "Artifact and raw row verification plus independent paired recount"
+}

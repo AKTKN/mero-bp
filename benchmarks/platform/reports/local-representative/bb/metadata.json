@@ -1,0 +1,96 @@
+{
+  "b0af8bfae7b3aa800b32223f4733d08a0034a81a37d3232ca719c92235934f11": {
+    "2a94d15670bd5a35d633f0e15b31a7440e4eede2f52d54f4d61783b5c9ba1d9c": {
+      "iterations": {
+        "relay_bp.iterations": {
+          "budget": 18080,
+          "count": 10000,
+          "mean": 17.1636,
+          "median": 10.0,
+          "missing": 0,
+          "p90": 42.0,
+          "p95": 63.0,
+          "p99": 103.0,
+          "unit": "bp_iteration"
+        }
+      },
+      "roles": {
+        "native_converged": null,
+        "syndrome_consistent": {
+          "failure": 0,
+          "field": "relay_bp.converged",
+          "success": 10000
+        }
+      }
+    },
+    "447dd7397cb221d5ea7a2168891bb35b7c57b307f48e731e443fd7205608d00d": {
+      "iterations": {
+        "mero_bp.iterations": {
+          "budget": 18060,
+          "count": 10000,
+          "mean": 13.3883,
+          "median": 8.0,
+          "missing": 0,
+          "p90": 31.0,
+          "p95": 47.0,
+          "p99": 74.0,
+          "unit": "bp_iteration"
+        }
+      },
+      "roles": {
+        "native_converged": null,
+        "syndrome_consistent": {
+          "failure": 0,
+          "field": "mero_bp.converged",
+          "success": 10000
+        }
+      }
+    },
+    "44a937cdd36e8042ef85191d1a402f26231399bdec6e6fc32e27bc9c752e639a": {
+      "iterations": {
+        "mero_bp.iterations": {
+          "budget": 18060,
+          "count": 10000,
+          "mean": 2.0794,
+          "median": 1.0,
+          "missing": 0,
+          "p90": 5.0,
+          "p95": 6.0,
+          "p99": 11.0,
+          "unit": "bp_iteration"
+        }
+      },
+      "roles": {
+        "native_converged": null,
+        "syndrome_consistent": {
+          "failure": 0,
+          "field": "mero_bp.converged",
+          "success": 10000
+        }
+      }
+    },
+    "9ff5413cb3932647375348494883de18f47bec1e464dc7720d9a82dab28269ac": {
+      "iterations": {
+        "relay_bp.iterations": {
+          "budget": 18080,
+          "count": 10000,
+          "mean": 2.3493,
+          "median": 1.0,
+          "missing": 0,
+          "p90": 5.0,
+          "p95": 7.0,
+          "p99": 15.0,
+          "unit": "bp_iteration"
+        }
+      },
+      "roles": {
+        "native_converged": null,
+        "syndrome_consistent": {
+          "failure": 0,
+          "field": "relay_bp.converged",
+          "success": 10000
+        }
+      }
+    }
+  }
+}

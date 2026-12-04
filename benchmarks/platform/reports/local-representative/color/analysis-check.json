@@ -1,0 +1,53 @@
+{
+  "case_results": {
+    "chromobius_stock/xyz": {
+      "errors": 41,
+      "logical_or_syndrome_inconsistent_count": null,
+      "native_nonconverged_count": null,
+      "syndrome_inconsistent_count": null
+    },
+    "mero_bp_matrix/xyz": {
+      "errors": 40,
+      "logical_or_syndrome_inconsistent_count": 40,
+      "native_nonconverged_count": null,
+      "syndrome_inconsistent_count": 0
+    },
+    "mero_bp_matrix/z_only": {
+      "errors": 100,
+      "logical_or_syndrome_inconsistent_count": 100,
+      "native_nonconverged_count": null,
+      "syndrome_inconsistent_count": 0
+    },
+    "relay_bp_matrix/xyz": {
+      "errors": 118,
+      "logical_or_syndrome_inconsistent_count": 118,
+      "native_nonconverged_count": null,
+      "syndrome_inconsistent_count": 0
+    },
+    "relay_bp_matrix/z_only": {
+      "errors": 142,
+      "logical_or_syndrome_inconsistent_count": 142,
+      "native_nonconverged_count": null,
+      "syndrome_inconsistent_count": 0
+    }
+  },
+  "committed_bytes": 135584,
+  "committed_segments": 3,
+  "covering_lock_sha256": "46aaec6804994daa5be492854bd343b45fee366b1c293a8f5314dc104a4677b9",
+  "distance": 3,
+  "family": "color",
+  "figure_sha256": {
+    "smoke.pdf": "dd2fbc65cca87fb021cdb1de3920c3581d0aebceba591735b8b24db2140b8043",
+    "smoke.png": "471eb17bff00218002b03cfcdcba6ef5c68a767bc776e55ab9f27aac220c0166"
+  },
+  "figure_source_date_epoch": 1796355472,
+  "generation": 3,
+  "max_observed_process_tree_rss_bytes": 487907328,
+  "p": 0.0008,
+  "physical_shots": 10000,
+  "point_store_id": "6499107456a1a218069871eff6e3032272e99a6ee54ab6152089d53a527ec1f6",
+  "progress_sha256": "f51f16742e4358874cfd903b1115884798bfadea9e62208554686117f6a61dfa",
+  "representative_subset": true,
+  "rows": 50000,
+  "sample_set_id": "02e5d7cf111ebce64305fd9e340cdbda0a4d64909db9ad0312463fbcad048876"
+}

@@ -1,0 +1,110 @@
+{
+  "cda7b038111d67b27f48d5f587562eb1e7e4c2ef4a80914f74a3d8ccd8fc849e": {
+    "076b622308c8933734c83b798964935e9141bee3587c85ebebf4b47f199c84aa": {
+      "iterations": {
+        "relay_bp.iterations": {
+          "budget": 18080,
+          "count": 10000,
+          "mean": 1.3058,
+          "median": 1.0,
+          "missing": 0,
+          "p90": 2.0,
+          "p95": 2.0,
+          "p99": 3.0,
+          "unit": "bp_iteration"
+        }
+      },
+      "roles": {
+        "native_converged": null,
+        "syndrome_consistent": {
+          "failure": 0,
+          "field": "relay_bp.converged",
+          "success": 10000
+        }
+      }
+    },
+    "453c25f8526977034d78ba99af9d8dca93a59c52c6581cd6b63ca3c1a9e72674": {
+      "iterations": {
+        "relay_bp.iterations": {
+          "budget": 18080,
+          "count": 10000,
+          "mean": 2.3973,
+          "median": 1.0,
+          "missing": 0,
+          "p90": 3.0,
+          "p95": 4.0,
+          "p99": 14.010000000000218,
+          "unit": "bp_iteration"
+        }
+      },
+      "roles": {
+        "native_converged": null,
+        "syndrome_consistent": {
+          "failure": 0,
+          "field": "relay_bp.converged",
+          "success": 10000
+        }
+      }
+    },
+    "5368c0de980b228f1b92d0812437d76ed710b1f23b322ddab8e402809b4d362c": {
+      "iterations": {
+        "mero_bp.iterations": {
+          "budget": 18060,
+          "count": 10000,
+          "mean": 0.6569,
+          "median": 0.0,
+          "missing": 0,
+          "p90": 2.0,
+          "p95": 2.0,
+          "p99": 3.0,
+          "unit": "bp_iteration"
+        }
+      },
+      "roles": {
+        "native_converged": null,
+        "syndrome_consistent": {
+          "failure": 0,
+          "field": "mero_bp.converged",
+          "success": 10000
+        }
+      }
+    },
+    "967e2c9125288f8001467b82883d7ac3c1e1f58d006a16c5dd2d0eb61708a304": {
+      "iterations": {
+        "mero_bp.iterations": {
+          "budget": 18060,
+          "count": 10000,
+          "mean": 1.4885,
+          "median": 0.0,
+          "missing": 0,
+          "p90": 4.0,
+          "p95": 5.0,
+          "p99": 8.0,
+          "unit": "bp_iteration"
+        }
+      },
+      "roles": {
+        "native_converged": null,
+        "syndrome_consistent": {
+          "failure": 0,
+          "field": "mero_bp.converged",
+          "success": 10000
+        }
+      }
+    },
+    "a1b178ba417de0e3b51098506e0cc7c0ee5897fc7d7f18819c9f3020a1548079": {
+      "iterations": {},
+      "roles": {
+        "native_converged": null,
+        "syndrome_consistent": null
+      }
+    },
+    "ea6fe56ce253f39343f278ba70fbce63768453dac2f4d295522dc08eb1a663ec": {
+      "iterations": {},
+      "roles": {
+        "native_converged": null,
+        "syndrome_consistent": null
+      }
+    }
+  }
+}
