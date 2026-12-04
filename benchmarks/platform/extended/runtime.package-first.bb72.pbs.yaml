@@ -1,0 +1,23 @@
+# Copy to a site file and set the shared paths before preparing the campaign.
+schema_version: 1
+execution:
+  cpus: 2
+  memory_limit: 4GiB
+  tuning: auto
+storage:
+  path: /shared/project/results/package-first-bb72-pilot
+  scratch: auto
+  checkpoint: 5m
+  compaction: auto
+logging:
+  level: summary
+scheduler:
+  kind: pbs
+  queue: null
+  nodes: 1
+  cpus_per_node: 2
+  memory: 4gb
+  walltime: 00:30:00
+  environment:
+    kind: python
+    executable: /shared/project/venv/bin/python

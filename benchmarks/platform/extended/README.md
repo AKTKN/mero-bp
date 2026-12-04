@@ -1,45 +1,108 @@
 # Extended Gong BB campaigns
 
-These schema-4 campaigns use the installed simulator registry. All five adapters receive the same prepared matrix within each detector view, with the same physical samples and logical observable order across views.
+The upstream campaigns pair five installed engines on each exact Gong matrix. Every case at a physical point has the same underlying full DEM, global shot IDs and observable truth. Each view has its own model hash and original-prior costs.
 
-| Campaign | Setting | Fixed budget and expected rows |
-| --- | --- | ---: |
-| `campaign_bb72_extended_pilot.v4.yaml` | Catalog Gong BB72, Z memory, six rounds, p = 0.003, Z-only | 64 physical shots, 320 decoder rows |
-| `campaign_bb144_extended_pilot.v4.yaml` | Catalog Gong BB144, Z memory, 12 rounds, p = 0.003, full and Z-only | 16 shared physical shots, 160 decoder rows |
-| `campaign_bb144_extended.v4.yaml` | Catalog Gong BB144, Z memory, 12 rounds, p in 0.002, 0.003, 0.004, both views | Adaptive research template with 30 cases across three points |
+| Campaign | Setting | Budget |
+| --- | --- | --- |
+| [BB72 fixed pilot](campaign_bb72_upstream_pilot.v4.yaml) | Z memory, 6 rounds, p = 0.003, Z-only | 64 shots, 320 decoder rows |
+| [BB144 fixed view pilot](campaign_bb144_upstream_pilot.v4.yaml) | Z memory, 12 rounds, p = 0.003, full and Z-only | 16 shared shots, 160 decoder rows |
+| [BB144 research template](campaign_bb144_upstream.v4.yaml) | Z memory, 12 rounds, p = 0.002, 0.003, 0.004, both views | 30 cases across three points, adaptive stopping |
 
-The two pilots cap MERO at 90 iterations. Relay and PriorTilt each use 30 initial sweeps plus at most ten six-sweep rounds. BeamSearch uses 30 initial sweeps, six sweeps per branch round, width four and at most ten rounds. Tesseract uses detector beam five and queue limit 50,000. PriorTilt's uniform phase is `[0.1, 0.5, 0.8, 2.0]`. Its third value is the positive magnitude of the negative offset. The production template retains its independent native budgets, explicit RNG streams and shared-matrix comparison. Use the tiny pilots to verify execution and durable continuation.
+The two fixed pilots keep the accepted numerical settings. MERO uses at most 90 iterations. Relay and PriorTilt each get 30 initial sweeps and at most ten six-sweep rounds. BeamSearch gets 30 initial sweeps, six per round, width four and at most ten rounds. Tesseract uses detector beam five and queue limit 50,000. PriorTilt's uniform phase is `[0.1, 0.5, 0.8, 2.0]`. The third value is the positive magnitude of the negative offset. The research template retains its independent scientific budgets and RNG streams. Use the fixed pilots to check a new installation. [Package installation and PBS launch](CLUSTER_START.md)
 
-Activate the pinned platform environment before running the installed CLI. Use the cluster setup for release, site profile and PBS commands. [Cluster start](CLUSTER_START.md)
+The historical campaign files contain `_extended` in their names and use `beamsearch_matrix` and `tesseract_matrix`. Their archived package versions, runbook and existing data remain available. [Historical archive](CLUSTER_START_ARCHIVE.md), [Historical pilot results](PILOT_RESULTS.md)
 
 ## Run the local BB72 pilot
 
-```bash
+Activate the installed environment. Use absolute paths for the campaign and the prepared directory.
+
+```sh
 MERO=/absolute/path/to/mero-bp
 EXT="$MERO/benchmarks/platform/extended"
 PREPARED=/absolute/path/to/prepared-bb72
-DATASET="$MERO/runs/extended-bb72-pilot"
+DATASET="$MERO/runs/package-first-bb72-pilot"
+RUNTIME="$EXT/runtime.package-first.bb72.local.yaml"
 
-qec-benchmark prepare "$EXT/campaign_bb72_extended_pilot.v4.yaml" \
-  --offline --output "$PREPARED/benchmark.lock.json"
-qec-benchmark preflight --lock "$PREPARED/benchmark.lock.json" \
-  --runtime "$EXT/runtime.pilot.local.yaml"
-qec-benchmark run --lock "$PREPARED/benchmark.lock.json" \
-  --runtime "$EXT/runtime.pilot.local.yaml"
+qec-benchmark prepare "$EXT/campaign_bb72_upstream_pilot.v4.yaml" \
+  --output "$PREPARED/benchmark.lock.json"
+qec-benchmark preflight --lock "$PREPARED/benchmark.lock.json" --runtime "$RUNTIME"
+qec-benchmark run --lock "$PREPARED/benchmark.lock.json" --runtime "$RUNTIME"
 qec-benchmark verify "$DATASET"
 python -I "$EXT/analyze.py" "$DATASET" --lock "$PREPARED/benchmark.lock.json" \
   --expected-shots 64 --output "$PREPARED/report-64"
 ```
 
-The local runtime requests two CPUs including the coordinator and a 2 GiB memory cap. Its durable path is relative to the runtime file. For the 16-shot BB144 view check, prepare its YAML to a separate lock directory and select a runtime with a separate durable dataset path. Run the analysis with the BB144 lock and `--expected-shots 16`.
+The local profiles request two CPUs including the coordinator. BB72 uses 2 GiB and the two-view BB144 pilot uses 4 GiB. To run the 16-shot BB144 pilot, select its YAML and `runtime.package-first.bb144.local.yaml`. Use a separate prepared directory and `$MERO/runs/package-first-bb144-view-pilot` as the dataset. Report with `--expected-shots 16`. [Verified pilot results](PILOT_RESULTS_UPSTREAM.md)
+
+## Choose sources and decoders in YAML
+
+The provided campaigns use a catalog recipe. This source section selects six-round Gong BB72 at p = 0.003. The decoder's views select which detectors each engine receives. The raw matrix preprocessing merges only identical detector and observable supports.
+
+```yaml
+sources:
+- id: bb
+  kind: catalog
+  recipe: bb/bravyi/gong-uniform-all-detectors
+  parameters:
+    code_instance: bb72
+    rounds: 6
+    memory_basis: Z
+    p: 0.003
+decoders:
+- id: tesseract
+  adapter: tesseract_upstream_matrix
+  sources: [bb]
+  views: [z_only]
+  preprocessing:
+    input_dem: raw
+    merge_policy: detector_and_observable
+    observable_conflicts: error
+```
+
+To use the simulator's built-in variant, replace the source section and keep the same source ID. Built-in and catalog recipes carry their own source identities.
+
+```yaml
+sources:
+- id: bb
+  kind: builtin
+  provider: builtin.gong_bb_memory
+  provider_version: 1
+  parameters:
+    code: bb72
+    rounds: 6
+    memory_basis: Z
+    noise_profile: gong.ibm_circuit_noise.v1
+    hzh: false
+    p: 0.003
+```
+
+For source-qualified preparation without network, export the chosen catalog input on a connected environment with the catalog installed.
+
+```sh
+qec-catalog fetch bb/bravyi/gong-uniform-all-detectors \
+  --params '{"code_instance":"bb72","rounds":6,"memory_basis":"Z","p":0.003}' \
+  --output "$PROJECT/inputs/bb72"
+```
+
+Transfer the entire export directory. The YAML below assumes the campaign sits in the project root. Use `--offline` for the resulting preparation. A catalog recipe can also prepare offline from an already populated shared catalog cache. Set `QEC_BENCHMARK_CATALOG_CACHE` to that cache in the preparation environment or export it from the PBS site profile.
+
+```yaml
+sources:
+- id: bb
+  kind: portable_bundle
+  lock: inputs/bb72/lock.json
+```
+
+Add, remove or change adapter cases in the YAML for a new prepared lock. Use `xyz` for the full detector view and `z_only` for the projected view. The upstream BeamSearch ID is `beamsearch_upstream_matrix`.
 
 ## Continue from 64 to 128 and compare
 
-Capture the accepted 64-shot dataset snapshot after its coordinator exits. Continue the same dataset and same lock with the 128-shot completion override. A second runtime with a separate durable path supplies the independent 128-shot run. The analysis checks all scientific fields in the completed run and in the retained prefix.
+Once the initial coordinator exits, retain a copy of its complete dataset at `$ACCEPTED_64_SNAPSHOT`. Set `FRESH_RUNTIME` to a second runtime YAML that writes to a separate durable path at `FRESH_DATASET`. CPUs and buffering can differ between the runs. Continue the original dataset using the same lock.
 
-```bash
+```sh
 LOCK="$PREPARED/benchmark.lock.json"
-qec-benchmark run --lock "$LOCK" --runtime "$EXT/runtime.pilot.local.yaml" --max-shots 128
+cp -a "$DATASET" "$ACCEPTED_64_SNAPSHOT"
+qec-benchmark run --lock "$LOCK" --runtime "$RUNTIME" --max-shots 128
 qec-benchmark run --lock "$LOCK" --runtime "$FRESH_RUNTIME" --max-shots 128
 
 python -I "$EXT/analyze.py" "$DATASET" --lock "$LOCK" --expected-shots 128 \
@@ -47,12 +110,10 @@ python -I "$EXT/analyze.py" "$DATASET" --lock "$LOCK" --expected-shots 128 \
   --output "$PREPARED/report-128"
 ```
 
-Set `FRESH_RUNTIME` to the second runtime file, `FRESH_DATASET` to its durable path, and `ACCEPTED_64_SNAPSHOT` to the retained dataset snapshot. The expected comparison counts are 640 full decoder rows and 320 original prefix rows. Use a new runtime file for operational changes such as the CPU allocation and retain the same prepared lock.
+The report compares all scientific per-shot fields by sample, decoder case and global shot ID. Expected matches are 640 full rows and 320 retained prefix rows. For PBS, prepare the 128-shot attempt against the same campaign and work directory with `--attempt 2 --max-shots 128`, then use submit and verify with `--attempt 2`. Prepare the fresh comparator with a separate work and dataset path.
 
-## Understand the reports
+## Read the scientific report
 
-The analysis verifies stored checksums through the installed public reader and independently recounts committed records. It checks the full shot ranges and paired truth, authenticates common matrix and cost identities, and preserves separate counts for logical mismatch, syndrome inconsistency, their union, and reported native nonconvergence. The BB display uses block error per round with two-sided exact 95% endpoint intervals for the fixed pilots. The JSON retains observable-level failures, declared native work units and separate categorical diagnostics such as search termination and low confidence. An unavailable role is `null` in JSON and blank in CSV.
+The analyzer verifies stored checksums through the installed public reader and recounts logical mismatch, syndrome inconsistency, their per-shot union, and native nonconvergence where declared. Exact 95% Clopper–Pearson bounds and the BB per-round transform accompany the fixed pilot endpoint counts. Report paths are outside the durable datasets. Use the lock for the desired case roster. A store can retain case versions from other prepared locks after an update. The report retains their IDs with the point-wide resource totals so the selected-case counts remain interpretable.
 
-Compare original-prior correction costs within a view and a common matrix hash. Work counts retain the native units for sequential BP, branch sweeps, search branches and modified rounds. Runtime snapshots and execution receipts provide measured resource and throughput scope. These short shared-graph pilots exercise numerical and storage interoperability.
-
-The installed release verification records the fixed-run counts, continuation, and PBS rehearsal. [Pilot results](PILOT_RESULTS.md)
+The official Tesseract extension runs in a persistent isolated subprocess. Its per-shot low-confidence flag is separate from syndrome consistency. BeamSearch uses a sidecar with a fresh native instance per nonzero syndrome and reports syndrome consistency. Each report records the execution policy, dependency fingerprints and transport receipt where applicable. Unavailable upstream roles and work counters are `null` in JSON. Where work counters are present, keep their declared units. Compare original-prior correction costs within a single view and common matrix model. The fixed pilots record integration behavior under the supplied parameters.

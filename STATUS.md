@@ -46,4 +46,14 @@ The published consumer uses five standard simulator adapters on the shared
 Gong BB72 and BB144 matrices. Clean offline installation and the generated
 PBS script rehearsal verified the 320-row pilot, exact 640-row continuation
 and fresh comparison, and 160 BB144 rows across both views. Actual PBS
-execution awaits a working cluster login. [Cluster start](benchmarks/platform/extended/CLUSTER_START.md) · [Pilot results](benchmarks/platform/extended/PILOT_RESULTS.md)
+execution awaits a working cluster login. [Historical cluster start](benchmarks/platform/extended/CLUSTER_START_ARCHIVE.md) · [Historical pilot results](benchmarks/platform/extended/PILOT_RESULTS.md)
+
+## Independent package installation
+
+The upstream comparison is **READY_FOR_CLUSTER_PILOT** on compatible Linux
+x86-64 hosts. Independent pip installation, replacement of a single native
+wheel, local PBS emulation and all five native decoders passed verification.
+BB72 committed 320 rows at 64 shots. Its two-worker continuation matched all
+640 fresh rows and retained the original files. BB144 verified 160 rows across
+both views and preflighted the three-rate research configuration. Real PBS
+execution awaits a working cluster login. [Cluster start](benchmarks/platform/extended/CLUSTER_START.md) · [Upstream pilot results](benchmarks/platform/extended/PILOT_RESULTS_UPSTREAM.md)

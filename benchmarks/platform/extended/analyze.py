@@ -66,12 +66,21 @@ def _read_lock(path):
 def _snapshots(dataset, points, *, expected_shots=None):
     """Open authenticated case snapshots and require all planned cases per selected point."""
     verified = {_key(row): row for row in dataset.verify(rows_per_batch=512).to_pylist()}
+    planned_cases = {
+        store: {case["record"]["decoder_case_id"]: case["record"] for case in point["cases"]}
+        for store, point in points.items()
+    }
     cases = defaultdict(dict)
     for case in dataset.iter_cases():
-        key = _key(case.row)
+        store, case_id = key = _key(case.row)
         if key not in verified or verified[key]["progress_sha256"] != case.progress_sha256:
             raise ValueError("The dataset changed between verification and analysis")
-        cases[key[0]][key[1]] = case
+        if store not in planned_cases:
+            raise ValueError(f"Point store {store} is absent from the supplied lock")
+        snapshots = cases[store]
+        if case_id not in planned_cases[store]:
+            continue
+        snapshots[case_id] = case
         if expected_shots is not None and (
             case.row["shots"] != expected_shots
             or not case.row["complete"]
@@ -82,17 +91,15 @@ def _snapshots(dataset, points, *, expected_shots=None):
     if not cases:
         raise ValueError("The dataset has no verified committed cases")
     for store_id, snapshots in cases.items():
-        if store_id not in points:
-            raise ValueError(f"Point store {store_id} is absent from the supplied lock")
         point = points[store_id]
-        planned = {case["record"]["decoder_case_id"]: case for case in point["cases"]}
+        planned = planned_cases[store_id]
         if planned.keys() != snapshots.keys():
             raise ValueError(f"The dataset case inventory disagrees with the lock for {store_id}")
         for case_id, snapshot in snapshots.items():
             if snapshot.row["sample_set_id"] != point["sample_set_id"]:
                 raise ValueError(f"The dataset sample set disagrees with the lock for {store_id}")
             record = snapshot.state.record
-            locked = planned[case_id]["record"]
+            locked = planned[case_id]
             if any(record[key] != locked[key] for key in ("view", "descriptor", "implementation")):
                 raise ValueError(f"Prepared and committed scientific receipts differ for {case_id}")
     return cases
@@ -199,6 +206,20 @@ class CaseTally:
             if receipt["model_hash"] != self.model or receipt["dem_sha256"] != _digest(dem):
                 raise ValueError("The decoder transport disagrees with its common matrix receipt")
             self.transport = receipt
+        self.execution_policy = None
+        if case.row["adapter"] == "beamsearch_upstream_matrix":
+            self.execution_policy = self.record["parameters"]["native_lifecycle"]
+        if case.row["adapter"] == "tesseract_upstream_matrix":
+            if self.transport is None:
+                raise ValueError("Official Tesseract requires its verified transport receipt")
+            self.execution_policy = self.transport["execution_policy"]
+            versions = {
+                dependency["version"]
+                for dependency in self.record["implementation"]["receipt"]["dependencies"]
+                if dependency["distribution"] == "tesseract-decoder"
+            }
+            if versions != {self.transport["native_version"]}:
+                raise ValueError("Tesseract transport version differs from the case implementation")
 
     def ingest(self, batch):
         _verify_batch(batch, self.case)
@@ -312,6 +333,7 @@ class CaseTally:
             "correction_weight": self.record["descriptor"]["correction_weight"],
             "correction_weight_range": self.weight_bounds,
             "transport_receipt": self.transport,
+            "execution_policy": self.execution_policy,
             "parameters": self.record["parameters"],
             "implementation": self.record["implementation"],
             "metadata_roles": self.roles,
@@ -327,7 +349,8 @@ class CaseTally:
                     "mean": total / self.shots,
                 }
                 for name, (low, high, total) in self.counters.items()
-            },
+            }
+            or (None if self.execution_policy is not None else {}),
             "categorical_metadata": {
                 name: {"meaning": self.fields[name]["description"], "counts": counts}
                 for name, counts in self.categories.items()
@@ -345,7 +368,9 @@ def _recount(dataset, snapshots):
         dataset.iter_batches(rows_per_batch=512), lambda batch: batch.point_store_id
     ):
         for batch in batches:
-            groups[point][batch.decoder_case_id].ingest(batch)
+            tally = groups[point].get(batch.decoder_case_id)
+            if tally is not None:
+                tally.ingest(batch)
     rows = []
     for tallies in groups.values():
         point_rows = [tally.summarize() for tally in tallies.values()]
@@ -438,6 +463,8 @@ def _resources(dataset, snapshots, lock_sha):
             "segments": len(segments),
             "parquet_bytes": sum(item["size"] for item in segments),
             "committed_decoder_rows": rows,
+            "selected_decoder_rows": sum(case.row["shots"] for case in snapshots[store].values()),
+            "stored_other_case_ids": sorted(set(progress["cases"]) - snapshots[store].keys()),
             "runtime": runtime,
             "committed_decoder_rows_per_wall_second": rows / seconds if seconds else None,
         }
