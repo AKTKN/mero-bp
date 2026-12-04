@@ -1,0 +1,438 @@
+{
+  "execution": "installed local",
+  "families": {
+    "bb": {
+      "complete_decoder_rows": 120000,
+      "complete_physical_shots": 30000,
+      "complete_points": 3,
+      "outcomes": [
+        {
+          "decoder_rows": 40000,
+          "distance": 6,
+          "expected_decoder_rows": 40000,
+          "p": 0.0008,
+          "physical_shots": 10000,
+          "point_store_id": "b0af8bfae7b3aa800b32223f4733d08a0034a81a37d3232ca719c92235934f11",
+          "rounds": 6,
+          "sample_set_id": "fb6aa8912c363856ae5e8919f808c9364fd53619e66780e80555b0e4c6dfbc1a",
+          "status": "complete"
+        },
+        {
+          "decoder_rows": 40000,
+          "distance": 6,
+          "expected_decoder_rows": 40000,
+          "p": 0.001,
+          "physical_shots": 10000,
+          "point_store_id": "3daa7ea0eb035873904f608fa655576d35dcd926427e100ed7c3aef9fba7f8a4",
+          "rounds": 6,
+          "sample_set_id": "2ce82842a86fb57398e10731ac5930263066a35b4ea6596081650b7d8b96d826",
+          "status": "complete"
+        },
+        {
+          "decoder_rows": 40000,
+          "distance": 6,
+          "expected_decoder_rows": 40000,
+          "p": 0.002,
+          "physical_shots": 10000,
+          "point_store_id": "5eea3cb718ba59de39bbdfc1f0129145ccd22c9c82d35951e00b9c2dd13fc8e7",
+          "rounds": 6,
+          "sample_set_id": "eda6d47508a6e449b78f3c6adc4d2608ced513961009bc433ce47410ee9fec0b",
+          "status": "complete"
+        },
+        {
+          "decoder_rows": 14336,
+          "distance": 6,
+          "expected_decoder_rows": 40000,
+          "p": 0.003,
+          "physical_shots": 3584,
+          "point_store_id": "d0e2e6cc8b30e4c021adc344309b24f850ee1af779a56ecc008891cf3bddb48e",
+          "rounds": 6,
+          "sample_set_id": "0863955b287a984ff9bc1a34c2411cf9cdadafe7bd012bdb63704758c035e2fd",
+          "status": "paused"
+        },
+        {
+          "decoder_rows": 0,
+          "distance": 12,
+          "expected_decoder_rows": 40000,
+          "p": 0.0008,
+          "physical_shots": 0,
+          "point_store_id": "3083affd5162ff3326c0d8d78fa3fd2151e3ebe12ccb658cfb9e2c1fa07ab054",
+          "rounds": 12,
+          "sample_set_id": "59f115643fc4977d7fa214cbc0c3b340571c35a8c93efed0634ef426145c1ded",
+          "status": "pending"
+        },
+        {
+          "decoder_rows": 0,
+          "distance": 12,
+          "expected_decoder_rows": 40000,
+          "p": 0.001,
+          "physical_shots": 0,
+          "point_store_id": "42865b9e59e8b171ec2cf687775c35715ea3f372f45429bc4214f803aa0f0754",
+          "rounds": 12,
+          "sample_set_id": "0cac7456d4df988aa4aaa613447cf506c0cba3beadab6fd3cca288ccfe203d73",
+          "status": "pending"
+        },
+        {
+          "decoder_rows": 0,
+          "distance": 12,
+          "expected_decoder_rows": 40000,
+          "p": 0.002,
+          "physical_shots": 0,
+          "point_store_id": "33e5ed4db8da7e93b6234f8b3302e3baf5631c6545023b6cc8053d78eba4fe98",
+          "rounds": 12,
+          "sample_set_id": "c43239544147d3510bb24d3cf9e854846092b1e65e1f26954a45f2262de93c35",
+          "status": "pending"
+        },
+        {
+          "decoder_rows": 0,
+          "distance": 12,
+          "expected_decoder_rows": 40000,
+          "p": 0.003,
+          "physical_shots": 0,
+          "point_store_id": "9bedb1a43eeae1d6fab0f70478af07af902050129df9e038f37b218099538117",
+          "rounds": 12,
+          "sample_set_id": "2114897d7cf8f266eb589c402882c9b2f2278ebd28e4795562b38e7ba931221b",
+          "status": "pending"
+        }
+      ],
+      "planned_points": 8,
+      "recounted_total_rows_including_prefixes": 134336
+    },
+    "color": {
+      "complete_decoder_rows": 500000,
+      "complete_physical_shots": 100000,
+      "complete_points": 10,
+      "outcomes": [
+        {
+          "decoder_rows": 50000,
+          "distance": 3,
+          "expected_decoder_rows": 50000,
+          "p": 0.0008,
+          "physical_shots": 10000,
+          "point_store_id": "6499107456a1a218069871eff6e3032272e99a6ee54ab6152089d53a527ec1f6",
+          "rounds": 3,
+          "sample_set_id": "02e5d7cf111ebce64305fd9e340cdbda0a4d64909db9ad0312463fbcad048876",
+          "status": "complete"
+        },
+        {
+          "decoder_rows": 50000,
+          "distance": 3,
+          "expected_decoder_rows": 50000,
+          "p": 0.001,
+          "physical_shots": 10000,
+          "point_store_id": "83fa0f17660a833398f6aca79092be745f27c259fe558f057b2a12d6ee3dea35",
+          "rounds": 3,
+          "sample_set_id": "27b8c90bba1e355f8c376beab42218d63519cbf58c5805c65630494d70ca541f",
+          "status": "complete"
+        },
+        {
+          "decoder_rows": 50000,
+          "distance": 3,
+          "expected_decoder_rows": 50000,
+          "p": 0.002,
+          "physical_shots": 10000,
+          "point_store_id": "de2823eb1db8b994cca8e480d91a59dcf98777c29f5f911d6c3052c748555e7b",
+          "rounds": 3,
+          "sample_set_id": "2dbfe5e7133d8b6d97146bd36befe6dfd422b64170f456e3c95269ac642330a3",
+          "status": "complete"
+        },
+        {
+          "decoder_rows": 50000,
+          "distance": 3,
+          "expected_decoder_rows": 50000,
+          "p": 0.003,
+          "physical_shots": 10000,
+          "point_store_id": "9c0eed0474bf5be9a5b1049d56e59fae76a7785722437d671178d77beb503552",
+          "rounds": 3,
+          "sample_set_id": "319c750e719c3d30f06c0fa25ab6cd0b241ae67633eab5c41435556c9db17546",
+          "status": "complete"
+        },
+        {
+          "decoder_rows": 50000,
+          "distance": 5,
+          "expected_decoder_rows": 50000,
+          "p": 0.0008,
+          "physical_shots": 10000,
+          "point_store_id": "20224463423ef67e3b161f5c6f08c04478174c3d56033333592ae45ce458a69f",
+          "rounds": 5,
+          "sample_set_id": "c34ca5ea798b9ce7de3cb6a944fe85a2f01e2cf8e4355b1a7a3e4434a2593bbf",
+          "status": "complete"
+        },
+        {
+          "decoder_rows": 50000,
+          "distance": 5,
+          "expected_decoder_rows": 50000,
+          "p": 0.001,
+          "physical_shots": 10000,
+          "point_store_id": "1d3237440d8ec6b7a1eb67c416ce7eb36f17da1f5e4b4b14affd0f9a055976e7",
+          "rounds": 5,
+          "sample_set_id": "02ebb254b28c6bfc141bfedd54e757bf7e361f3664c66160d53245023e163c24",
+          "status": "complete"
+        },
+        {
+          "decoder_rows": 50000,
+          "distance": 5,
+          "expected_decoder_rows": 50000,
+          "p": 0.002,
+          "physical_shots": 10000,
+          "point_store_id": "6f87410d00ee6a6d8870e4b0880a1237382378928a043a3d428bafab9f790105",
+          "rounds": 5,
+          "sample_set_id": "1ce811283a338b5dad8c7758f43ba980ef5b856ddda8d578abb4e36dd89f3df7",
+          "status": "complete"
+        },
+        {
+          "decoder_rows": 50000,
+          "distance": 5,
+          "expected_decoder_rows": 50000,
+          "p": 0.003,
+          "physical_shots": 10000,
+          "point_store_id": "ec02c9e54697a09b4fbe6c318e38ffc349dd0fc01f26972db4b6362a3b3c273d",
+          "rounds": 5,
+          "sample_set_id": "81f72dd3784154fc8775ec301b428b9ff0728e27c089eef9639b540e3e1c9726",
+          "status": "complete"
+        },
+        {
+          "decoder_rows": 50000,
+          "distance": 7,
+          "expected_decoder_rows": 50000,
+          "p": 0.0008,
+          "physical_shots": 10000,
+          "point_store_id": "9b87e047f38c36121086b1697acef6d4dae182cef176e83ff44deabe7a6597d5",
+          "rounds": 7,
+          "sample_set_id": "2d97a2e693e03ccf4bb8b55c7cf66f11beff574ab4c550a84084ef67bafb2ea1",
+          "status": "complete"
+        },
+        {
+          "decoder_rows": 50000,
+          "distance": 7,
+          "expected_decoder_rows": 50000,
+          "p": 0.001,
+          "physical_shots": 10000,
+          "point_store_id": "634f1d167c4321745c284534adbeb33bfb3e5f952d4bb82ce4995a581e4d4ee0",
+          "rounds": 7,
+          "sample_set_id": "133168dedb9adec486709ba41c6a1482e4c0182dbb4f642317686ed27f5edd6d",
+          "status": "complete"
+        },
+        {
+          "decoder_rows": 10240,
+          "distance": 7,
+          "expected_decoder_rows": 50000,
+          "p": 0.002,
+          "physical_shots": 2048,
+          "point_store_id": "7626c72dbb5a222a3e0a82af4b12dec8359ba9e08cb8bc6c8a10063f63ed4d9a",
+          "rounds": 7,
+          "sample_set_id": "f5d384e16d1c7ff56d7cf1d85493bc54aacbe477feabece06447c5e05c2ea8f2",
+          "status": "paused"
+        },
+        {
+          "decoder_rows": 0,
+          "distance": 7,
+          "expected_decoder_rows": 50000,
+          "p": 0.003,
+          "physical_shots": 0,
+          "point_store_id": "d0d1702c42dda3a32df17fe79b6ea2db458c1474a816a8fc29a98f79729df64f",
+          "rounds": 7,
+          "sample_set_id": "312b588d282821489cf8e95afcff00dfcc2e1b77b072622e0e9c290a9318176f",
+          "status": "pending"
+        },
+        {
+          "decoder_rows": 0,
+          "distance": 9,
+          "expected_decoder_rows": 50000,
+          "p": 0.0008,
+          "physical_shots": 0,
+          "point_store_id": "4a5b4268874daf295805e486c1210d9ca523c2bf7ed1e5cd612ca42c30c1d3b3",
+          "rounds": 9,
+          "sample_set_id": "9a8e912b86681809242b4b38c025ca1c9aa182be083c718035174f05b6663000",
+          "status": "pending"
+        },
+        {
+          "decoder_rows": 0,
+          "distance": 9,
+          "expected_decoder_rows": 50000,
+          "p": 0.001,
+          "physical_shots": 0,
+          "point_store_id": "1a276f67a351df01e48f620f80277fb2c8f95c144e329a2b2afeb44163eb2e9d",
+          "rounds": 9,
+          "sample_set_id": "9cdf512ef6066231d7fc00bf9a8f9fb0e7db09023452f9302d7292a9a51fb6bd",
+          "status": "pending"
+        },
+        {
+          "decoder_rows": 0,
+          "distance": 9,
+          "expected_decoder_rows": 50000,
+          "p": 0.002,
+          "physical_shots": 0,
+          "point_store_id": "29af85b682c2881785e852072bdbe20b00cca63dcb12d9d80d884572a0174f2e",
+          "rounds": 9,
+          "sample_set_id": "772b0dccff0be21838aa69369b56071ae2da7f701b441702e9dfab8e29a53866",
+          "status": "pending"
+        },
+        {
+          "decoder_rows": 0,
+          "distance": 9,
+          "expected_decoder_rows": 50000,
+          "p": 0.003,
+          "physical_shots": 0,
+          "point_store_id": "de7c081b0d64d1c58aa3415325485a2fbe0329025c2eb461a8925135f00f8534",
+          "rounds": 9,
+          "sample_set_id": "1b258b9f4f464f204f347590355c6644984dc7fc1158699e148d93e79f64d805",
+          "status": "pending"
+        }
+      ],
+      "planned_points": 16,
+      "recounted_total_rows_including_prefixes": 510240
+    },
+    "surface": {
+      "complete_decoder_rows": 660000,
+      "complete_physical_shots": 110000,
+      "complete_points": 11,
+      "outcomes": [
+        {
+          "decoder_rows": 60000,
+          "distance": 5,
+          "expected_decoder_rows": 60000,
+          "p": 0.0008,
+          "physical_shots": 10000,
+          "point_store_id": "cda7b038111d67b27f48d5f587562eb1e7e4c2ef4a80914f74a3d8ccd8fc849e",
+          "rounds": 5,
+          "sample_set_id": "ab1dd5d2e749c655dcaac9b542629fc0b50ca4bde003691ff51a3e9268794ff2",
+          "status": "complete"
+        },
+        {
+          "decoder_rows": 60000,
+          "distance": 5,
+          "expected_decoder_rows": 60000,
+          "p": 0.001,
+          "physical_shots": 10000,
+          "point_store_id": "94492de3213d26469f62eaaa5d6a1d0970c608e4a1464ad559f72b54541b05ee",
+          "rounds": 5,
+          "sample_set_id": "b06d806291f2d5d3ad1cdbf8037efab1f9140238e17f44e43b62d6458143effa",
+          "status": "complete"
+        },
+        {
+          "decoder_rows": 60000,
+          "distance": 5,
+          "expected_decoder_rows": 60000,
+          "p": 0.002,
+          "physical_shots": 10000,
+          "point_store_id": "fcd230a63a8abbf633ef376a961312f6a4e52663c3ec6d881843265ef4f5ab49",
+          "rounds": 5,
+          "sample_set_id": "968c45c945ed5885f135e5f3a62dc0deefc6da2d1535c2d52cafa16ab8dcf996",
+          "status": "complete"
+        },
+        {
+          "decoder_rows": 60000,
+          "distance": 5,
+          "expected_decoder_rows": 60000,
+          "p": 0.003,
+          "physical_shots": 10000,
+          "point_store_id": "66a8457eb2fb28c151c05356cbb1bee88cf95d6add9b96f9dddb64baf182fdde",
+          "rounds": 5,
+          "sample_set_id": "526879e92edfee52966b1ea71c580c1bda859caa5cdd033a39b8fa4bb747c0ec",
+          "status": "complete"
+        },
+        {
+          "decoder_rows": 60000,
+          "distance": 7,
+          "expected_decoder_rows": 60000,
+          "p": 0.0008,
+          "physical_shots": 10000,
+          "point_store_id": "d9152ba20f74c0cbf8bac5d9f0aaf0576e6e77eb097b8a25766a946825cffbec",
+          "rounds": 7,
+          "sample_set_id": "9bcf4de0d7e1b08ec8bd65ea253cd2ddaeb07795411719ce8d4c4305c23a1af4",
+          "status": "complete"
+        },
+        {
+          "decoder_rows": 60000,
+          "distance": 7,
+          "expected_decoder_rows": 60000,
+          "p": 0.001,
+          "physical_shots": 10000,
+          "point_store_id": "cca3d9160c7b624b0110c08547e08dbcd56d5a23408348571fa4bae69ba8237f",
+          "rounds": 7,
+          "sample_set_id": "4c9e1914f4d87d02db06f917837ebce2b06e7a5b8f22fe5523599e61ecb428a2",
+          "status": "complete"
+        },
+        {
+          "decoder_rows": 60000,
+          "distance": 7,
+          "expected_decoder_rows": 60000,
+          "p": 0.002,
+          "physical_shots": 10000,
+          "point_store_id": "35b5c3816cb9d7562ef90597b7b66ac87fdced8be76e1f16c257884d3da84c2c",
+          "rounds": 7,
+          "sample_set_id": "9793a665cf0db8213dff90f3cde34762c728d7cdc82c64ceb5f99c4b3bff9da2",
+          "status": "complete"
+        },
+        {
+          "decoder_rows": 60000,
+          "distance": 7,
+          "expected_decoder_rows": 60000,
+          "p": 0.003,
+          "physical_shots": 10000,
+          "point_store_id": "4f5b2b00d5ee7a43ae38ca72c584c8c29c98da4521f1275709a51d6ad8faa508",
+          "rounds": 7,
+          "sample_set_id": "fad4ca803cbe17e7905ced2c14606b3e81ae94b63617e36f3b37666066f0e8f4",
+          "status": "complete"
+        },
+        {
+          "decoder_rows": 60000,
+          "distance": 9,
+          "expected_decoder_rows": 60000,
+          "p": 0.0008,
+          "physical_shots": 10000,
+          "point_store_id": "e32f7c9353cfdb346d03f0b6d1e0e5a1349d40ced1d302485552d2d17d993901",
+          "rounds": 9,
+          "sample_set_id": "ae69c8aec7a5a29f3757b40a0a825534cc1f6a3c3a7ff0c9b5a216e0f7066383",
+          "status": "complete"
+        },
+        {
+          "decoder_rows": 60000,
+          "distance": 9,
+          "expected_decoder_rows": 60000,
+          "p": 0.001,
+          "physical_shots": 10000,
+          "point_store_id": "ca3c1c5e3e950f59601542fbff19ea5008ad8b1a9bff0d9c38d108e955ebc995",
+          "rounds": 9,
+          "sample_set_id": "22e7aa50d139840cf49356e16904dcb5b17eb260ea7c32554716e90ad7416320",
+          "status": "complete"
+        },
+        {
+          "decoder_rows": 60000,
+          "distance": 9,
+          "expected_decoder_rows": 60000,
+          "p": 0.002,
+          "physical_shots": 10000,
+          "point_store_id": "7dcced84683265dc34d8949b37ecb8b38f339bd25af020124bfec64dd6799958",
+          "rounds": 9,
+          "sample_set_id": "0a5f57d3709af6590bf4f408021236c6ba65e468414ac2dfd15bbbe754b1081a",
+          "status": "complete"
+        },
+        {
+          "decoder_rows": 10752,
+          "distance": 9,
+          "expected_decoder_rows": 60000,
+          "p": 0.003,
+          "physical_shots": 1792,
+          "point_store_id": "7d8bc344d185cb2c76f7f076951ce57dffd338379b316726615d9e4a9c171745",
+          "rounds": 9,
+          "sample_set_id": "91fd983b5e4e2aa36dc2c3a8cd6521fa48e83e68f8ebb6a9dc7671a4a6a15253",
+          "status": "paused"
+        }
+      ],
+      "planned_points": 12,
+      "recounted_total_rows_including_prefixes": 670752
+    }
+  },
+  "fixed_target_shots_per_point": 10000,
+  "schema_version": 1,
+  "simulator_code_revision": "43a0a1bac012b1cbf9b44e3e84b71cb1b9e9c1c7",
+  "total": {
+    "complete_decoder_rows": 1280000,
+    "complete_physical_shots": 240000,
+    "complete_points": 24,
+    "planned_points": 36,
+    "recounted_total_rows_including_prefixes": 1315328
+  }
+}

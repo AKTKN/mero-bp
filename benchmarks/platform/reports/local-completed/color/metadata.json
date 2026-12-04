@@ -1,0 +1,1012 @@
+{
+  "1d3237440d8ec6b7a1eb67c416ce7eb36f17da1f5e4b4b14affd0f9a055976e7": {
+    "5d1dfde382aad5715ac3488e799bfe4508e66a7ff206a8257c3952f71681deaa": {
+      "iterations": {
+        "mero_bp.iterations": {
+          "budget": 18060,
+          "count": 10000,
+          "mean": 11.6231,
+          "median": 2.0,
+          "missing": 0,
+          "p90": 13.0,
+          "p95": 65.0,
+          "p99": 140.0,
+          "unit": "bp_iteration"
+        }
+      },
+      "roles": {
+        "native_converged": null,
+        "syndrome_consistent": {
+          "failure": 0,
+          "field": "mero_bp.converged",
+          "success": 10000
+        }
+      }
+    },
+    "66e8899330b20afd335ec6a3b61d46b0e6a5920e800488b5477f0c0ad8966755": {
+      "iterations": {
+        "relay_bp.iterations": {
+          "budget": 18080,
+          "count": 10000,
+          "mean": 17.7887,
+          "median": 2.0,
+          "missing": 0,
+          "p90": 75.0,
+          "p95": 95.0,
+          "p99": 209.01000000000022,
+          "unit": "bp_iteration"
+        }
+      },
+      "roles": {
+        "native_converged": null,
+        "syndrome_consistent": {
+          "failure": 0,
+          "field": "relay_bp.converged",
+          "success": 10000
+        }
+      }
+    },
+    "69d2fddcd3b42936728c5a956ff28f65371281df045355862bebf227c6c01988": {
+      "iterations": {
+        "mero_bp.iterations": {
+          "budget": 18060,
+          "count": 10000,
+          "mean": 4.4456,
+          "median": 1.0,
+          "missing": 0,
+          "p90": 5.0,
+          "p95": 6.0,
+          "p99": 90.01000000000022,
+          "unit": "bp_iteration"
+        }
+      },
+      "roles": {
+        "native_converged": null,
+        "syndrome_consistent": {
+          "failure": 0,
+          "field": "mero_bp.converged",
+          "success": 10000
+        }
+      }
+    },
+    "6db075586c71e605155accc26d1d5f59760c5ec76474fb8232f84f75017f179e": {
+      "iterations": {
+        "relay_bp.iterations": {
+          "budget": 18080,
+          "count": 10000,
+          "mean": 5.0989,
+          "median": 1.0,
+          "missing": 0,
+          "p90": 4.0,
+          "p95": 6.0,
+          "p99": 105.0,
+          "unit": "bp_iteration"
+        }
+      },
+      "roles": {
+        "native_converged": null,
+        "syndrome_consistent": {
+          "failure": 0,
+          "field": "relay_bp.converged",
+          "success": 10000
+        }
+      }
+    },
+    "84f7165cf9fe2c7a3705f97c19781114b0999cfa34d97062830a3cabf4822273": {
+      "iterations": {},
+      "roles": {
+        "native_converged": null,
+        "syndrome_consistent": null
+      }
+    }
+  },
+  "20224463423ef67e3b161f5c6f08c04478174c3d56033333592ae45ce458a69f": {
+    "034cb2fbc5e18a8b07e3cbc907f9b4ff391a4de323499e1ead0f257c59c4f00a": {
+      "iterations": {
+        "relay_bp.iterations": {
+          "budget": 18080,
+          "count": 10000,
+          "mean": 13.3498,
+          "median": 2.0,
+          "missing": 0,
+          "p90": 26.0,
+          "p95": 88.0,
+          "p99": 167.01000000000022,
+          "unit": "bp_iteration"
+        }
+      },
+      "roles": {
+        "native_converged": null,
+        "syndrome_consistent": {
+          "failure": 0,
+          "field": "relay_bp.converged",
+          "success": 10000
+        }
+      }
+    },
+    "300ec7a1cc28b0c22c86d4dcbecfc61c17d16f363f34231b229727ff303bacf0": {
+      "iterations": {
+        "relay_bp.iterations": {
+          "budget": 18080,
+          "count": 10000,
+          "mean": 3.8435,
+          "median": 1.0,
+          "missing": 0,
+          "p90": 4.0,
+          "p95": 4.0,
+          "p99": 73.10000000000218,
+          "unit": "bp_iteration"
+        }
+      },
+      "roles": {
+        "native_converged": null,
+        "syndrome_consistent": {
+          "failure": 0,
+          "field": "relay_bp.converged",
+          "success": 10000
+        }
+      }
+    },
+    "6762bfc340d5eb13d88e555b60954231cc05be47b58f539e25951def238eb8f6": {
+      "iterations": {
+        "mero_bp.iterations": {
+          "budget": 18060,
+          "count": 10000,
+          "mean": 2.746,
+          "median": 1.0,
+          "missing": 0,
+          "p90": 4.0,
+          "p95": 5.0,
+          "p99": 64.0,
+          "unit": "bp_iteration"
+        }
+      },
+      "roles": {
+        "native_converged": null,
+        "syndrome_consistent": {
+          "failure": 0,
+          "field": "mero_bp.converged",
+          "success": 10000
+        }
+      }
+    },
+    "dc94f4c0e36ab5b59b20f467bc198f48e820074af5ebf43e8b0d848afb5bd778": {
+      "iterations": {},
+      "roles": {
+        "native_converged": null,
+        "syndrome_consistent": null
+      }
+    },
+    "ea0b44a67d2f55619b21e2b4f777876b4f3b4a9acd795d9970b2f132638c013c": {
+      "iterations": {
+        "mero_bp.iterations": {
+          "budget": 18060,
+          "count": 10000,
+          "mean": 7.9042,
+          "median": 2.0,
+          "missing": 0,
+          "p90": 8.0,
+          "p95": 30.0,
+          "p99": 94.0,
+          "unit": "bp_iteration"
+        }
+      },
+      "roles": {
+        "native_converged": null,
+        "syndrome_consistent": {
+          "failure": 0,
+          "field": "mero_bp.converged",
+          "success": 10000
+        }
+      }
+    }
+  },
+  "634f1d167c4321745c284534adbeb33bfb3e5f952d4bb82ce4995a581e4d4ee0": {
+    "64de22c658723ea1902e7e55ef251f2e53822c3961ff3885ecef3a85600eb67e": {
+      "iterations": {
+        "mero_bp.iterations": {
+          "budget": 18060,
+          "count": 10000,
+          "mean": 27.9956,
+          "median": 6.0,
+          "missing": 0,
+          "p90": 67.0,
+          "p95": 89.0,
+          "p99": 298.0100000000002,
+          "unit": "bp_iteration"
+        }
+      },
+      "roles": {
+        "native_converged": null,
+        "syndrome_consistent": {
+          "failure": 0,
+          "field": "mero_bp.converged",
+          "success": 10000
+        }
+      }
+    },
+    "81cde2c3cbe84ab71dc18e09e75b2e71fcd5e2c013515c49477e1d000032bd43": {
+      "iterations": {
+        "relay_bp.iterations": {
+          "budget": 18080,
+          "count": 10000,
+          "mean": 43.6524,
+          "median": 6.0,
+          "missing": 0,
+          "p90": 103.10000000000036,
+          "p95": 162.0,
+          "p99": 408.03000000000065,
+          "unit": "bp_iteration"
+        }
+      },
+      "roles": {
+        "native_converged": null,
+        "syndrome_consistent": {
+          "failure": 1,
+          "field": "relay_bp.converged",
+          "success": 9999
+        }
+      }
+    },
+    "9eb8e338ef06e9f65a48397b3e8715383791b2ee049e83c456d99d876b3c28f5": {
+      "iterations": {
+        "mero_bp.iterations": {
+          "budget": 18060,
+          "count": 10000,
+          "mean": 13.6566,
+          "median": 4.0,
+          "missing": 0,
+          "p90": 8.0,
+          "p95": 36.0,
+          "p99": 179.02000000000044,
+          "unit": "bp_iteration"
+        }
+      },
+      "roles": {
+        "native_converged": null,
+        "syndrome_consistent": {
+          "failure": 0,
+          "field": "mero_bp.converged",
+          "success": 10000
+        }
+      }
+    },
+    "c954bb0bba3438a4871d3c5b79cc845eefdc3d7a4dc4b69d12e8378ca60e0b2c": {
+      "iterations": {},
+      "roles": {
+        "native_converged": null,
+        "syndrome_consistent": null
+      }
+    },
+    "ff5cb85502f8258b8d57628d613c8574488c52f91606afb0e4d62bf1fbfac0bc": {
+      "iterations": {
+        "relay_bp.iterations": {
+          "budget": 18080,
+          "count": 10000,
+          "mean": 15.82,
+          "median": 2.0,
+          "missing": 0,
+          "p90": 9.0,
+          "p95": 39.0,
+          "p99": 237.01000000000022,
+          "unit": "bp_iteration"
+        }
+      },
+      "roles": {
+        "native_converged": null,
+        "syndrome_consistent": {
+          "failure": 0,
+          "field": "relay_bp.converged",
+          "success": 10000
+        }
+      }
+    }
+  },
+  "6499107456a1a218069871eff6e3032272e99a6ee54ab6152089d53a527ec1f6": {
+    "20b6d6796244471554f0b01985bfa0a6d3b746fe923272c1cfc5e118b890a894": {
+      "iterations": {
+        "relay_bp.iterations": {
+          "budget": 18080,
+          "count": 10000,
+          "mean": 2.8149,
+          "median": 1.0,
+          "missing": 0,
+          "p90": 2.0,
+          "p95": 4.0,
+          "p99": 86.0,
+          "unit": "bp_iteration"
+        }
+      },
+      "roles": {
+        "native_converged": null,
+        "syndrome_consistent": {
+          "failure": 0,
+          "field": "relay_bp.converged",
+          "success": 10000
+        }
+      }
+    },
+    "2cf8ce0e1198cf5603b065e8ef9666ded3875b630e96d598b7188a87fcd482b2": {
+      "iterations": {
+        "mero_bp.iterations": {
+          "budget": 18060,
+          "count": 10000,
+          "mean": 0.4661,
+          "median": 0.0,
+          "missing": 0,
+          "p90": 2.0,
+          "p95": 2.0,
+          "p99": 5.0,
+          "unit": "bp_iteration"
+        }
+      },
+      "roles": {
+        "native_converged": null,
+        "syndrome_consistent": {
+          "failure": 0,
+          "field": "mero_bp.converged",
+          "success": 10000
+        }
+      }
+    },
+    "5674e9235a6c3fe0602dfcc080e0221e16698e99e4f17d793b328fb84b0cf851": {
+      "iterations": {
+        "relay_bp.iterations": {
+          "budget": 18080,
+          "count": 10000,
+          "mean": 1.3445,
+          "median": 1.0,
+          "missing": 0,
+          "p90": 2.0,
+          "p95": 2.0,
+          "p99": 4.0,
+          "unit": "bp_iteration"
+        }
+      },
+      "roles": {
+        "native_converged": null,
+        "syndrome_consistent": {
+          "failure": 0,
+          "field": "relay_bp.converged",
+          "success": 10000
+        }
+      }
+    },
+    "6e0ab7ddc236b62ffa46f172e9adbf7aad9f8f2cc287851d6ed7bda196cd9165": {
+      "iterations": {},
+      "roles": {
+        "native_converged": null,
+        "syndrome_consistent": null
+      }
+    },
+    "ed3d325c1b741ebe251161ccdf91255e96591c1e5f660df0db521213f9af1fb5": {
+      "iterations": {
+        "mero_bp.iterations": {
+          "budget": 18060,
+          "count": 10000,
+          "mean": 1.0398,
+          "median": 0.0,
+          "missing": 0,
+          "p90": 2.0,
+          "p95": 5.0,
+          "p99": 10.0,
+          "unit": "bp_iteration"
+        }
+      },
+      "roles": {
+        "native_converged": null,
+        "syndrome_consistent": {
+          "failure": 0,
+          "field": "mero_bp.converged",
+          "success": 10000
+        }
+      }
+    }
+  },
+  "6f87410d00ee6a6d8870e4b0880a1237382378928a043a3d428bafab9f790105": {
+    "2ba1726ad62134a03b78b0c90aa42bf9bcd1816bb12ae97869765e2058de78c5": {
+      "iterations": {
+        "relay_bp.iterations": {
+          "budget": 18080,
+          "count": 10000,
+          "mean": 15.8824,
+          "median": 2.0,
+          "missing": 0,
+          "p90": 13.0,
+          "p95": 89.0,
+          "p99": 226.01000000000022,
+          "unit": "bp_iteration"
+        }
+      },
+      "roles": {
+        "native_converged": null,
+        "syndrome_consistent": {
+          "failure": 0,
+          "field": "relay_bp.converged",
+          "success": 10000
+        }
+      }
+    },
+    "536dd922be9711120e07f5bc8b6562b573a9779f076bde2a178d832553ca5cb5": {
+      "iterations": {
+        "relay_bp.iterations": {
+          "budget": 18080,
+          "count": 10000,
+          "mean": 41.5198,
+          "median": 5.0,
+          "missing": 0,
+          "p90": 117.0,
+          "p95": 168.0,
+          "p99": 385.0100000000002,
+          "unit": "bp_iteration"
+        }
+      },
+      "roles": {
+        "native_converged": null,
+        "syndrome_consistent": {
+          "failure": 0,
+          "field": "relay_bp.converged",
+          "success": 10000
+        }
+      }
+    },
+    "82f3ceec091eb3d21fd838fe4a1b3fbbbe31a4649ea53a0f0f8e27367c1af5c1": {
+      "iterations": {
+        "mero_bp.iterations": {
+          "budget": 18060,
+          "count": 10000,
+          "mean": 13.375,
+          "median": 2.0,
+          "missing": 0,
+          "p90": 12.0,
+          "p95": 71.0,
+          "p99": 227.01000000000022,
+          "unit": "bp_iteration"
+        }
+      },
+      "roles": {
+        "native_converged": null,
+        "syndrome_consistent": {
+          "failure": 0,
+          "field": "mero_bp.converged",
+          "success": 10000
+        }
+      }
+    },
+    "a4e22a0af03a5d19b3b36b4dcd84a1fcb225354638e8261fce4f8934ea0f160f": {
+      "iterations": {
+        "mero_bp.iterations": {
+          "budget": 18060,
+          "count": 10000,
+          "mean": 36.8376,
+          "median": 5.0,
+          "missing": 0,
+          "p90": 76.0,
+          "p95": 117.0,
+          "p99": 458.0700000000015,
+          "unit": "bp_iteration"
+        }
+      },
+      "roles": {
+        "native_converged": null,
+        "syndrome_consistent": {
+          "failure": 0,
+          "field": "mero_bp.converged",
+          "success": 10000
+        }
+      }
+    },
+    "fc0a4839eec8316d34061f304392c74bbdb9a8410107bf95284cc40a81af201f": {
+      "iterations": {},
+      "roles": {
+        "native_converged": null,
+        "syndrome_consistent": null
+      }
+    }
+  },
+  "83fa0f17660a833398f6aca79092be745f27c259fe558f057b2a12d6ee3dea35": {
+    "0ec5d0ebf98df27e5354d3b807f34296bf39b486668fcefdad6d80846ccab47a": {
+      "iterations": {
+        "relay_bp.iterations": {
+          "budget": 18080,
+          "count": 10000,
+          "mean": 1.4643,
+          "median": 1.0,
+          "missing": 0,
+          "p90": 2.0,
+          "p95": 2.0,
+          "p99": 4.0,
+          "unit": "bp_iteration"
+        }
+      },
+      "roles": {
+        "native_converged": null,
+        "syndrome_consistent": {
+          "failure": 0,
+          "field": "relay_bp.converged",
+          "success": 10000
+        }
+      }
+    },
+    "2ac6cf1c23b3ccdbb6519cdc90469e130f5d937c127c9f9df68c0f4e94818ef2": {
+      "iterations": {},
+      "roles": {
+        "native_converged": null,
+        "syndrome_consistent": null
+      }
+    },
+    "70e47c002a06b259b3d6195ce00ea0321b75e18bf3e482fc867796080bb76969": {
+      "iterations": {
+        "mero_bp.iterations": {
+          "budget": 18060,
+          "count": 10000,
+          "mean": 1.3504,
+          "median": 0.0,
+          "missing": 0,
+          "p90": 2.0,
+          "p95": 5.0,
+          "p99": 23.01000000000022,
+          "unit": "bp_iteration"
+        }
+      },
+      "roles": {
+        "native_converged": null,
+        "syndrome_consistent": {
+          "failure": 0,
+          "field": "mero_bp.converged",
+          "success": 10000
+        }
+      }
+    },
+    "b34357560fb06aa56c6e23562918cf28465226ac84543b6335e4afda3a26ebd1": {
+      "iterations": {
+        "relay_bp.iterations": {
+          "budget": 18080,
+          "count": 10000,
+          "mean": 3.4394,
+          "median": 1.0,
+          "missing": 0,
+          "p90": 2.0,
+          "p95": 5.0,
+          "p99": 88.0,
+          "unit": "bp_iteration"
+        }
+      },
+      "roles": {
+        "native_converged": null,
+        "syndrome_consistent": {
+          "failure": 0,
+          "field": "relay_bp.converged",
+          "success": 10000
+        }
+      }
+    },
+    "b64c61eb37ece1c9530c771882b3d0ea7f7cc26240908333cbe003ab298f98d7": {
+      "iterations": {
+        "mero_bp.iterations": {
+          "budget": 18060,
+          "count": 10000,
+          "mean": 0.6765,
+          "median": 0.0,
+          "missing": 0,
+          "p90": 2.0,
+          "p95": 2.0,
+          "p99": 5.0,
+          "unit": "bp_iteration"
+        }
+      },
+      "roles": {
+        "native_converged": null,
+        "syndrome_consistent": {
+          "failure": 0,
+          "field": "mero_bp.converged",
+          "success": 10000
+        }
+      }
+    }
+  },
+  "9b87e047f38c36121086b1697acef6d4dae182cef176e83ff44deabe7a6597d5": {
+    "271f3c9375f4e1cb636ef92fba3111b40e10c53ef8ca4fdd9cf87cc7bb8d880d": {
+      "iterations": {
+        "mero_bp.iterations": {
+          "budget": 18060,
+          "count": 10000,
+          "mean": 10.897,
+          "median": 3.0,
+          "missing": 0,
+          "p90": 6.0,
+          "p95": 14.0,
+          "p99": 155.01000000000022,
+          "unit": "bp_iteration"
+        }
+      },
+      "roles": {
+        "native_converged": null,
+        "syndrome_consistent": {
+          "failure": 0,
+          "field": "mero_bp.converged",
+          "success": 10000
+        }
+      }
+    },
+    "40f2c15f6f0b6b651fafb5eabdd75377dc623308e2711851ae8fae828348ed32": {
+      "iterations": {},
+      "roles": {
+        "native_converged": null,
+        "syndrome_consistent": null
+      }
+    },
+    "518b8ffd8ea0d69f88ecab33e34be22bdc5026aa8011f5b96700e0b360cadb64": {
+      "iterations": {
+        "relay_bp.iterations": {
+          "budget": 18080,
+          "count": 10000,
+          "mean": 16.8895,
+          "median": 2.0,
+          "missing": 0,
+          "p90": 6.0,
+          "p95": 14.0,
+          "p99": 214.01000000000022,
+          "unit": "bp_iteration"
+        }
+      },
+      "roles": {
+        "native_converged": null,
+        "syndrome_consistent": {
+          "failure": 1,
+          "field": "relay_bp.converged",
+          "success": 9999
+        }
+      }
+    },
+    "51fb6e649db6223576ab033498704a130a029e1229d4e21edce8c8b61ba12ffc": {
+      "iterations": {
+        "relay_bp.iterations": {
+          "budget": 18080,
+          "count": 10000,
+          "mean": 38.1869,
+          "median": 5.0,
+          "missing": 0,
+          "p90": 91.0,
+          "p95": 134.0,
+          "p99": 332.0400000000009,
+          "unit": "bp_iteration"
+        }
+      },
+      "roles": {
+        "native_converged": null,
+        "syndrome_consistent": {
+          "failure": 1,
+          "field": "relay_bp.converged",
+          "success": 9999
+        }
+      }
+    },
+    "8b98e7b6ef7026eea1a64c64ca6ccf05054bc5af5f86c61fb3ec5831d08f497f": {
+      "iterations": {
+        "mero_bp.iterations": {
+          "budget": 18060,
+          "count": 10000,
+          "mean": 24.3598,
+          "median": 5.0,
+          "missing": 0,
+          "p90": 44.0,
+          "p95": 74.0,
+          "p99": 223.0,
+          "unit": "bp_iteration"
+        }
+      },
+      "roles": {
+        "native_converged": null,
+        "syndrome_consistent": {
+          "failure": 0,
+          "field": "mero_bp.converged",
+          "success": 10000
+        }
+      }
+    }
+  },
+  "9c0eed0474bf5be9a5b1049d56e59fae76a7785722437d671178d77beb503552": {
+    "3634193ce150f1d1c818225f8b23719cb94909095f19475332dfe8d195c97e51": {
+      "iterations": {
+        "mero_bp.iterations": {
+          "budget": 18060,
+          "count": 10000,
+          "mean": 5.6906,
+          "median": 1.0,
+          "missing": 0,
+          "p90": 8.0,
+          "p95": 27.0,
+          "p99": 88.0,
+          "unit": "bp_iteration"
+        }
+      },
+      "roles": {
+        "native_converged": null,
+        "syndrome_consistent": {
+          "failure": 0,
+          "field": "mero_bp.converged",
+          "success": 10000
+        }
+      }
+    },
+    "369b20d0294f37744dec58e213a9a458ac9b327c1ddf904ae029db1f7fa00e6a": {
+      "iterations": {
+        "relay_bp.iterations": {
+          "budget": 18080,
+          "count": 10000,
+          "mean": 10.6926,
+          "median": 1.0,
+          "missing": 0,
+          "p90": 21.0,
+          "p95": 87.0,
+          "p99": 112.0,
+          "unit": "bp_iteration"
+        }
+      },
+      "roles": {
+        "native_converged": null,
+        "syndrome_consistent": {
+          "failure": 0,
+          "field": "relay_bp.converged",
+          "success": 10000
+        }
+      }
+    },
+    "5ec6d4e1630823e60db5ab43a321d2588622b90c6f1dfdccc980b96373ecec21": {
+      "iterations": {
+        "mero_bp.iterations": {
+          "budget": 18060,
+          "count": 10000,
+          "mean": 2.6062,
+          "median": 0.0,
+          "missing": 0,
+          "p90": 4.0,
+          "p95": 6.0,
+          "p99": 75.0,
+          "unit": "bp_iteration"
+        }
+      },
+      "roles": {
+        "native_converged": null,
+        "syndrome_consistent": {
+          "failure": 0,
+          "field": "mero_bp.converged",
+          "success": 10000
+        }
+      }
+    },
+    "8ff82b40b01ea475d0f39e5f849d93cd2fadba35e58fb79062c74cba4b7bd63b": {
+      "iterations": {},
+      "roles": {
+        "native_converged": null,
+        "syndrome_consistent": null
+      }
+    },
+    "9ce136f8406f8cba6b7155ff9d58bd9d1464faa3327525c2476d9d3f60788d0b": {
+      "iterations": {
+        "relay_bp.iterations": {
+          "budget": 18080,
+          "count": 10000,
+          "mean": 3.2051,
+          "median": 1.0,
+          "missing": 0,
+          "p90": 3.0,
+          "p95": 5.0,
+          "p99": 85.0,
+          "unit": "bp_iteration"
+        }
+      },
+      "roles": {
+        "native_converged": null,
+        "syndrome_consistent": {
+          "failure": 0,
+          "field": "relay_bp.converged",
+          "success": 10000
+        }
+      }
+    }
+  },
+  "de2823eb1db8b994cca8e480d91a59dcf98777c29f5f911d6c3052c748555e7b": {
+    "6e9961a8d893570f212f433fcc9314a39a6fa361911cd025b8d19176e50cffca": {
+      "iterations": {
+        "mero_bp.iterations": {
+          "budget": 18060,
+          "count": 10000,
+          "mean": 3.2797,
+          "median": 0.0,
+          "missing": 0,
+          "p90": 5.0,
+          "p95": 8.0,
+          "p99": 74.0,
+          "unit": "bp_iteration"
+        }
+      },
+      "roles": {
+        "native_converged": null,
+        "syndrome_consistent": {
+          "failure": 0,
+          "field": "mero_bp.converged",
+          "success": 10000
+        }
+      }
+    },
+    "83133acde57bcdebb0de2d913d88a69f7670f6137125b9456c3c687bca6b3def": {
+      "iterations": {},
+      "roles": {
+        "native_converged": null,
+        "syndrome_consistent": null
+      }
+    },
+    "c93feb50c7ffec559e164faaa0693c8d2bfc8059d32113b2a5c64fd29a209b60": {
+      "iterations": {
+        "relay_bp.iterations": {
+          "budget": 18080,
+          "count": 10000,
+          "mean": 6.7274,
+          "median": 1.0,
+          "missing": 0,
+          "p90": 5.0,
+          "p95": 60.0,
+          "p99": 100.0,
+          "unit": "bp_iteration"
+        }
+      },
+      "roles": {
+        "native_converged": null,
+        "syndrome_consistent": {
+          "failure": 0,
+          "field": "relay_bp.converged",
+          "success": 10000
+        }
+      }
+    },
+    "ce5708535673e272717ea06d1a1c184caf20a7fc08cb403f1388919d5ee176ba": {
+      "iterations": {
+        "relay_bp.iterations": {
+          "budget": 18080,
+          "count": 10000,
+          "mean": 2.1994,
+          "median": 1.0,
+          "missing": 0,
+          "p90": 2.0,
+          "p95": 3.0,
+          "p99": 20.020000000000437,
+          "unit": "bp_iteration"
+        }
+      },
+      "roles": {
+        "native_converged": null,
+        "syndrome_consistent": {
+          "failure": 0,
+          "field": "relay_bp.converged",
+          "success": 10000
+        }
+      }
+    },
+    "e6c0b37543e2189d72a6137df70d6836038e45d32bb9d5f78835019ce77f8f70": {
+      "iterations": {
+        "mero_bp.iterations": {
+          "budget": 18060,
+          "count": 10000,
+          "mean": 1.4609,
+          "median": 0.0,
+          "missing": 0,
+          "p90": 2.0,
+          "p95": 4.0,
+          "p99": 19.01000000000022,
+          "unit": "bp_iteration"
+        }
+      },
+      "roles": {
+        "native_converged": null,
+        "syndrome_consistent": {
+          "failure": 0,
+          "field": "mero_bp.converged",
+          "success": 10000
+        }
+      }
+    }
+  },
+  "ec02c9e54697a09b4fbe6c318e38ffc349dd0fc01f26972db4b6362a3b3c273d": {
+    "256deb5c63402123b1d86bdf577864cf8cb6471754009440285ad5d3650a5bea": {
+      "iterations": {
+        "relay_bp.iterations": {
+          "budget": 18080,
+          "count": 10000,
+          "mean": 31.4152,
+          "median": 4.0,
+          "missing": 0,
+          "p90": 91.0,
+          "p95": 150.0,
+          "p99": 388.0100000000002,
+          "unit": "bp_iteration"
+        }
+      },
+      "roles": {
+        "native_converged": null,
+        "syndrome_consistent": {
+          "failure": 0,
+          "field": "relay_bp.converged",
+          "success": 10000
+        }
+      }
+    },
+    "70eeed825855a5cd2b3265aa5497cd95fb950dfc0579ecda5018a59ada755822": {
+      "iterations": {
+        "mero_bp.iterations": {
+          "budget": 18060,
+          "count": 10000,
+          "mean": 70.294,
+          "median": 8.0,
+          "missing": 0,
+          "p90": 135.0,
+          "p95": 256.0499999999993,
+          "p99": 964.0500000000011,
+          "unit": "bp_iteration"
+        }
+      },
+      "roles": {
+        "native_converged": null,
+        "syndrome_consistent": {
+          "failure": 0,
+          "field": "mero_bp.converged",
+          "success": 10000
+        }
+      }
+    },
+    "9af5bb0c01c9928f512575276e4645e27638fe907fc42a3980226c89309dea5b": {
+      "iterations": {
+        "relay_bp.iterations": {
+          "budget": 18080,
+          "count": 10000,
+          "mean": 76.1421,
+          "median": 19.0,
+          "missing": 0,
+          "p90": 182.0,
+          "p95": 269.0,
+          "p99": 573.0100000000002,
+          "unit": "bp_iteration"
+        }
+      },
+      "roles": {
+        "native_converged": null,
+        "syndrome_consistent": {
+          "failure": 0,
+          "field": "relay_bp.converged",
+          "success": 10000
+        }
+      }
+    },
+    "d6b1affa5fac07983455b0ac7c9b4094e4aba6c5af5921692e72467e58aa49cc": {
+      "iterations": {},
+      "roles": {
+        "native_converged": null,
+        "syndrome_consistent": null
+      }
+    },
+    "e6748df56f01c6292845a3db07c8c2d895fcfa47ebdae325d6c4fa14ad2ec56d": {
+      "iterations": {
+        "mero_bp.iterations": {
+          "budget": 18060,
+          "count": 10000,
+          "mean": 27.0424,
+          "median": 4.0,
+          "missing": 0,
+          "p90": 77.0,
+          "p95": 124.0,
+          "p99": 377.0,
+          "unit": "bp_iteration"
+        }
+      },
+      "roles": {
+        "native_converged": null,
+        "syndrome_consistent": {
+          "failure": 0,
+          "field": "mero_bp.converged",
+          "success": 10000
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "completed_points": 11,
+  "completed_subset": true,
+  "covering_lock_sha256": "5d0fe28014138caac575fd1424d2b5135b06e9d450165bfa7f65b5e4134946c5",
+  "decoder_rows": 660000,
+  "family": "surface",
+  "figure_sha256": {
+    "smoke.pdf": "4d3c9f6ffbb86b85f779b2b6a61968fb1bc845f3b64a5f0e5703adb8fb7e9d8b",
+    "smoke.png": "9bcd354661abbddd6284f6855422c569d3823a5e99d4170fd87fc8f65981f6dd"
+  },
+  "figure_source_date_epoch": 1796355472,
+  "missing_decoder_rows": 49248,
+  "missing_physical_shots": 8208,
+  "physical_shots": 110000,
+  "planned_points": 12,
+  "preserved_prefix_decoder_rows": 10752,
+  "preserved_prefix_shots": 1792,
+  "remaining": [
+    {
+      "committed_shots": 1792,
+      "construction": "rotated_memory_z",
+      "distance": 9,
+      "input_manifest_sha256": "80424a2743a77ce6d82aff4c314778e667a369151ddf2c65c695e0197dd0d9c3",
+      "missing_shots": 8208,
+      "p": 0.003,
+      "point_store_id": "7d8bc344d185cb2c76f7f076951ce57dffd338379b316726615d9e4a9c171745",
+      "provider": "stim.surface_code.rotated_memory_z",
+      "rounds": 9,
+      "source_id": "12c4e384d9aadbdecf752b796be5c5e20cdf7a266a45c5e4067f5f7354384daf"
+    }
+  ],
+  "resources": {
+    "committed_parquet_bytes": 4306332,
+    "committed_segments": 33,
+    "decoder_task_seconds_sum": 1498.1086898727954,
+    "max_observed_child_os_threads": 1,
+    "max_observed_process_tree_rss_bytes": 722804736,
+    "max_workers": 5,
+    "sampling_task_seconds_sum": 2.7381551629478054,
+    "worker_restarts": 0,
+    "writer_task_seconds_sum": 0.8998586180023267
+  },
+  "totals_by_adapter_and_view": {
+    "mero_bp_matrix/xyz": {
+      "cases": 11,
+      "logical_errors": 48,
+      "logical_or_syndrome_inconsistent": 48,
+      "native_nonconverged": null,
+      "shots": 110000,
+      "syndrome_inconsistent": 0
+    },
+    "mero_bp_matrix/z_only": {
+      "cases": 11,
+      "logical_errors": 76,
+      "logical_or_syndrome_inconsistent": 76,
+      "native_nonconverged": null,
+      "shots": 110000,
+      "syndrome_inconsistent": 0
+    },
+    "pymatching/xyz": {
+      "cases": 11,
+      "logical_errors": 37,
+      "logical_or_syndrome_inconsistent": null,
+      "native_nonconverged": null,
+      "shots": 110000,
+      "syndrome_inconsistent": null
+    },
+    "pymatching/z_only": {
+      "cases": 11,
+      "logical_errors": 72,
+      "logical_or_syndrome_inconsistent": null,
+      "native_nonconverged": null,
+      "shots": 110000,
+      "syndrome_inconsistent": null
+    },
+    "relay_bp_matrix/xyz": {
+      "cases": 11,
+      "logical_errors": 48,
+      "logical_or_syndrome_inconsistent": 49,
+      "native_nonconverged": null,
+      "shots": 110000,
+      "syndrome_inconsistent": 3
+    },
+    "relay_bp_matrix/z_only": {
+      "cases": 11,
+      "logical_errors": 86,
+      "logical_or_syndrome_inconsistent": 87,
+      "native_nonconverged": null,
+      "shots": 110000,
+      "syndrome_inconsistent": 2
+    }
+  },
+  "verified_summary": {
+    "decoder_rows": 660000,
+    "path": "/home/quantum_teresheys/workspace/qec-integration-control/artifacts/local-smoke-43a0a1b/surface/completed-subset/results",
+    "verified_cases": 66
+  }
+}

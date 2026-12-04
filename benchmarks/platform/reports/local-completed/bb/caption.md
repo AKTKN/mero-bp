@@ -1,0 +1,5 @@
+# Gong bivariate bicycle code, Z memory
+
+Gong IBM circuit noise, noisy initialization, ideal final data measurement, and hzh=false. BB72 uses 6 rounds and BB144 uses 12, including the initial extraction. Panels show the full and Z-only detector views. Decoders and presets are MERO-BP 0.1.0.dev0 (mero-bp-matrix-defaults-v1, binary `f551ca1fa208`), Relay-BP 0.3.0 (relay-bp-matrix-defaults-v1, binary `fa0c27b05cbe`). Full build receipts are in provenance.json.
+
+Each marker represents 10,000 paired physical shots. A logical failure is any tracked observable mismatch. Syndrome inconsistency and native nonconvergence have their own counts wherever the descriptor supplies a role. Here q is the per-round rate, computed as q = 1 - (1 - E/N)^(1/r) for the logical block. Bars transform two-sided 95% Clopper–Pearson endpoint intervals. Downward limits mark the transformed upper bound when no failures were observed. Small horizontal display offsets keep coincident decoder results at the same physical p visible. The summary preserves raw interval endpoints outside the transformation domain.

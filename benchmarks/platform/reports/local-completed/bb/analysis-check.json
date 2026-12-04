@@ -1,0 +1,130 @@
+{
+  "completed_points": 3,
+  "completed_subset": true,
+  "covering_lock_sha256": "cf7846adb9fecbdcc48dbb8d50c3cc143ea7dc8a80026482945d07ba49971111",
+  "decoder_rows": 120000,
+  "family": "bb",
+  "figure_sha256": {
+    "smoke.pdf": "020d8a7dffb757e36d9ccc63d85631d4ab1a41afb146d8d244d692122f7263fb",
+    "smoke.png": "75720ca13105d4851e40c40e4fac7a37976fcec6eabd8b1a1bb713772469faf6"
+  },
+  "figure_source_date_epoch": 1796355472,
+  "missing_decoder_rows": 185664,
+  "missing_physical_shots": 46416,
+  "physical_shots": 30000,
+  "planned_points": 8,
+  "preserved_prefix_decoder_rows": 14336,
+  "preserved_prefix_shots": 3584,
+  "remaining": [
+    {
+      "committed_shots": 3584,
+      "construction": "bb72",
+      "distance": 6,
+      "input_manifest_sha256": "b7f68dbf0479561566a6474395c1286d2c38676f91dd137cce6ed03861ea2f95",
+      "missing_shots": 6416,
+      "p": 0.003,
+      "point_store_id": "d0e2e6cc8b30e4c021adc344309b24f850ee1af779a56ecc008891cf3bddb48e",
+      "provider": "builtin.gong_bb_memory",
+      "rounds": 6,
+      "source_id": "3686f4a11b3dea148dd8bd7dda42126c8ca407cc473a079cc2706d77fa62326f"
+    },
+    {
+      "committed_shots": 0,
+      "construction": "bb144",
+      "distance": 12,
+      "input_manifest_sha256": "a6580be767b83a346af3b93d485177580796e04a0da1dd883925a7cb734db95d",
+      "missing_shots": 10000,
+      "p": 0.0008,
+      "point_store_id": "3083affd5162ff3326c0d8d78fa3fd2151e3ebe12ccb658cfb9e2c1fa07ab054",
+      "provider": "builtin.gong_bb_memory",
+      "rounds": 12,
+      "source_id": "10efc5b153f57221e22d574d3b59ed4f0fc62953a0f923b3643bf0b6ed3d938b"
+    },
+    {
+      "committed_shots": 0,
+      "construction": "bb144",
+      "distance": 12,
+      "input_manifest_sha256": "0aab5092ebba2ecad410d4ec0ebf2b7a537ca65e90c529c01d000d0f9ef5d38e",
+      "missing_shots": 10000,
+      "p": 0.001,
+      "point_store_id": "42865b9e59e8b171ec2cf687775c35715ea3f372f45429bc4214f803aa0f0754",
+      "provider": "builtin.gong_bb_memory",
+      "rounds": 12,
+      "source_id": "3db4a26483876a0d13057ed6c6299ab36791c1ca5d445b8f7b67036a08eaeef0"
+    },
+    {
+      "committed_shots": 0,
+      "construction": "bb144",
+      "distance": 12,
+      "input_manifest_sha256": "7064e72a693afc391a0614349cacb9f1073574e0821812cc5b13f17d01fd4111",
+      "missing_shots": 10000,
+      "p": 0.002,
+      "point_store_id": "33e5ed4db8da7e93b6234f8b3302e3baf5631c6545023b6cc8053d78eba4fe98",
+      "provider": "builtin.gong_bb_memory",
+      "rounds": 12,
+      "source_id": "f53660ed032f64d8be04b2e335cc7bc18bd80673099a566bd4f0665ff621cf6d"
+    },
+    {
+      "committed_shots": 0,
+      "construction": "bb144",
+      "distance": 12,
+      "input_manifest_sha256": "8cc22911b5426d1530e836455c72c2b5d16aa43413b7b8b4acef3cbe07dc49ec",
+      "missing_shots": 10000,
+      "p": 0.003,
+      "point_store_id": "9bedb1a43eeae1d6fab0f70478af07af902050129df9e038f37b218099538117",
+      "provider": "builtin.gong_bb_memory",
+      "rounds": 12,
+      "source_id": "cda9a587134293222779f5596dee02cfc8b49d35f0da1d2d1e1b70558c3153b5"
+    }
+  ],
+  "resources": {
+    "committed_parquet_bytes": 953543,
+    "committed_segments": 6,
+    "decoder_task_seconds_sum": 1973.7224146270491,
+    "max_observed_child_os_threads": 1,
+    "max_observed_process_tree_rss_bytes": 524320768,
+    "max_workers": 4,
+    "sampling_task_seconds_sum": 10.376760908024153,
+    "worker_restarts": 0,
+    "writer_task_seconds_sum": 0.5172349289496196
+  },
+  "totals_by_adapter_and_view": {
+    "mero_bp_matrix/xyz": {
+      "cases": 3,
+      "logical_errors": 5,
+      "logical_or_syndrome_inconsistent": 5,
+      "native_nonconverged": null,
+      "shots": 30000,
+      "syndrome_inconsistent": 0
+    },
+    "mero_bp_matrix/z_only": {
+      "cases": 3,
+      "logical_errors": 21,
+      "logical_or_syndrome_inconsistent": 21,
+      "native_nonconverged": null,
+      "shots": 30000,
+      "syndrome_inconsistent": 0
+    },
+    "relay_bp_matrix/xyz": {
+      "cases": 3,
+      "logical_errors": 5,
+      "logical_or_syndrome_inconsistent": 5,
+      "native_nonconverged": null,
+      "shots": 30000,
+      "syndrome_inconsistent": 0
+    },
+    "relay_bp_matrix/z_only": {
+      "cases": 3,
+      "logical_errors": 25,
+      "logical_or_syndrome_inconsistent": 25,
+      "native_nonconverged": null,
+      "shots": 30000,
+      "syndrome_inconsistent": 0
+    }
+  },
+  "verified_summary": {
+    "decoder_rows": 120000,
+    "path": "/home/quantum_teresheys/workspace/qec-integration-control/artifacts/local-smoke-43a0a1b/bb/completed-subset/results",
+    "verified_cases": 12
+  }
+}

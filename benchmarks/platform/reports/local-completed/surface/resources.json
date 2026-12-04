@@ -1,0 +1,2537 @@
+{
+  "35b5c3816cb9d7562ef90597b7b66ac87fdced8be76e1f16c257884d3da84c2c": {
+    "committed_bytes": 495077,
+    "committed_rows": 60000,
+    "committed_segments": 3,
+    "runtime": {
+      "campaign_lock_sha256": "5d0fe28014138caac575fd1424d2b5135b06e9d450165bfa7f65b5e4134946c5",
+      "decision_reserve_bytes": 163840,
+      "execution_id": "82a47b85022a494bbbb225d1c47ca963",
+      "job_id": "6b6bba51b43046afaf95f47a0f168a02",
+      "observations": {
+        "attempts": 1,
+        "completed_tasks": 125,
+        "computed_decoder_rows": 60000,
+        "coordinator_kernel_write_bytes": 544768,
+        "debug_records_dropped": 0,
+        "decoder_seconds": 134.19949598692983,
+        "discarded_decoder_rows": 0,
+        "durable_decoder_rows": 60000,
+        "durable_parquet_bytes": 495077,
+        "durable_parquet_files": 3,
+        "logging_level": "summary",
+        "metrics_scope": "best effort across recorded attempts, including speculative work",
+        "observed_data_generation": 2,
+        "observed_peak_aggregate_child_rss_bytes": 543739904,
+        "observed_peak_child_os_threads": 1,
+        "observed_peak_child_processes": 6,
+        "observed_peak_process_tree_rss_bytes": 721235968,
+        "peak_in_flight_tasks": 10,
+        "peak_reserved_result_bytes": 1006720,
+        "process_cpu_seconds_including_reaped_children": 141.56,
+        "samples": 7,
+        "sampling_seconds": 0.2962029660229746,
+        "scope": "sampled coordinator descendants including multiprocessing helpers",
+        "wall_seconds": 35.053819427001145,
+        "worker_package_origins": [
+          "/home/quantum_teresheys/workspace/qec-integration-control/artifacts/platform-release/qec-platform-pbs/.venv/lib/python3.12/site-packages/qec_decoder_sim/__init__.py"
+        ],
+        "worker_peak_rss_bytes": 179625984,
+        "worker_pids": [
+          203741,
+          203790,
+          203792,
+          203793,
+          203817
+        ],
+        "worker_restarts": 0,
+        "writer_peak_buffered_bytes": 20885760,
+        "writer_seconds": 0.08572109400483896
+      },
+      "plan": {
+        "cache_bytes": 262144,
+        "cpus": 6,
+        "max_in_flight_tasks": 10,
+        "memory_limit": 2147483648,
+        "microbatch_shots": {
+          "matching_xyz_xyz": [
+            1,
+            4,
+            16,
+            32,
+            64
+          ],
+          "matching_z_z_only": [
+            1,
+            4,
+            16,
+            32,
+            64
+          ],
+          "mero_xyz": [
+            1,
+            4,
+            16,
+            32,
+            64
+          ],
+          "mero_z_only": [
+            1,
+            4,
+            16,
+            32,
+            64
+          ],
+          "relay_xyz": [
+            1,
+            4,
+            16,
+            32,
+            64
+          ],
+          "relay_z_only": [
+            1,
+            4,
+            16,
+            32,
+            64
+          ]
+        },
+        "parent_bytes": 178536448,
+        "reasons": [
+          "CPU budget includes one coordinator",
+          "Worker count fits the CPU allocation",
+          "Memory reserves include a ten percent headroom and writer encoding",
+          "No job or cgroup memory allocation found, using conservative fallback"
+        ],
+        "resources": {
+          "cpu_limit": 20,
+          "cpu_sources": [
+            [
+              "process_affinity",
+              20
+            ]
+          ],
+          "memory_is_fallback": true,
+          "memory_limit": 2147483648,
+          "memory_sources": [
+            [
+              "host_available",
+              4455796736
+            ],
+            [
+              "unknown_allocation_fallback",
+              2147483648
+            ]
+          ]
+        },
+        "result_bytes": 67108864,
+        "scratch_bytes_per_worker": 52072549,
+        "task_profiles": [
+          {
+            "adapter": "pymatching",
+            "batch_invariant": true,
+            "case_id": "matching_xyz_xyz",
+            "construction_extra_bytes": 50808832,
+            "metadata_bytes_per_shot": 0,
+            "microbatch_capable": true,
+            "model_bytes": 53331316,
+            "num_detectors": 336,
+            "num_metadata_fields": 0,
+            "num_observables": 1,
+            "scratch_bytes_per_shot": 227392,
+            "writer_row_bytes": 162
+          },
+          {
+            "adapter": "pymatching",
+            "batch_invariant": true,
+            "case_id": "matching_z_z_only",
+            "construction_extra_bytes": 20155392,
+            "metadata_bytes_per_shot": 0,
+            "microbatch_capable": true,
+            "model_bytes": 20654292,
+            "num_detectors": 192,
+            "num_metadata_fields": 0,
+            "num_observables": 1,
+            "scratch_bytes_per_shot": 41760,
+            "writer_row_bytes": 162
+          },
+          {
+            "adapter": "relay_bp_matrix",
+            "batch_invariant": true,
+            "case_id": "relay_xyz",
+            "construction_extra_bytes": 27313751,
+            "metadata_bytes_per_shot": 5,
+            "microbatch_capable": true,
+            "model_bytes": 28686502,
+            "num_detectors": 336,
+            "num_metadata_fields": 2,
+            "num_observables": 1,
+            "scratch_bytes_per_shot": 360906,
+            "writer_row_bytes": 167
+          },
+          {
+            "adapter": "relay_bp_matrix",
+            "batch_invariant": true,
+            "case_id": "relay_z_only",
+            "construction_extra_bytes": 17923206,
+            "metadata_bytes_per_shot": 5,
+            "microbatch_capable": true,
+            "model_bytes": 18191242,
+            "num_detectors": 192,
+            "num_metadata_fields": 2,
+            "num_observables": 1,
+            "scratch_bytes_per_shot": 63818,
+            "writer_row_bytes": 167
+          },
+          {
+            "adapter": "mero_bp_matrix",
+            "batch_invariant": true,
+            "case_id": "mero_xyz",
+            "construction_extra_bytes": 744736,
+            "metadata_bytes_per_shot": 5,
+            "microbatch_capable": true,
+            "model_bytes": 2695011,
+            "num_detectors": 336,
+            "num_metadata_fields": 2,
+            "num_observables": 1,
+            "scratch_bytes_per_shot": 6760,
+            "writer_row_bytes": 167
+          },
+          {
+            "adapter": "mero_bp_matrix",
+            "batch_invariant": true,
+            "case_id": "mero_z_only",
+            "construction_extra_bytes": 89984,
+            "metadata_bytes_per_shot": 5,
+            "microbatch_capable": true,
+            "model_bytes": 463664,
+            "num_detectors": 192,
+            "num_metadata_fields": 2,
+            "num_observables": 1,
+            "scratch_bytes_per_shot": 5032,
+            "writer_row_bytes": 167
+          }
+        ],
+        "task_shots": null,
+        "worker_model_bytes": 258501899,
+        "workers": 5,
+        "writer_bytes": 67108864
+      },
+      "revision": null,
+      "stopping_policy": {
+        "confidence_level": 0.95,
+        "error_metric": "logical_mismatch",
+        "max_errors": null,
+        "max_shots": 10000,
+        "target_relative_ci_half_width": null,
+        "version": 2
+      },
+      "writer_peak_buffered_bytes": 20885760
+    }
+  },
+  "4f5b2b00d5ee7a43ae38ca72c584c8c29c98da4521f1275709a51d6ad8faa508": {
+    "committed_bytes": 591762,
+    "committed_rows": 60000,
+    "committed_segments": 3,
+    "runtime": {
+      "campaign_lock_sha256": "5d0fe28014138caac575fd1424d2b5135b06e9d450165bfa7f65b5e4134946c5",
+      "decision_reserve_bytes": 163840,
+      "execution_id": "82a47b85022a494bbbb225d1c47ca963",
+      "job_id": "246172c3f8b041d890de1a8a468eb032",
+      "observations": {
+        "attempts": 1,
+        "completed_tasks": 303,
+        "computed_decoder_rows": 60000,
+        "coordinator_kernel_write_bytes": 638976,
+        "debug_records_dropped": 0,
+        "decoder_seconds": 321.61107511897717,
+        "discarded_decoder_rows": 0,
+        "durable_decoder_rows": 60000,
+        "durable_parquet_bytes": 591762,
+        "durable_parquet_files": 3,
+        "logging_level": "summary",
+        "metrics_scope": "best effort across recorded attempts, including speculative work",
+        "observed_data_generation": 2,
+        "observed_peak_aggregate_child_rss_bytes": 529862656,
+        "observed_peak_child_os_threads": 1,
+        "observed_peak_child_processes": 6,
+        "observed_peak_process_tree_rss_bytes": 696963072,
+        "peak_in_flight_tasks": 10,
+        "peak_reserved_result_bytes": 544960,
+        "process_cpu_seconds_including_reaped_children": 330.26000000000005,
+        "samples": 16,
+        "sampling_seconds": 0.4497004939985345,
+        "scope": "sampled coordinator descendants including multiprocessing helpers",
+        "wall_seconds": 88.26128654199783,
+        "worker_package_origins": [
+          "/home/quantum_teresheys/workspace/qec-integration-control/artifacts/platform-release/qec-platform-pbs/.venv/lib/python3.12/site-packages/qec_decoder_sim/__init__.py"
+        ],
+        "worker_peak_rss_bytes": 179625984,
+        "worker_pids": [
+          204035,
+          204095,
+          204100,
+          204105,
+          204106
+        ],
+        "worker_restarts": 0,
+        "writer_peak_buffered_bytes": 20885760,
+        "writer_seconds": 0.10705455302377231
+      },
+      "plan": {
+        "cache_bytes": 262144,
+        "cpus": 6,
+        "max_in_flight_tasks": 10,
+        "memory_limit": 2147483648,
+        "microbatch_shots": {
+          "matching_xyz_xyz": [
+            1,
+            4,
+            16,
+            32,
+            64
+          ],
+          "matching_z_z_only": [
+            1,
+            4,
+            16,
+            32,
+            64
+          ],
+          "mero_xyz": [
+            1,
+            4,
+            16,
+            32,
+            64
+          ],
+          "mero_z_only": [
+            1,
+            4,
+            16,
+            32,
+            64
+          ],
+          "relay_xyz": [
+            1,
+            4,
+            16,
+            32,
+            64
+          ],
+          "relay_z_only": [
+            1,
+            4,
+            16,
+            32,
+            64
+          ]
+        },
+        "parent_bytes": 170164224,
+        "reasons": [
+          "CPU budget includes one coordinator",
+          "Worker count fits the CPU allocation",
+          "Memory reserves include a ten percent headroom and writer encoding",
+          "No job or cgroup memory allocation found, using conservative fallback"
+        ],
+        "resources": {
+          "cpu_limit": 20,
+          "cpu_sources": [
+            [
+              "process_affinity",
+              20
+            ]
+          ],
+          "memory_is_fallback": true,
+          "memory_limit": 2147483648,
+          "memory_sources": [
+            [
+              "host_available",
+              4474822656
+            ],
+            [
+              "unknown_allocation_fallback",
+              2147483648
+            ]
+          ]
+        },
+        "result_bytes": 67108864,
+        "scratch_bytes_per_worker": 53746880,
+        "task_profiles": [
+          {
+            "adapter": "pymatching",
+            "batch_invariant": true,
+            "case_id": "matching_xyz_xyz",
+            "construction_extra_bytes": 50808832,
+            "metadata_bytes_per_shot": 0,
+            "microbatch_capable": true,
+            "model_bytes": 53334334,
+            "num_detectors": 336,
+            "num_metadata_fields": 0,
+            "num_observables": 1,
+            "scratch_bytes_per_shot": 227392,
+            "writer_row_bytes": 162
+          },
+          {
+            "adapter": "pymatching",
+            "batch_invariant": true,
+            "case_id": "matching_z_z_only",
+            "construction_extra_bytes": 20155392,
+            "metadata_bytes_per_shot": 0,
+            "microbatch_capable": true,
+            "model_bytes": 20651964,
+            "num_detectors": 192,
+            "num_metadata_fields": 0,
+            "num_observables": 1,
+            "scratch_bytes_per_shot": 41760,
+            "writer_row_bytes": 162
+          },
+          {
+            "adapter": "relay_bp_matrix",
+            "batch_invariant": true,
+            "case_id": "relay_xyz",
+            "construction_extra_bytes": 27313751,
+            "metadata_bytes_per_shot": 5,
+            "microbatch_capable": true,
+            "model_bytes": 28687462,
+            "num_detectors": 336,
+            "num_metadata_fields": 2,
+            "num_observables": 1,
+            "scratch_bytes_per_shot": 360906,
+            "writer_row_bytes": 167
+          },
+          {
+            "adapter": "relay_bp_matrix",
+            "batch_invariant": true,
+            "case_id": "relay_z_only",
+            "construction_extra_bytes": 17923206,
+            "metadata_bytes_per_shot": 5,
+            "microbatch_capable": true,
+            "model_bytes": 18189994,
+            "num_detectors": 192,
+            "num_metadata_fields": 2,
+            "num_observables": 1,
+            "scratch_bytes_per_shot": 63818,
+            "writer_row_bytes": 167
+          },
+          {
+            "adapter": "mero_bp_matrix",
+            "batch_invariant": true,
+            "case_id": "mero_xyz",
+            "construction_extra_bytes": 744736,
+            "metadata_bytes_per_shot": 5,
+            "microbatch_capable": true,
+            "model_bytes": 2695971,
+            "num_detectors": 336,
+            "num_metadata_fields": 2,
+            "num_observables": 1,
+            "scratch_bytes_per_shot": 6760,
+            "writer_row_bytes": 167
+          },
+          {
+            "adapter": "mero_bp_matrix",
+            "batch_invariant": true,
+            "case_id": "mero_z_only",
+            "construction_extra_bytes": 89984,
+            "metadata_bytes_per_shot": 5,
+            "microbatch_capable": true,
+            "model_bytes": 462416,
+            "num_detectors": 192,
+            "num_metadata_fields": 2,
+            "num_observables": 1,
+            "scratch_bytes_per_shot": 5032,
+            "writer_row_bytes": 167
+          }
+        ],
+        "task_shots": null,
+        "worker_model_bytes": 258502013,
+        "workers": 5,
+        "writer_bytes": 67108864
+      },
+      "revision": null,
+      "stopping_policy": {
+        "confidence_level": 0.95,
+        "error_metric": "logical_mismatch",
+        "max_errors": null,
+        "max_shots": 10000,
+        "target_relative_ci_half_width": null,
+        "version": 2
+      },
+      "writer_peak_buffered_bytes": 20885760
+    }
+  },
+  "66a8457eb2fb28c151c05356cbb1bee88cf95d6add9b96f9dddb64baf182fdde": {
+    "committed_bytes": 359798,
+    "committed_rows": 60000,
+    "committed_segments": 3,
+    "runtime": {
+      "campaign_lock_sha256": "5d0fe28014138caac575fd1424d2b5135b06e9d450165bfa7f65b5e4134946c5",
+      "decision_reserve_bytes": 163840,
+      "execution_id": "82a47b85022a494bbbb225d1c47ca963",
+      "job_id": "1c496645b4f644f499146b0805e833b2",
+      "observations": {
+        "attempts": 1,
+        "completed_tasks": 46,
+        "computed_decoder_rows": 60000,
+        "coordinator_kernel_write_bytes": 405504,
+        "debug_records_dropped": 0,
+        "decoder_seconds": 30.531048555010784,
+        "discarded_decoder_rows": 0,
+        "durable_decoder_rows": 60000,
+        "durable_parquet_bytes": 359798,
+        "durable_parquet_files": 3,
+        "logging_level": "summary",
+        "metrics_scope": "best effort across recorded attempts, including speculative work",
+        "observed_data_generation": 2,
+        "observed_peak_aggregate_child_rss_bytes": 503865344,
+        "observed_peak_child_os_threads": 1,
+        "observed_peak_child_processes": 6,
+        "observed_peak_process_tree_rss_bytes": 681132032,
+        "peak_in_flight_tasks": 10,
+        "peak_reserved_result_bytes": 1515520,
+        "process_cpu_seconds_including_reaped_children": 36.08,
+        "samples": 3,
+        "sampling_seconds": 0.06418759300504462,
+        "scope": "sampled coordinator descendants including multiprocessing helpers",
+        "wall_seconds": 9.547841933999734,
+        "worker_package_origins": [
+          "/home/quantum_teresheys/workspace/qec-integration-control/artifacts/platform-release/qec-platform-pbs/.venv/lib/python3.12/site-packages/qec_decoder_sim/__init__.py"
+        ],
+        "worker_peak_rss_bytes": 178606080,
+        "worker_pids": [
+          203182,
+          203234,
+          203235,
+          203250,
+          203257
+        ],
+        "worker_restarts": 0,
+        "writer_peak_buffered_bytes": 20885760,
+        "writer_seconds": 0.06934636198639055
+      },
+      "plan": {
+        "cache_bytes": 262144,
+        "cpus": 6,
+        "max_in_flight_tasks": 10,
+        "memory_limit": 2147483648,
+        "microbatch_shots": {
+          "matching_xyz_xyz": [
+            1,
+            4,
+            16,
+            32,
+            64
+          ],
+          "matching_z_z_only": [
+            1,
+            4,
+            16,
+            32,
+            64
+          ],
+          "mero_xyz": [
+            1,
+            4,
+            16,
+            32,
+            64
+          ],
+          "mero_z_only": [
+            1,
+            4,
+            16,
+            32,
+            64
+          ],
+          "relay_xyz": [
+            1,
+            4,
+            16,
+            32,
+            64
+          ],
+          "relay_z_only": [
+            1,
+            4,
+            16,
+            32,
+            64
+          ]
+        },
+        "parent_bytes": 177446912,
+        "reasons": [
+          "CPU budget includes one coordinator",
+          "Worker count fits the CPU allocation",
+          "Memory reserves include a ten percent headroom and writer encoding",
+          "No job or cgroup memory allocation found, using conservative fallback"
+        ],
+        "resources": {
+          "cpu_limit": 20,
+          "cpu_sources": [
+            [
+              "process_affinity",
+              20
+            ]
+          ],
+          "memory_is_fallback": true,
+          "memory_limit": 2147483648,
+          "memory_sources": [
+            [
+              "host_available",
+              4154941440
+            ],
+            [
+              "unknown_allocation_fallback",
+              2147483648
+            ]
+          ]
+        },
+        "result_bytes": 67108864,
+        "scratch_bytes_per_worker": 91365957,
+        "task_profiles": [
+          {
+            "adapter": "pymatching",
+            "batch_invariant": true,
+            "case_id": "matching_xyz_xyz",
+            "construction_extra_bytes": 26981376,
+            "metadata_bytes_per_shot": 0,
+            "microbatch_capable": true,
+            "model_bytes": 27997194,
+            "num_detectors": 120,
+            "num_metadata_fields": 0,
+            "num_observables": 1,
+            "scratch_bytes_per_shot": 68256,
+            "writer_row_bytes": 162
+          },
+          {
+            "adapter": "pymatching",
+            "batch_invariant": true,
+            "case_id": "matching_z_z_only",
+            "construction_extra_bytes": 18013184,
+            "metadata_bytes_per_shot": 0,
+            "microbatch_capable": true,
+            "model_bytes": 18183272,
+            "num_detectors": 72,
+            "num_metadata_fields": 0,
+            "num_observables": 1,
+            "scratch_bytes_per_shot": 15072,
+            "writer_row_bytes": 162
+          },
+          {
+            "adapter": "relay_bp_matrix",
+            "batch_invariant": true,
+            "case_id": "relay_xyz",
+            "construction_extra_bytes": 19898423,
+            "metadata_bytes_per_shot": 5,
+            "microbatch_capable": true,
+            "model_bytes": 20416318,
+            "num_detectors": 120,
+            "num_metadata_fields": 2,
+            "num_observables": 1,
+            "scratch_bytes_per_shot": 111178,
+            "writer_row_bytes": 167
+          },
+          {
+            "adapter": "relay_bp_matrix",
+            "batch_invariant": true,
+            "case_id": "relay_z_only",
+            "construction_extra_bytes": 17165077,
+            "metadata_bytes_per_shot": 5,
+            "microbatch_capable": true,
+            "model_bytes": 17255102,
+            "num_detectors": 72,
+            "num_metadata_fields": 2,
+            "num_observables": 1,
+            "scratch_bytes_per_shot": 21962,
+            "writer_row_bytes": 167
+          },
+          {
+            "adapter": "mero_bp_matrix",
+            "batch_invariant": true,
+            "case_id": "mero_xyz",
+            "construction_extra_bytes": 222176,
+            "metadata_bytes_per_shot": 5,
+            "microbatch_capable": true,
+            "model_bytes": 927169,
+            "num_detectors": 120,
+            "num_metadata_fields": 2,
+            "num_observables": 1,
+            "scratch_bytes_per_shot": 2440,
+            "writer_row_bytes": 167
+          },
+          {
+            "adapter": "mero_bp_matrix",
+            "batch_invariant": true,
+            "case_id": "mero_z_only",
+            "construction_extra_bytes": 30720,
+            "metadata_bytes_per_shot": 5,
+            "microbatch_capable": true,
+            "model_bytes": 167471,
+            "num_detectors": 72,
+            "num_metadata_fields": 2,
+            "num_observables": 1,
+            "scratch_bytes_per_shot": 1864,
+            "writer_row_bytes": 167
+          }
+        ],
+        "task_shots": null,
+        "worker_model_bytes": 219426398,
+        "workers": 5,
+        "writer_bytes": 67108864
+      },
+      "revision": null,
+      "stopping_policy": {
+        "confidence_level": 0.95,
+        "error_metric": "logical_mismatch",
+        "max_errors": null,
+        "max_shots": 10000,
+        "target_relative_ci_half_width": null,
+        "version": 2
+      },
+      "writer_peak_buffered_bytes": 20885760
+    }
+  },
+  "7dcced84683265dc34d8949b37ecb8b38f339bd25af020124bfec64dd6799958": {
+    "committed_bytes": 650731,
+    "committed_rows": 60000,
+    "committed_segments": 3,
+    "runtime": {
+      "campaign_lock_sha256": "5d0fe28014138caac575fd1424d2b5135b06e9d450165bfa7f65b5e4134946c5",
+      "decision_reserve_bytes": 163840,
+      "execution_id": "82a47b85022a494bbbb225d1c47ca963",
+      "job_id": "e50d7cf1a0df48b798e9576f33d2d180",
+      "observations": {
+        "attempts": 1,
+        "completed_tasks": 499,
+        "computed_decoder_rows": 60000,
+        "coordinator_kernel_write_bytes": 700416,
+        "debug_records_dropped": 0,
+        "decoder_seconds": 564.0364731911541,
+        "discarded_decoder_rows": 0,
+        "durable_decoder_rows": 60000,
+        "durable_parquet_bytes": 650731,
+        "durable_parquet_files": 3,
+        "logging_level": "summary",
+        "metrics_scope": "best effort across recorded attempts, including speculative work",
+        "observed_data_generation": 2,
+        "observed_peak_aggregate_child_rss_bytes": 368271360,
+        "observed_peak_child_os_threads": 1,
+        "observed_peak_child_processes": 4,
+        "observed_peak_process_tree_rss_bytes": 529170432,
+        "peak_in_flight_tasks": 6,
+        "peak_reserved_result_bytes": 275712,
+        "process_cpu_seconds_including_reaped_children": 569.84,
+        "samples": 34,
+        "sampling_seconds": 0.5193340029654792,
+        "scope": "sampled coordinator descendants including multiprocessing helpers",
+        "wall_seconds": 242.64869999499933,
+        "worker_package_origins": [
+          "/home/quantum_teresheys/workspace/qec-integration-control/artifacts/platform-release/qec-platform-pbs/.venv/lib/python3.12/site-packages/qec_decoder_sim/__init__.py"
+        ],
+        "worker_peak_rss_bytes": 179625984,
+        "worker_pids": [
+          206280,
+          206563,
+          206564
+        ],
+        "worker_restarts": 0,
+        "writer_peak_buffered_bytes": 20885760,
+        "writer_seconds": 0.15655441796479863
+      },
+      "plan": {
+        "cache_bytes": 262144,
+        "cpus": 6,
+        "max_in_flight_tasks": 6,
+        "memory_limit": 2147483648,
+        "microbatch_shots": {
+          "matching_xyz_xyz": [
+            1,
+            4,
+            16,
+            32,
+            64
+          ],
+          "matching_z_z_only": [
+            1,
+            4,
+            16,
+            32,
+            64
+          ],
+          "mero_xyz": [
+            1,
+            4,
+            16,
+            32,
+            64
+          ],
+          "mero_z_only": [
+            1,
+            4,
+            16,
+            32,
+            64
+          ],
+          "relay_xyz": [
+            1,
+            4,
+            16,
+            32,
+            64
+          ],
+          "relay_z_only": [
+            1,
+            4,
+            16,
+            32,
+            64
+          ]
+        },
+        "parent_bytes": 158343168,
+        "reasons": [
+          "CPU budget includes one coordinator",
+          "Worker count limited by available memory",
+          "Memory reserves include a ten percent headroom and writer encoding",
+          "No job or cgroup memory allocation found, using conservative fallback"
+        ],
+        "resources": {
+          "cpu_limit": 20,
+          "cpu_sources": [
+            [
+              "process_affinity",
+              20
+            ]
+          ],
+          "memory_is_fallback": true,
+          "memory_limit": 2147483648,
+          "memory_sources": [
+            [
+              "host_available",
+              4186963968
+            ],
+            [
+              "unknown_allocation_fallback",
+              2147483648
+            ]
+          ]
+        },
+        "result_bytes": 67108864,
+        "scratch_bytes_per_worker": 195199302,
+        "task_profiles": [
+          {
+            "adapter": "pymatching",
+            "batch_invariant": true,
+            "case_id": "matching_xyz_xyz",
+            "construction_extra_bytes": 94349312,
+            "metadata_bytes_per_shot": 0,
+            "microbatch_capable": true,
+            "model_bytes": 98837030,
+            "num_detectors": 720,
+            "num_metadata_fields": 0,
+            "num_observables": 1,
+            "scratch_bytes_per_shot": 513472,
+            "writer_row_bytes": 162
+          },
+          {
+            "adapter": "pymatching",
+            "batch_invariant": true,
+            "case_id": "matching_z_z_only",
+            "construction_extra_bytes": 23940096,
+            "metadata_bytes_per_shot": 0,
+            "microbatch_capable": true,
+            "model_bytes": 25036704,
+            "num_detectors": 400,
+            "num_metadata_fields": 0,
+            "num_observables": 1,
+            "scratch_bytes_per_shot": 89184,
+            "writer_row_bytes": 162
+          },
+          {
+            "adapter": "relay_bp_matrix",
+            "batch_invariant": true,
+            "case_id": "relay_xyz",
+            "construction_extra_bytes": 41678649,
+            "metadata_bytes_per_shot": 5,
+            "microbatch_capable": true,
+            "model_bytes": 44245702,
+            "num_detectors": 720,
+            "num_metadata_fields": 2,
+            "num_observables": 1,
+            "scratch_bytes_per_shot": 836170,
+            "writer_row_bytes": 167
+          },
+          {
+            "adapter": "relay_bp_matrix",
+            "batch_invariant": true,
+            "case_id": "relay_z_only",
+            "construction_extra_bytes": 19310017,
+            "metadata_bytes_per_shot": 5,
+            "microbatch_capable": true,
+            "model_bytes": 19904340,
+            "num_detectors": 400,
+            "num_metadata_fields": 2,
+            "num_observables": 1,
+            "scratch_bytes_per_shot": 139850,
+            "writer_row_bytes": 167
+          },
+          {
+            "adapter": "mero_bp_matrix",
+            "batch_invariant": true,
+            "case_id": "mero_xyz",
+            "construction_extra_bytes": 1754464,
+            "metadata_bytes_per_shot": 5,
+            "microbatch_capable": true,
+            "model_bytes": 5646355,
+            "num_detectors": 720,
+            "num_metadata_fields": 2,
+            "num_observables": 1,
+            "scratch_bytes_per_shot": 14440,
+            "writer_row_bytes": 167
+          },
+          {
+            "adapter": "mero_bp_matrix",
+            "batch_invariant": true,
+            "case_id": "mero_z_only",
+            "construction_extra_bytes": 198016,
+            "metadata_bytes_per_shot": 5,
+            "microbatch_capable": true,
+            "model_bytes": 1005869,
+            "num_detectors": 400,
+            "num_metadata_fields": 2,
+            "num_observables": 1,
+            "scratch_bytes_per_shot": 10600,
+            "writer_row_bytes": 167
+          }
+        ],
+        "task_shots": null,
+        "worker_model_bytes": 329155872,
+        "workers": 3,
+        "writer_bytes": 67108864
+      },
+      "revision": null,
+      "stopping_policy": {
+        "confidence_level": 0.95,
+        "error_metric": "logical_mismatch",
+        "max_errors": null,
+        "max_shots": 10000,
+        "target_relative_ci_half_width": null,
+        "version": 2
+      },
+      "writer_peak_buffered_bytes": 20885760
+    }
+  },
+  "94492de3213d26469f62eaaa5d6a1d0970c608e4a1464ad559f72b54541b05ee": {
+    "committed_bytes": 200646,
+    "committed_rows": 60000,
+    "committed_segments": 3,
+    "runtime": {
+      "campaign_lock_sha256": "5d0fe28014138caac575fd1424d2b5135b06e9d450165bfa7f65b5e4134946c5",
+      "decision_reserve_bytes": 163840,
+      "execution_id": "82a47b85022a494bbbb225d1c47ca963",
+      "job_id": "f41efbf2874d4c76b1a28afc39e3c351",
+      "observations": {
+        "attempts": 1,
+        "completed_tasks": 19,
+        "computed_decoder_rows": 60000,
+        "coordinator_kernel_write_bytes": 241664,
+        "debug_records_dropped": 0,
+        "decoder_seconds": 8.054739628973039,
+        "discarded_decoder_rows": 0,
+        "durable_decoder_rows": 60000,
+        "durable_parquet_bytes": 200646,
+        "durable_parquet_files": 3,
+        "logging_level": "summary",
+        "metrics_scope": "best effort across recorded attempts, including speculative work",
+        "observed_data_generation": 2,
+        "observed_peak_aggregate_child_rss_bytes": 502292480,
+        "observed_peak_child_os_threads": 1,
+        "observed_peak_child_processes": 6,
+        "observed_peak_process_tree_rss_bytes": 681361408,
+        "peak_in_flight_tasks": 10,
+        "peak_reserved_result_bytes": 4833280,
+        "process_cpu_seconds_including_reaped_children": 12.5,
+        "samples": 2,
+        "sampling_seconds": 0.03573029499966651,
+        "scope": "sampled coordinator descendants including multiprocessing helpers",
+        "wall_seconds": 4.257899764001195,
+        "worker_package_origins": [
+          "/home/quantum_teresheys/workspace/qec-integration-control/artifacts/platform-release/qec-platform-pbs/.venv/lib/python3.12/site-packages/qec_decoder_sim/__init__.py"
+        ],
+        "worker_peak_rss_bytes": 178442240,
+        "worker_pids": [
+          203068,
+          203071,
+          203073,
+          203078,
+          203084
+        ],
+        "worker_restarts": 0,
+        "writer_peak_buffered_bytes": 20885760,
+        "writer_seconds": 0.03395590900981915
+      },
+      "plan": {
+        "cache_bytes": 262144,
+        "cpus": 6,
+        "max_in_flight_tasks": 10,
+        "memory_limit": 2147483648,
+        "microbatch_shots": {
+          "matching_xyz_xyz": [
+            1,
+            4,
+            16,
+            32,
+            64
+          ],
+          "matching_z_z_only": [
+            1,
+            4,
+            16,
+            32,
+            64
+          ],
+          "mero_xyz": [
+            1,
+            4,
+            16,
+            32,
+            64
+          ],
+          "mero_z_only": [
+            1,
+            4,
+            16,
+            32,
+            64
+          ],
+          "relay_xyz": [
+            1,
+            4,
+            16,
+            32,
+            64
+          ],
+          "relay_z_only": [
+            1,
+            4,
+            16,
+            32,
+            64
+          ]
+        },
+        "parent_bytes": 178921472,
+        "reasons": [
+          "CPU budget includes one coordinator",
+          "Worker count fits the CPU allocation",
+          "Memory reserves include a ten percent headroom and writer encoding",
+          "No job or cgroup memory allocation found, using conservative fallback"
+        ],
+        "resources": {
+          "cpu_limit": 20,
+          "cpu_sources": [
+            [
+              "process_affinity",
+              20
+            ]
+          ],
+          "memory_is_fallback": true,
+          "memory_limit": 2147483648,
+          "memory_sources": [
+            [
+              "host_available",
+              4454359040
+            ],
+            [
+              "unknown_allocation_fallback",
+              2147483648
+            ]
+          ]
+        },
+        "result_bytes": 67108864,
+        "scratch_bytes_per_worker": 91056237,
+        "task_profiles": [
+          {
+            "adapter": "pymatching",
+            "batch_invariant": true,
+            "case_id": "matching_xyz_xyz",
+            "construction_extra_bytes": 26981376,
+            "metadata_bytes_per_shot": 0,
+            "microbatch_capable": true,
+            "model_bytes": 28002174,
+            "num_detectors": 120,
+            "num_metadata_fields": 0,
+            "num_observables": 1,
+            "scratch_bytes_per_shot": 68256,
+            "writer_row_bytes": 162
+          },
+          {
+            "adapter": "pymatching",
+            "batch_invariant": true,
+            "case_id": "matching_z_z_only",
+            "construction_extra_bytes": 18013184,
+            "metadata_bytes_per_shot": 0,
+            "microbatch_capable": true,
+            "model_bytes": 18185552,
+            "num_detectors": 72,
+            "num_metadata_fields": 0,
+            "num_observables": 1,
+            "scratch_bytes_per_shot": 15072,
+            "writer_row_bytes": 162
+          },
+          {
+            "adapter": "relay_bp_matrix",
+            "batch_invariant": true,
+            "case_id": "relay_xyz",
+            "construction_extra_bytes": 19898423,
+            "metadata_bytes_per_shot": 5,
+            "microbatch_capable": true,
+            "model_bytes": 20418862,
+            "num_detectors": 120,
+            "num_metadata_fields": 2,
+            "num_observables": 1,
+            "scratch_bytes_per_shot": 111178,
+            "writer_row_bytes": 167
+          },
+          {
+            "adapter": "relay_bp_matrix",
+            "batch_invariant": true,
+            "case_id": "relay_z_only",
+            "construction_extra_bytes": 17165077,
+            "metadata_bytes_per_shot": 5,
+            "microbatch_capable": true,
+            "model_bytes": 17256332,
+            "num_detectors": 72,
+            "num_metadata_fields": 2,
+            "num_observables": 1,
+            "scratch_bytes_per_shot": 21962,
+            "writer_row_bytes": 167
+          },
+          {
+            "adapter": "mero_bp_matrix",
+            "batch_invariant": true,
+            "case_id": "mero_xyz",
+            "construction_extra_bytes": 222176,
+            "metadata_bytes_per_shot": 5,
+            "microbatch_capable": true,
+            "model_bytes": 929713,
+            "num_detectors": 120,
+            "num_metadata_fields": 2,
+            "num_observables": 1,
+            "scratch_bytes_per_shot": 2440,
+            "writer_row_bytes": 167
+          },
+          {
+            "adapter": "mero_bp_matrix",
+            "batch_invariant": true,
+            "case_id": "mero_z_only",
+            "construction_extra_bytes": 30720,
+            "metadata_bytes_per_shot": 5,
+            "microbatch_capable": true,
+            "model_bytes": 168701,
+            "num_detectors": 72,
+            "num_metadata_fields": 2,
+            "num_observables": 1,
+            "scratch_bytes_per_shot": 1864,
+            "writer_row_bytes": 167
+          }
+        ],
+        "task_shots": null,
+        "worker_model_bytes": 219441206,
+        "workers": 5,
+        "writer_bytes": 67108864
+      },
+      "revision": null,
+      "stopping_policy": {
+        "confidence_level": 0.95,
+        "error_metric": "logical_mismatch",
+        "max_errors": null,
+        "max_shots": 10000,
+        "target_relative_ci_half_width": null,
+        "version": 2
+      },
+      "writer_peak_buffered_bytes": 20885760
+    }
+  },
+  "ca3c1c5e3e950f59601542fbff19ea5008ad8b1a9bff0d9c38d108e955ebc995": {
+    "committed_bytes": 487071,
+    "committed_rows": 60000,
+    "committed_segments": 3,
+    "runtime": {
+      "campaign_lock_sha256": "5d0fe28014138caac575fd1424d2b5135b06e9d450165bfa7f65b5e4134946c5",
+      "decision_reserve_bytes": 163840,
+      "execution_id": "82a47b85022a494bbbb225d1c47ca963",
+      "job_id": "a7c0ede0cc1242cf90956c76cdf318b9",
+      "observations": {
+        "attempts": 1,
+        "completed_tasks": 164,
+        "computed_decoder_rows": 60000,
+        "coordinator_kernel_write_bytes": 532480,
+        "debug_records_dropped": 0,
+        "decoder_seconds": 167.84469483194334,
+        "discarded_decoder_rows": 0,
+        "durable_decoder_rows": 60000,
+        "durable_parquet_bytes": 487071,
+        "durable_parquet_files": 3,
+        "logging_level": "summary",
+        "metrics_scope": "best effort across recorded attempts, including speculative work",
+        "observed_data_generation": 2,
+        "observed_peak_aggregate_child_rss_bytes": 369700864,
+        "observed_peak_child_os_threads": 1,
+        "observed_peak_child_processes": 4,
+        "observed_peak_process_tree_rss_bytes": 535126016,
+        "peak_in_flight_tasks": 6,
+        "peak_reserved_result_bytes": 438432,
+        "process_cpu_seconds_including_reaped_children": 174.72000000000003,
+        "samples": 13,
+        "sampling_seconds": 0.5063954910074244,
+        "scope": "sampled coordinator descendants including multiprocessing helpers",
+        "wall_seconds": 66.95984006800063,
+        "worker_package_origins": [
+          "/home/quantum_teresheys/workspace/qec-integration-control/artifacts/platform-release/qec-platform-pbs/.venv/lib/python3.12/site-packages/qec_decoder_sim/__init__.py"
+        ],
+        "worker_peak_rss_bytes": 179625984,
+        "worker_pids": [
+          205699,
+          205725,
+          205726
+        ],
+        "worker_restarts": 0,
+        "writer_peak_buffered_bytes": 20885760,
+        "writer_seconds": 0.10679548503321712
+      },
+      "plan": {
+        "cache_bytes": 262144,
+        "cpus": 6,
+        "max_in_flight_tasks": 6,
+        "memory_limit": 2147483648,
+        "microbatch_shots": {
+          "matching_xyz_xyz": [
+            1,
+            4,
+            16,
+            32,
+            64
+          ],
+          "matching_z_z_only": [
+            1,
+            4,
+            16,
+            32,
+            64
+          ],
+          "mero_xyz": [
+            1,
+            4,
+            16,
+            32,
+            64
+          ],
+          "mero_z_only": [
+            1,
+            4,
+            16,
+            32,
+            64
+          ],
+          "relay_xyz": [
+            1,
+            4,
+            16,
+            32,
+            64
+          ],
+          "relay_z_only": [
+            1,
+            4,
+            16,
+            32,
+            64
+          ]
+        },
+        "parent_bytes": 171290624,
+        "reasons": [
+          "CPU budget includes one coordinator",
+          "Worker count limited by available memory",
+          "Memory reserves include a ten percent headroom and writer encoding",
+          "No job or cgroup memory allocation found, using conservative fallback"
+        ],
+        "resources": {
+          "cpu_limit": 20,
+          "cpu_sources": [
+            [
+              "process_affinity",
+              20
+            ]
+          ],
+          "memory_is_fallback": true,
+          "memory_limit": 2147483648,
+          "memory_sources": [
+            [
+              "host_available",
+              4037103616
+            ],
+            [
+              "unknown_allocation_fallback",
+              2147483648
+            ]
+          ]
+        },
+        "result_bytes": 67108864,
+        "scratch_bytes_per_worker": 190819055,
+        "task_profiles": [
+          {
+            "adapter": "pymatching",
+            "batch_invariant": true,
+            "case_id": "matching_xyz_xyz",
+            "construction_extra_bytes": 94349312,
+            "metadata_bytes_per_shot": 0,
+            "microbatch_capable": true,
+            "model_bytes": 98859602,
+            "num_detectors": 720,
+            "num_metadata_fields": 0,
+            "num_observables": 1,
+            "scratch_bytes_per_shot": 513472,
+            "writer_row_bytes": 162
+          },
+          {
+            "adapter": "pymatching",
+            "batch_invariant": true,
+            "case_id": "matching_z_z_only",
+            "construction_extra_bytes": 23940096,
+            "metadata_bytes_per_shot": 0,
+            "microbatch_capable": true,
+            "model_bytes": 25046988,
+            "num_detectors": 400,
+            "num_metadata_fields": 0,
+            "num_observables": 1,
+            "scratch_bytes_per_shot": 89184,
+            "writer_row_bytes": 162
+          },
+          {
+            "adapter": "relay_bp_matrix",
+            "batch_invariant": true,
+            "case_id": "relay_xyz",
+            "construction_extra_bytes": 41678649,
+            "metadata_bytes_per_shot": 5,
+            "microbatch_capable": true,
+            "model_bytes": 44256184,
+            "num_detectors": 720,
+            "num_metadata_fields": 2,
+            "num_observables": 1,
+            "scratch_bytes_per_shot": 836170,
+            "writer_row_bytes": 167
+          },
+          {
+            "adapter": "relay_bp_matrix",
+            "batch_invariant": true,
+            "case_id": "relay_z_only",
+            "construction_extra_bytes": 19310017,
+            "metadata_bytes_per_shot": 5,
+            "microbatch_capable": true,
+            "model_bytes": 19909644,
+            "num_detectors": 400,
+            "num_metadata_fields": 2,
+            "num_observables": 1,
+            "scratch_bytes_per_shot": 139850,
+            "writer_row_bytes": 167
+          },
+          {
+            "adapter": "mero_bp_matrix",
+            "batch_invariant": true,
+            "case_id": "mero_xyz",
+            "construction_extra_bytes": 1754464,
+            "metadata_bytes_per_shot": 5,
+            "microbatch_capable": true,
+            "model_bytes": 5656837,
+            "num_detectors": 720,
+            "num_metadata_fields": 2,
+            "num_observables": 1,
+            "scratch_bytes_per_shot": 14440,
+            "writer_row_bytes": 167
+          },
+          {
+            "adapter": "mero_bp_matrix",
+            "batch_invariant": true,
+            "case_id": "mero_z_only",
+            "construction_extra_bytes": 198016,
+            "metadata_bytes_per_shot": 5,
+            "microbatch_capable": true,
+            "model_bytes": 1011173,
+            "num_detectors": 400,
+            "num_metadata_fields": 2,
+            "num_observables": 1,
+            "scratch_bytes_per_shot": 10600,
+            "writer_row_bytes": 167
+          }
+        ],
+        "task_shots": null,
+        "worker_model_bytes": 329220300,
+        "workers": 3,
+        "writer_bytes": 67108864
+      },
+      "revision": null,
+      "stopping_policy": {
+        "confidence_level": 0.95,
+        "error_metric": "logical_mismatch",
+        "max_errors": null,
+        "max_shots": 10000,
+        "target_relative_ci_half_width": null,
+        "version": 2
+      },
+      "writer_peak_buffered_bytes": 20885760
+    }
+  },
+  "cca3d9160c7b624b0110c08547e08dbcd56d5a23408348571fa4bae69ba8237f": {
+    "committed_bytes": 326210,
+    "committed_rows": 60000,
+    "committed_segments": 3,
+    "runtime": {
+      "campaign_lock_sha256": "5d0fe28014138caac575fd1424d2b5135b06e9d450165bfa7f65b5e4134946c5",
+      "decision_reserve_bytes": 163840,
+      "execution_id": "82a47b85022a494bbbb225d1c47ca963",
+      "job_id": "2621940890744f32883fa57957167665",
+      "observations": {
+        "attempts": 1,
+        "completed_tasks": 56,
+        "computed_decoder_rows": 60000,
+        "coordinator_kernel_write_bytes": 368640,
+        "debug_records_dropped": 0,
+        "decoder_seconds": 54.908099330958066,
+        "discarded_decoder_rows": 0,
+        "durable_decoder_rows": 60000,
+        "durable_parquet_bytes": 326210,
+        "durable_parquet_files": 3,
+        "logging_level": "summary",
+        "metrics_scope": "best effort across recorded attempts, including speculative work",
+        "observed_data_generation": 2,
+        "observed_peak_aggregate_child_rss_bytes": 543428608,
+        "observed_peak_child_os_threads": 1,
+        "observed_peak_child_processes": 6,
+        "observed_peak_process_tree_rss_bytes": 721473536,
+        "peak_in_flight_tasks": 10,
+        "peak_reserved_result_bytes": 1515520,
+        "process_cpu_seconds_including_reaped_children": 63.02999999999997,
+        "samples": 4,
+        "sampling_seconds": 0.19697368197375908,
+        "scope": "sampled coordinator descendants including multiprocessing helpers",
+        "wall_seconds": 15.668918542000029,
+        "worker_package_origins": [
+          "/home/quantum_teresheys/workspace/qec-integration-control/artifacts/platform-release/qec-platform-pbs/.venv/lib/python3.12/site-packages/qec_decoder_sim/__init__.py"
+        ],
+        "worker_peak_rss_bytes": 179625984,
+        "worker_pids": [
+          203560,
+          203570,
+          203571,
+          203575,
+          203614
+        ],
+        "worker_restarts": 0,
+        "writer_peak_buffered_bytes": 20885760,
+        "writer_seconds": 0.0915826759810443
+      },
+      "plan": {
+        "cache_bytes": 262144,
+        "cpus": 6,
+        "max_in_flight_tasks": 10,
+        "memory_limit": 2147483648,
+        "microbatch_shots": {
+          "matching_xyz_xyz": [
+            1,
+            4,
+            16,
+            32,
+            64
+          ],
+          "matching_z_z_only": [
+            1,
+            4,
+            16,
+            32,
+            64
+          ],
+          "mero_xyz": [
+            1,
+            4,
+            16,
+            32,
+            64
+          ],
+          "mero_z_only": [
+            1,
+            4,
+            16,
+            32,
+            64
+          ],
+          "relay_xyz": [
+            1,
+            4,
+            16,
+            32,
+            64
+          ],
+          "relay_z_only": [
+            1,
+            4,
+            16,
+            32,
+            64
+          ]
+        },
+        "parent_bytes": 179204096,
+        "reasons": [
+          "CPU budget includes one coordinator",
+          "Worker count fits the CPU allocation",
+          "Memory reserves include a ten percent headroom and writer encoding",
+          "No job or cgroup memory allocation found, using conservative fallback"
+        ],
+        "resources": {
+          "cpu_limit": 20,
+          "cpu_sources": [
+            [
+              "process_affinity",
+              20
+            ]
+          ],
+          "memory_is_fallback": true,
+          "memory_limit": 2147483648,
+          "memory_sources": [
+            [
+              "host_available",
+              4487102464
+            ],
+            [
+              "unknown_allocation_fallback",
+              2147483648
+            ]
+          ]
+        },
+        "result_bytes": 67108864,
+        "scratch_bytes_per_worker": 51905078,
+        "task_profiles": [
+          {
+            "adapter": "pymatching",
+            "batch_invariant": true,
+            "case_id": "matching_xyz_xyz",
+            "construction_extra_bytes": 50808832,
+            "metadata_bytes_per_shot": 0,
+            "microbatch_capable": true,
+            "model_bytes": 53344246,
+            "num_detectors": 336,
+            "num_metadata_fields": 0,
+            "num_observables": 1,
+            "scratch_bytes_per_shot": 227392,
+            "writer_row_bytes": 162
+          },
+          {
+            "adapter": "pymatching",
+            "batch_invariant": true,
+            "case_id": "matching_z_z_only",
+            "construction_extra_bytes": 20155392,
+            "metadata_bytes_per_shot": 0,
+            "microbatch_capable": true,
+            "model_bytes": 20658768,
+            "num_detectors": 192,
+            "num_metadata_fields": 0,
+            "num_observables": 1,
+            "scratch_bytes_per_shot": 41760,
+            "writer_row_bytes": 162
+          },
+          {
+            "adapter": "relay_bp_matrix",
+            "batch_invariant": true,
+            "case_id": "relay_xyz",
+            "construction_extra_bytes": 27313751,
+            "metadata_bytes_per_shot": 5,
+            "microbatch_capable": true,
+            "model_bytes": 28692448,
+            "num_detectors": 336,
+            "num_metadata_fields": 2,
+            "num_observables": 1,
+            "scratch_bytes_per_shot": 360906,
+            "writer_row_bytes": 167
+          },
+          {
+            "adapter": "relay_bp_matrix",
+            "batch_invariant": true,
+            "case_id": "relay_z_only",
+            "construction_extra_bytes": 17923206,
+            "metadata_bytes_per_shot": 5,
+            "microbatch_capable": true,
+            "model_bytes": 18193564,
+            "num_detectors": 192,
+            "num_metadata_fields": 2,
+            "num_observables": 1,
+            "scratch_bytes_per_shot": 63818,
+            "writer_row_bytes": 167
+          },
+          {
+            "adapter": "mero_bp_matrix",
+            "batch_invariant": true,
+            "case_id": "mero_xyz",
+            "construction_extra_bytes": 744736,
+            "metadata_bytes_per_shot": 5,
+            "microbatch_capable": true,
+            "model_bytes": 2700957,
+            "num_detectors": 336,
+            "num_metadata_fields": 2,
+            "num_observables": 1,
+            "scratch_bytes_per_shot": 6760,
+            "writer_row_bytes": 167
+          },
+          {
+            "adapter": "mero_bp_matrix",
+            "batch_invariant": true,
+            "case_id": "mero_z_only",
+            "construction_extra_bytes": 89984,
+            "metadata_bytes_per_shot": 5,
+            "microbatch_capable": true,
+            "model_bytes": 465986,
+            "num_detectors": 192,
+            "num_metadata_fields": 2,
+            "num_observables": 1,
+            "scratch_bytes_per_shot": 5032,
+            "writer_row_bytes": 167
+          }
+        ],
+        "task_shots": null,
+        "worker_model_bytes": 258535841,
+        "workers": 5,
+        "writer_bytes": 67108864
+      },
+      "revision": null,
+      "stopping_policy": {
+        "confidence_level": 0.95,
+        "error_metric": "logical_mismatch",
+        "max_errors": null,
+        "max_shots": 10000,
+        "target_relative_ci_half_width": null,
+        "version": 2
+      },
+      "writer_peak_buffered_bytes": 20885760
+    }
+  },
+  "cda7b038111d67b27f48d5f587562eb1e7e4c2ef4a80914f74a3d8ccd8fc849e": {
+    "committed_bytes": 189513,
+    "committed_rows": 60000,
+    "committed_segments": 3,
+    "runtime": {
+      "campaign_lock_sha256": "5d0fe28014138caac575fd1424d2b5135b06e9d450165bfa7f65b5e4134946c5",
+      "decision_reserve_bytes": 163840,
+      "execution_id": "82a47b85022a494bbbb225d1c47ca963",
+      "job_id": "c91ea730520b4c309e05623ce80c13b5",
+      "observations": {
+        "attempts": 1,
+        "completed_tasks": 18,
+        "computed_decoder_rows": 60000,
+        "coordinator_kernel_write_bytes": 233472,
+        "debug_records_dropped": 0,
+        "decoder_seconds": 4.1203553039595135,
+        "discarded_decoder_rows": 0,
+        "durable_decoder_rows": 60000,
+        "durable_parquet_bytes": 189513,
+        "durable_parquet_files": 3,
+        "logging_level": "summary",
+        "metrics_scope": "best effort across recorded attempts, including speculative work",
+        "observed_data_generation": 2,
+        "observed_peak_aggregate_child_rss_bytes": 502087680,
+        "observed_peak_child_os_threads": 1,
+        "observed_peak_child_processes": 6,
+        "observed_peak_process_tree_rss_bytes": 653250560,
+        "peak_in_flight_tasks": 10,
+        "peak_reserved_result_bytes": 4910080,
+        "process_cpu_seconds_including_reaped_children": 8.26,
+        "samples": 2,
+        "sampling_seconds": 0.030604219980887137,
+        "scope": "sampled coordinator descendants including multiprocessing helpers",
+        "wall_seconds": 3.1015140790004807,
+        "worker_package_origins": [
+          "/home/quantum_teresheys/workspace/qec-integration-control/artifacts/platform-release/qec-platform-pbs/.venv/lib/python3.12/site-packages/qec_decoder_sim/__init__.py"
+        ],
+        "worker_peak_rss_bytes": 150208512,
+        "worker_pids": [
+          202996,
+          202999,
+          203007,
+          203012,
+          203022
+        ],
+        "worker_restarts": 0,
+        "writer_peak_buffered_bytes": 20885760,
+        "writer_seconds": 0.026001327008998487
+      },
+      "plan": {
+        "cache_bytes": 262144,
+        "cpus": 6,
+        "max_in_flight_tasks": 10,
+        "memory_limit": 2147483648,
+        "microbatch_shots": {
+          "matching_xyz_xyz": [
+            1,
+            4,
+            16,
+            32,
+            64
+          ],
+          "matching_z_z_only": [
+            1,
+            4,
+            16,
+            32,
+            64
+          ],
+          "mero_xyz": [
+            1,
+            4,
+            16,
+            32,
+            64
+          ],
+          "mero_z_only": [
+            1,
+            4,
+            16,
+            32,
+            64
+          ],
+          "relay_xyz": [
+            1,
+            4,
+            16,
+            32,
+            64
+          ],
+          "relay_z_only": [
+            1,
+            4,
+            16,
+            32,
+            64
+          ]
+        },
+        "parent_bytes": 149778432,
+        "reasons": [
+          "CPU budget includes one coordinator",
+          "Worker count fits the CPU allocation",
+          "Memory reserves include a ten percent headroom and writer encoding",
+          "No job or cgroup memory allocation found, using conservative fallback"
+        ],
+        "resources": {
+          "cpu_limit": 20,
+          "cpu_sources": [
+            [
+              "process_affinity",
+              20
+            ]
+          ],
+          "memory_is_fallback": true,
+          "memory_limit": 2147483648,
+          "memory_sources": [
+            [
+              "host_available",
+              4425723904
+            ],
+            [
+              "unknown_allocation_fallback",
+              2147483648
+            ]
+          ]
+        },
+        "result_bytes": 67108864,
+        "scratch_bytes_per_worker": 96899041,
+        "task_profiles": [
+          {
+            "adapter": "pymatching",
+            "batch_invariant": true,
+            "case_id": "matching_xyz_xyz",
+            "construction_extra_bytes": 26981376,
+            "metadata_bytes_per_shot": 0,
+            "microbatch_capable": true,
+            "model_bytes": 27993678,
+            "num_detectors": 120,
+            "num_metadata_fields": 0,
+            "num_observables": 1,
+            "scratch_bytes_per_shot": 68256,
+            "writer_row_bytes": 162
+          },
+          {
+            "adapter": "pymatching",
+            "batch_invariant": true,
+            "case_id": "matching_z_z_only",
+            "construction_extra_bytes": 18013184,
+            "metadata_bytes_per_shot": 0,
+            "microbatch_capable": true,
+            "model_bytes": 18186320,
+            "num_detectors": 72,
+            "num_metadata_fields": 0,
+            "num_observables": 1,
+            "scratch_bytes_per_shot": 15072,
+            "writer_row_bytes": 162
+          },
+          {
+            "adapter": "relay_bp_matrix",
+            "batch_invariant": true,
+            "case_id": "relay_xyz",
+            "construction_extra_bytes": 19898423,
+            "metadata_bytes_per_shot": 5,
+            "microbatch_capable": true,
+            "model_bytes": 20415244,
+            "num_detectors": 120,
+            "num_metadata_fields": 2,
+            "num_observables": 1,
+            "scratch_bytes_per_shot": 111178,
+            "writer_row_bytes": 167
+          },
+          {
+            "adapter": "relay_bp_matrix",
+            "batch_invariant": true,
+            "case_id": "relay_z_only",
+            "construction_extra_bytes": 17165077,
+            "metadata_bytes_per_shot": 5,
+            "microbatch_capable": true,
+            "model_bytes": 17256716,
+            "num_detectors": 72,
+            "num_metadata_fields": 2,
+            "num_observables": 1,
+            "scratch_bytes_per_shot": 21962,
+            "writer_row_bytes": 167
+          },
+          {
+            "adapter": "mero_bp_matrix",
+            "batch_invariant": true,
+            "case_id": "mero_xyz",
+            "construction_extra_bytes": 222176,
+            "metadata_bytes_per_shot": 5,
+            "microbatch_capable": true,
+            "model_bytes": 926095,
+            "num_detectors": 120,
+            "num_metadata_fields": 2,
+            "num_observables": 1,
+            "scratch_bytes_per_shot": 2440,
+            "writer_row_bytes": 167
+          },
+          {
+            "adapter": "mero_bp_matrix",
+            "batch_invariant": true,
+            "case_id": "mero_z_only",
+            "construction_extra_bytes": 30720,
+            "metadata_bytes_per_shot": 5,
+            "microbatch_capable": true,
+            "model_bytes": 169085,
+            "num_detectors": 72,
+            "num_metadata_fields": 2,
+            "num_observables": 1,
+            "scratch_bytes_per_shot": 1864,
+            "writer_row_bytes": 167
+          }
+        ],
+        "task_shots": null,
+        "worker_model_bytes": 219427010,
+        "workers": 5,
+        "writer_bytes": 67108864
+      },
+      "revision": null,
+      "stopping_policy": {
+        "confidence_level": 0.95,
+        "error_metric": "logical_mismatch",
+        "max_errors": null,
+        "max_shots": 10000,
+        "target_relative_ci_half_width": null,
+        "version": 2
+      },
+      "writer_peak_buffered_bytes": 20885760
+    }
+  },
+  "d9152ba20f74c0cbf8bac5d9f0aaf0576e6e77eb097b8a25766a946825cffbec": {
+    "committed_bytes": 288219,
+    "committed_rows": 60000,
+    "committed_segments": 3,
+    "runtime": {
+      "campaign_lock_sha256": "5d0fe28014138caac575fd1424d2b5135b06e9d450165bfa7f65b5e4134946c5",
+      "decision_reserve_bytes": 163840,
+      "execution_id": "82a47b85022a494bbbb225d1c47ca963",
+      "job_id": "38e4ca8c91094e0a8acd44b36a127d5f",
+      "observations": {
+        "attempts": 1,
+        "completed_tasks": 48,
+        "computed_decoder_rows": 60000,
+        "coordinator_kernel_write_bytes": 331776,
+        "debug_records_dropped": 0,
+        "decoder_seconds": 35.70420429999285,
+        "discarded_decoder_rows": 0,
+        "durable_decoder_rows": 60000,
+        "durable_parquet_bytes": 288219,
+        "durable_parquet_files": 3,
+        "logging_level": "summary",
+        "metrics_scope": "best effort across recorded attempts, including speculative work",
+        "observed_data_generation": 2,
+        "observed_peak_aggregate_child_rss_bytes": 545431552,
+        "observed_peak_child_os_threads": 1,
+        "observed_peak_child_processes": 6,
+        "observed_peak_process_tree_rss_bytes": 722804736,
+        "peak_in_flight_tasks": 10,
+        "peak_reserved_result_bytes": 1513600,
+        "process_cpu_seconds_including_reaped_children": 42.8,
+        "samples": 4,
+        "sampling_seconds": 0.1537124950082216,
+        "scope": "sampled coordinator descendants including multiprocessing helpers",
+        "wall_seconds": 12.576062705000368,
+        "worker_package_origins": [
+          "/home/quantum_teresheys/workspace/qec-integration-control/artifacts/platform-release/qec-platform-pbs/.venv/lib/python3.12/site-packages/qec_decoder_sim/__init__.py"
+        ],
+        "worker_peak_rss_bytes": 179625984,
+        "worker_pids": [
+          203449,
+          203462,
+          203464,
+          203473,
+          203481
+        ],
+        "worker_restarts": 0,
+        "writer_peak_buffered_bytes": 20885760,
+        "writer_seconds": 0.05950149100681301
+      },
+      "plan": {
+        "cache_bytes": 262144,
+        "cpus": 6,
+        "max_in_flight_tasks": 10,
+        "memory_limit": 2147483648,
+        "microbatch_shots": {
+          "matching_xyz_xyz": [
+            1,
+            4,
+            16,
+            32,
+            64
+          ],
+          "matching_z_z_only": [
+            1,
+            4,
+            16,
+            32,
+            64
+          ],
+          "mero_xyz": [
+            1,
+            4,
+            16,
+            32,
+            64
+          ],
+          "mero_z_only": [
+            1,
+            4,
+            16,
+            32,
+            64
+          ],
+          "relay_xyz": [
+            1,
+            4,
+            16,
+            32,
+            64
+          ],
+          "relay_z_only": [
+            1,
+            4,
+            16,
+            32,
+            64
+          ]
+        },
+        "parent_bytes": 178524160,
+        "reasons": [
+          "CPU budget includes one coordinator",
+          "Worker count fits the CPU allocation",
+          "Memory reserves include a ten percent headroom and writer encoding",
+          "No job or cgroup memory allocation found, using conservative fallback"
+        ],
+        "resources": {
+          "cpu_limit": 20,
+          "cpu_sources": [
+            [
+              "process_affinity",
+              20
+            ]
+          ],
+          "memory_is_fallback": true,
+          "memory_limit": 2147483648,
+          "memory_sources": [
+            [
+              "host_available",
+              3993116672
+            ],
+            [
+              "unknown_allocation_fallback",
+              2147483648
+            ]
+          ]
+        },
+        "result_bytes": 67108864,
+        "scratch_bytes_per_worker": 52068443,
+        "task_profiles": [
+          {
+            "adapter": "pymatching",
+            "batch_invariant": true,
+            "case_id": "matching_xyz_xyz",
+            "construction_extra_bytes": 50808832,
+            "metadata_bytes_per_shot": 0,
+            "microbatch_capable": true,
+            "model_bytes": 53326804,
+            "num_detectors": 336,
+            "num_metadata_fields": 0,
+            "num_observables": 1,
+            "scratch_bytes_per_shot": 227392,
+            "writer_row_bytes": 162
+          },
+          {
+            "adapter": "pymatching",
+            "batch_invariant": true,
+            "case_id": "matching_z_z_only",
+            "construction_extra_bytes": 20155392,
+            "metadata_bytes_per_shot": 0,
+            "microbatch_capable": true,
+            "model_bytes": 20661516,
+            "num_detectors": 192,
+            "num_metadata_fields": 0,
+            "num_observables": 1,
+            "scratch_bytes_per_shot": 41760,
+            "writer_row_bytes": 162
+          },
+          {
+            "adapter": "relay_bp_matrix",
+            "batch_invariant": true,
+            "case_id": "relay_xyz",
+            "construction_extra_bytes": 27313751,
+            "metadata_bytes_per_shot": 5,
+            "microbatch_capable": true,
+            "model_bytes": 28684732,
+            "num_detectors": 336,
+            "num_metadata_fields": 2,
+            "num_observables": 1,
+            "scratch_bytes_per_shot": 360906,
+            "writer_row_bytes": 167
+          },
+          {
+            "adapter": "relay_bp_matrix",
+            "batch_invariant": true,
+            "case_id": "relay_z_only",
+            "construction_extra_bytes": 17923206,
+            "metadata_bytes_per_shot": 5,
+            "microbatch_capable": true,
+            "model_bytes": 18194938,
+            "num_detectors": 192,
+            "num_metadata_fields": 2,
+            "num_observables": 1,
+            "scratch_bytes_per_shot": 63818,
+            "writer_row_bytes": 167
+          },
+          {
+            "adapter": "mero_bp_matrix",
+            "batch_invariant": true,
+            "case_id": "mero_xyz",
+            "construction_extra_bytes": 744736,
+            "metadata_bytes_per_shot": 5,
+            "microbatch_capable": true,
+            "model_bytes": 2693241,
+            "num_detectors": 336,
+            "num_metadata_fields": 2,
+            "num_observables": 1,
+            "scratch_bytes_per_shot": 6760,
+            "writer_row_bytes": 167
+          },
+          {
+            "adapter": "mero_bp_matrix",
+            "batch_invariant": true,
+            "case_id": "mero_z_only",
+            "construction_extra_bytes": 89984,
+            "metadata_bytes_per_shot": 5,
+            "microbatch_capable": true,
+            "model_bytes": 467360,
+            "num_detectors": 192,
+            "num_metadata_fields": 2,
+            "num_observables": 1,
+            "scratch_bytes_per_shot": 5032,
+            "writer_row_bytes": 167
+          }
+        ],
+        "task_shots": null,
+        "worker_model_bytes": 258508463,
+        "workers": 5,
+        "writer_bytes": 67108864
+      },
+      "revision": null,
+      "stopping_policy": {
+        "confidence_level": 0.95,
+        "error_metric": "logical_mismatch",
+        "max_errors": null,
+        "max_shots": 10000,
+        "target_relative_ci_half_width": null,
+        "version": 2
+      },
+      "writer_peak_buffered_bytes": 20885760
+    }
+  },
+  "e32f7c9353cfdb346d03f0b6d1e0e5a1349d40ced1d302485552d2d17d993901": {
+    "committed_bytes": 435116,
+    "committed_rows": 60000,
+    "committed_segments": 3,
+    "runtime": {
+      "campaign_lock_sha256": "5d0fe28014138caac575fd1424d2b5135b06e9d450165bfa7f65b5e4134946c5",
+      "decision_reserve_bytes": 163840,
+      "execution_id": "82a47b85022a494bbbb225d1c47ca963",
+      "job_id": "7f37c940f0844a11842f82ef7e8b5a6b",
+      "observations": {
+        "attempts": 1,
+        "completed_tasks": 131,
+        "computed_decoder_rows": 60000,
+        "coordinator_kernel_write_bytes": 483328,
+        "debug_records_dropped": 0,
+        "decoder_seconds": 156.6979653529088,
+        "discarded_decoder_rows": 0,
+        "durable_decoder_rows": 60000,
+        "durable_parquet_bytes": 435116,
+        "durable_parquet_files": 3,
+        "logging_level": "summary",
+        "metrics_scope": "best effort across recorded attempts, including speculative work",
+        "observed_data_generation": 2,
+        "observed_peak_aggregate_child_rss_bytes": 369369088,
+        "observed_peak_child_os_threads": 1,
+        "observed_peak_child_processes": 4,
+        "observed_peak_process_tree_rss_bytes": 541396992,
+        "peak_in_flight_tasks": 6,
+        "peak_reserved_result_bytes": 522432,
+        "process_cpu_seconds_including_reaped_children": 162.13,
+        "samples": 11,
+        "sampling_seconds": 0.4248000679872348,
+        "scope": "sampled coordinator descendants including multiprocessing helpers",
+        "wall_seconds": 74.03989777699826,
+        "worker_package_origins": [
+          "/home/quantum_teresheys/workspace/qec-integration-control/artifacts/platform-release/qec-platform-pbs/.venv/lib/python3.12/site-packages/qec_decoder_sim/__init__.py"
+        ],
+        "worker_peak_rss_bytes": 179625984,
+        "worker_pids": [
+          204840,
+          204852,
+          204856
+        ],
+        "worker_restarts": 0,
+        "writer_peak_buffered_bytes": 20885760,
+        "writer_seconds": 0.10423050498138764
+      },
+      "plan": {
+        "cache_bytes": 262144,
+        "cpus": 6,
+        "max_in_flight_tasks": 6,
+        "memory_limit": 2147483648,
+        "microbatch_shots": {
+          "matching_xyz_xyz": [
+            1,
+            4,
+            16,
+            32,
+            64
+          ],
+          "matching_z_z_only": [
+            1,
+            4,
+            16,
+            32,
+            64
+          ],
+          "mero_xyz": [
+            1,
+            4,
+            16,
+            32,
+            64
+          ],
+          "mero_z_only": [
+            1,
+            4,
+            16,
+            32,
+            64
+          ],
+          "relay_xyz": [
+            1,
+            4,
+            16,
+            32,
+            64
+          ],
+          "relay_z_only": [
+            1,
+            4,
+            16,
+            32,
+            64
+          ]
+        },
+        "parent_bytes": 169472000,
+        "reasons": [
+          "CPU budget includes one coordinator",
+          "Worker count limited by available memory",
+          "Memory reserves include a ten percent headroom and writer encoding",
+          "No job or cgroup memory allocation found, using conservative fallback"
+        ],
+        "resources": {
+          "cpu_limit": 20,
+          "cpu_sources": [
+            [
+              "process_affinity",
+              20
+            ]
+          ],
+          "memory_is_fallback": true,
+          "memory_limit": 2147483648,
+          "memory_sources": [
+            [
+              "host_available",
+              4153241600
+            ],
+            [
+              "unknown_allocation_fallback",
+              2147483648
+            ]
+          ]
+        },
+        "result_bytes": 67108864,
+        "scratch_bytes_per_worker": 191471007,
+        "task_profiles": [
+          {
+            "adapter": "pymatching",
+            "batch_invariant": true,
+            "case_id": "matching_xyz_xyz",
+            "construction_extra_bytes": 94349312,
+            "metadata_bytes_per_shot": 0,
+            "microbatch_capable": true,
+            "model_bytes": 98828714,
+            "num_detectors": 720,
+            "num_metadata_fields": 0,
+            "num_observables": 1,
+            "scratch_bytes_per_shot": 513472,
+            "writer_row_bytes": 162
+          },
+          {
+            "adapter": "pymatching",
+            "batch_invariant": true,
+            "case_id": "matching_z_z_only",
+            "construction_extra_bytes": 23940096,
+            "metadata_bytes_per_shot": 0,
+            "microbatch_capable": true,
+            "model_bytes": 25053540,
+            "num_detectors": 400,
+            "num_metadata_fields": 0,
+            "num_observables": 1,
+            "scratch_bytes_per_shot": 89184,
+            "writer_row_bytes": 162
+          },
+          {
+            "adapter": "relay_bp_matrix",
+            "batch_invariant": true,
+            "case_id": "relay_xyz",
+            "construction_extra_bytes": 41678649,
+            "metadata_bytes_per_shot": 5,
+            "microbatch_capable": true,
+            "model_bytes": 44242204,
+            "num_detectors": 720,
+            "num_metadata_fields": 2,
+            "num_observables": 1,
+            "scratch_bytes_per_shot": 836170,
+            "writer_row_bytes": 167
+          },
+          {
+            "adapter": "relay_bp_matrix",
+            "batch_invariant": true,
+            "case_id": "relay_z_only",
+            "construction_extra_bytes": 19310017,
+            "metadata_bytes_per_shot": 5,
+            "microbatch_capable": true,
+            "model_bytes": 19912920,
+            "num_detectors": 400,
+            "num_metadata_fields": 2,
+            "num_observables": 1,
+            "scratch_bytes_per_shot": 139850,
+            "writer_row_bytes": 167
+          },
+          {
+            "adapter": "mero_bp_matrix",
+            "batch_invariant": true,
+            "case_id": "mero_xyz",
+            "construction_extra_bytes": 1754464,
+            "metadata_bytes_per_shot": 5,
+            "microbatch_capable": true,
+            "model_bytes": 5642857,
+            "num_detectors": 720,
+            "num_metadata_fields": 2,
+            "num_observables": 1,
+            "scratch_bytes_per_shot": 14440,
+            "writer_row_bytes": 167
+          },
+          {
+            "adapter": "mero_bp_matrix",
+            "batch_invariant": true,
+            "case_id": "mero_z_only",
+            "construction_extra_bytes": 198016,
+            "metadata_bytes_per_shot": 5,
+            "microbatch_capable": true,
+            "model_bytes": 1014449,
+            "num_detectors": 400,
+            "num_metadata_fields": 2,
+            "num_observables": 1,
+            "scratch_bytes_per_shot": 10600,
+            "writer_row_bytes": 167
+          }
+        ],
+        "task_shots": null,
+        "worker_model_bytes": 329174556,
+        "workers": 3,
+        "writer_bytes": 67108864
+      },
+      "revision": null,
+      "stopping_policy": {
+        "confidence_level": 0.95,
+        "error_metric": "logical_mismatch",
+        "max_errors": null,
+        "max_shots": 10000,
+        "target_relative_ci_half_width": null,
+        "version": 2
+      },
+      "writer_peak_buffered_bytes": 20885760
+    }
+  },
+  "fcd230a63a8abbf633ef376a961312f6a4e52663c3ec6d881843265ef4f5ab49": {
+    "committed_bytes": 282189,
+    "committed_rows": 60000,
+    "committed_segments": 3,
+    "runtime": {
+      "campaign_lock_sha256": "5d0fe28014138caac575fd1424d2b5135b06e9d450165bfa7f65b5e4134946c5",
+      "decision_reserve_bytes": 163840,
+      "execution_id": "82a47b85022a494bbbb225d1c47ca963",
+      "job_id": "e88c535c673749399d8e816f97c10bee",
+      "observations": {
+        "attempts": 1,
+        "completed_tasks": 38,
+        "computed_decoder_rows": 60000,
+        "coordinator_kernel_write_bytes": 323584,
+        "debug_records_dropped": 0,
+        "decoder_seconds": 20.400538271987898,
+        "discarded_decoder_rows": 0,
+        "durable_decoder_rows": 60000,
+        "durable_parquet_bytes": 282189,
+        "durable_parquet_files": 3,
+        "logging_level": "summary",
+        "metrics_scope": "best effort across recorded attempts, including speculative work",
+        "observed_data_generation": 2,
+        "observed_peak_aggregate_child_rss_bytes": 502120448,
+        "observed_peak_child_os_threads": 1,
+        "observed_peak_child_processes": 6,
+        "observed_peak_process_tree_rss_bytes": 679399424,
+        "peak_in_flight_tasks": 10,
+        "peak_reserved_result_bytes": 2252800,
+        "process_cpu_seconds_including_reaped_children": 25.76,
+        "samples": 3,
+        "sampling_seconds": 0.06051385599857895,
+        "scope": "sampled coordinator descendants including multiprocessing helpers",
+        "wall_seconds": 7.370565221001016,
+        "worker_package_origins": [
+          "/home/quantum_teresheys/workspace/qec-integration-control/artifacts/platform-release/qec-platform-pbs/.venv/lib/python3.12/site-packages/qec_decoder_sim/__init__.py"
+        ],
+        "worker_peak_rss_bytes": 178606080,
+        "worker_pids": [
+          203103,
+          203111,
+          203113,
+          203115,
+          203119
+        ],
+        "worker_restarts": 0,
+        "writer_peak_buffered_bytes": 20885760,
+        "writer_seconds": 0.05911479800124653
+      },
+      "plan": {
+        "cache_bytes": 262144,
+        "cpus": 6,
+        "max_in_flight_tasks": 10,
+        "memory_limit": 2147483648,
+        "microbatch_shots": {
+          "matching_xyz_xyz": [
+            1,
+            4,
+            16,
+            32,
+            64
+          ],
+          "matching_z_z_only": [
+            1,
+            4,
+            16,
+            32,
+            64
+          ],
+          "mero_xyz": [
+            1,
+            4,
+            16,
+            32,
+            64
+          ],
+          "mero_z_only": [
+            1,
+            4,
+            16,
+            32,
+            64
+          ],
+          "relay_xyz": [
+            1,
+            4,
+            16,
+            32,
+            64
+          ],
+          "relay_z_only": [
+            1,
+            4,
+            16,
+            32,
+            64
+          ]
+        },
+        "parent_bytes": 177422336,
+        "reasons": [
+          "CPU budget includes one coordinator",
+          "Worker count fits the CPU allocation",
+          "Memory reserves include a ten percent headroom and writer encoding",
+          "No job or cgroup memory allocation found, using conservative fallback"
+        ],
+        "resources": {
+          "cpu_limit": 20,
+          "cpu_sources": [
+            [
+              "process_affinity",
+              20
+            ]
+          ],
+          "memory_is_fallback": true,
+          "memory_limit": 2147483648,
+          "memory_sources": [
+            [
+              "host_available",
+              4376440832
+            ],
+            [
+              "unknown_allocation_fallback",
+              2147483648
+            ]
+          ]
+        },
+        "result_bytes": 67108864,
+        "scratch_bytes_per_worker": 91370123,
+        "task_profiles": [
+          {
+            "adapter": "pymatching",
+            "batch_invariant": true,
+            "case_id": "matching_xyz_xyz",
+            "construction_extra_bytes": 26981376,
+            "metadata_bytes_per_shot": 0,
+            "microbatch_capable": true,
+            "model_bytes": 27996264,
+            "num_detectors": 120,
+            "num_metadata_fields": 0,
+            "num_observables": 1,
+            "scratch_bytes_per_shot": 68256,
+            "writer_row_bytes": 162
+          },
+          {
+            "adapter": "pymatching",
+            "batch_invariant": true,
+            "case_id": "matching_z_z_only",
+            "construction_extra_bytes": 18013184,
+            "metadata_bytes_per_shot": 0,
+            "microbatch_capable": true,
+            "model_bytes": 18184148,
+            "num_detectors": 72,
+            "num_metadata_fields": 0,
+            "num_observables": 1,
+            "scratch_bytes_per_shot": 15072,
+            "writer_row_bytes": 162
+          },
+          {
+            "adapter": "relay_bp_matrix",
+            "batch_invariant": true,
+            "case_id": "relay_xyz",
+            "construction_extra_bytes": 19898423,
+            "metadata_bytes_per_shot": 5,
+            "microbatch_capable": true,
+            "model_bytes": 20416222,
+            "num_detectors": 120,
+            "num_metadata_fields": 2,
+            "num_observables": 1,
+            "scratch_bytes_per_shot": 111178,
+            "writer_row_bytes": 167
+          },
+          {
+            "adapter": "relay_bp_matrix",
+            "batch_invariant": true,
+            "case_id": "relay_z_only",
+            "construction_extra_bytes": 17165077,
+            "metadata_bytes_per_shot": 5,
+            "microbatch_capable": true,
+            "model_bytes": 17255600,
+            "num_detectors": 72,
+            "num_metadata_fields": 2,
+            "num_observables": 1,
+            "scratch_bytes_per_shot": 21962,
+            "writer_row_bytes": 167
+          },
+          {
+            "adapter": "mero_bp_matrix",
+            "batch_invariant": true,
+            "case_id": "mero_xyz",
+            "construction_extra_bytes": 222176,
+            "metadata_bytes_per_shot": 5,
+            "microbatch_capable": true,
+            "model_bytes": 927073,
+            "num_detectors": 120,
+            "num_metadata_fields": 2,
+            "num_observables": 1,
+            "scratch_bytes_per_shot": 2440,
+            "writer_row_bytes": 167
+          },
+          {
+            "adapter": "mero_bp_matrix",
+            "batch_invariant": true,
+            "case_id": "mero_z_only",
+            "construction_extra_bytes": 30720,
+            "metadata_bytes_per_shot": 5,
+            "microbatch_capable": true,
+            "model_bytes": 167969,
+            "num_detectors": 72,
+            "num_metadata_fields": 2,
+            "num_observables": 1,
+            "scratch_bytes_per_shot": 1864,
+            "writer_row_bytes": 167
+          }
+        ],
+        "task_shots": null,
+        "worker_model_bytes": 219427148,
+        "workers": 5,
+        "writer_bytes": 67108864
+      },
+      "revision": null,
+      "stopping_policy": {
+        "confidence_level": 0.95,
+        "error_metric": "logical_mismatch",
+        "max_errors": null,
+        "max_shots": 10000,
+        "target_relative_ci_half_width": null,
+        "version": 2
+      },
+      "writer_peak_buffered_bytes": 20885760
+    }
+  }
+}

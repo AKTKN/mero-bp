@@ -24,3 +24,17 @@ The implemented MERO-BP decoder passed the numerical, interface, native executio
 - The simulator source pin is `ab548e71034f02f7458d0dd035e20768a6c8b319`. The offline simulation wheel and resource profile identify the exact build. [Deployment receipt](artifacts/summary/mero_deployment.json) · [Measured profile](artifacts/summary/mero_bb72_profile.json)
 - Native raw Parquet stores remain in `runs/`. The compact counts, run identities, test commands and hashes are available with the figures. [Counts](artifacts/summary/mero_smoke.json) · [Manifest](artifacts/summary/mero_smoke_manifest.json) · [PDF](artifacts/figures/mero_smoke.pdf) · [PNG](artifacts/figures/mero_smoke.png)
 - The final local verification includes 6/6 Release CTests, 6/6 ASan/UBSan CTests, 64 Python tests and 13 subtests, independent raw-count verification and byte-identical PDF/PNG replot.
+
+## Platform consumer integration
+
+The platform consumer branch is **READY_FOR_CLUSTER_PILOT**. The public
+campaign schema and simulator-owned MERO matrix adapter were tested with the
+accepted native wheel. The workstation smoke completed 24 of 36 fixed-shot
+points, covering 240,000 physical shots and 1,280,000 decoder rows in the
+published figures. Twelve points remain below their fixed-shot targets and
+are present in the portable job plan. The scheduler pilot and compute-node
+receipts await a working PBS login route.
+
+The new figures are **AWAITING_USER_REVIEW**.
+[Completed local smoke reports](benchmarks/platform/reports/local-completed/README.md) ·
+[Campaign commands](benchmarks/platform/README.md)
