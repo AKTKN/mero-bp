@@ -1,0 +1,15 @@
+# Paths are relative to this file. CPUs include the coordinator.
+schema_version: 1
+execution:
+  cpus: 2
+  memory_limit: 2GiB
+  tuning: auto
+storage:
+  path: ../../../runs/extended-bb72-pilot
+  scratch: auto
+  checkpoint: 5m
+  compaction: auto
+logging:
+  level: summary
+scheduler:
+  kind: local
