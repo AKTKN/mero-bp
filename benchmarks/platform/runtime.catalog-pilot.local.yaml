@@ -1,0 +1,14 @@
+schema_version: 1
+execution:
+  cpus: 4
+  memory_limit: auto
+  tuning: auto
+storage:
+  path: ../../runs/platform-catalog-pilot
+  scratch: auto
+  checkpoint: auto
+  compaction: auto
+logging:
+  level: summary
+scheduler:
+  kind: local

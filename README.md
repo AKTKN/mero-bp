@@ -40,7 +40,15 @@ python -m pytest -q tests/python tests/setup
 
 The standalone suite includes the six tiny and five historical golden replays and an instrumented allocation check. Use the `dev` and `asan` presets for debug and sanitizer checks. The core wheel requires NumPy and SciPy. Native simulator and plotting dependencies are optional.
 
-## Native smoke and replot
+## Shared-platform campaigns
+
+The schema-4 campaigns run through the installed `qec-benchmark` CLI. The
+simulator-owned `mero_bp_matrix` adapter consumes the shared prepared matrices
+and explicit global shot IDs. The campaign workspace provides bounded pilots,
+fixed-shot surface, color, and BB comparisons, and independent count and figure
+generation. [Platform campaigns](benchmarks/platform/README.md)
+
+## Historical native smoke and replot
 
 The external factory loads into the pinned `qec-decoder-sim` main revision `ab548e71034f02f7458d0dd035e20768a6c8b319`. It uses native circuit preparation, sampling, task scheduling and durable per-shot Parquet. [Integration and setup](docs/modules/integration.md)
 
@@ -58,7 +66,7 @@ SOURCE_DATE_EPOCH=1796336265 FORCE_SOURCE_DATE=1 python python/mero_bp/benchmark
 
 The figure uses separate surface parity and BB72 block-survival metrics, both per round with exact 95% confidence intervals. Plotting requires rsmf, TeX Live with RevTeX 4.2 and `pdftocairo`. [Vector PDF](artifacts/figures/mero_smoke.pdf) · [PNG](artifacts/figures/mero_smoke.png) · [Counts and run identities](artifacts/summary/mero_smoke.json)
 
-## Cluster deployment
+## Historical cluster deployment
 
 Build an offline wheelhouse from the MERO revision and the pinned simulator Git object. Install it on a compatible Python ABI, OS and CPU baseline using pip with `--no-index --find-links`.
 

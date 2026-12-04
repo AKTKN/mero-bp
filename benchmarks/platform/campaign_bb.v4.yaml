@@ -1,0 +1,59 @@
+schema_version: 4
+experiment:
+  name: platform_bb_smoke
+sources:
+- id: bb
+  kind: builtin
+  provider: builtin.gong_bb_memory
+  provider_version: 1
+  parameters:
+    memory_basis: Z
+    noise_profile: gong.ibm_circuit_noise.v1
+    hzh: false
+  points:
+  - code: bb72
+    rounds: 6
+  - code: bb144
+    rounds: 12
+  sweep:
+    p:
+    - 0.0008
+    - 0.001
+    - 0.002
+    - 0.003
+decoders:
+- id: relay
+  adapter: relay_bp_matrix
+  views:
+  - xyz
+  - z_only
+  profile: defaults
+  preprocessing:
+    input_dem: raw
+    merge_policy: detector_and_observable
+    observable_conflicts: error
+- id: mero
+  adapter: mero_bp_matrix
+  views:
+  - xyz
+  - z_only
+  profile: defaults
+  preprocessing:
+    input_dem: raw
+    merge_policy: detector_and_observable
+    observable_conflicts: error
+  randomness:
+    policy: mero-global-shot-v1
+    rng_stream_id: mero-platform-smoke-v1
+sampling:
+  root_seed: 2026120401
+  max_shots: 10000
+  max_errors: null
+  target_relative_ci_half_width: null
+  confidence_level: 0.95
+  error_metric: logical_mismatch
+analysis:
+  metrics:
+    bb: logical_block_survival_per_round
+  confidence_level: 0.95
+  interval: clopper_pearson

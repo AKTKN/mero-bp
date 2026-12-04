@@ -1,0 +1,22 @@
+schema_version: 1
+execution:
+  cpus: auto
+  memory_limit: auto
+  tuning: auto
+storage:
+  path: ../../runs/platform-surface-pilot-pbs
+  scratch: auto
+  checkpoint: auto
+  compaction: auto
+logging:
+  level: summary
+scheduler:
+  kind: pbs
+  queue: null
+  nodes: 1
+  cpus_per_node: 8
+  memory: 16gb
+  walltime: 00:30:00
+  environment:
+    kind: conda
+    name: qec-decoder-sim
