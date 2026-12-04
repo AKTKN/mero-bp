@@ -34,3 +34,5 @@ artifacts/raw/
 artifacts/tmp/
 artifacts/benchmarks/local/
 !tests/fixtures/**
+scripts/extract.sh
+scripts/fetch_cluster.sh
