@@ -1,0 +1,17 @@
+qec-decoder-sim[benchmark]==0.1.0
+qec-benchmark-catalog==0.0.1
+mero-bp==0.1.0.dev0
+priortilt-rs==1.0.0
+relay-bp==0.3.0
+beam-search-decoder==0.1.0+upstream.5100dc0
+numpy==2.5.5
+scipy==1.18.1
+stim==1.16.0
+sinter==1.16.0
+pyarrow==26.0.1
+pyyaml==6.0.3
+ldpc==2.4.1
+psutil==7.2.2
+threadpoolctl==3.8.0
+matplotlib==3.11.2
+rsmf==0.2.1

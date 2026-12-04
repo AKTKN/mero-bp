@@ -57,3 +57,16 @@ BB72 committed 320 rows at 64 shots. Its two-worker continuation matched all
 640 fresh rows and retained the original files. BB144 verified 160 rows across
 both views and preflighted the three-rate research configuration. Real PBS
 execution awaits a working cluster login. [Cluster start](benchmarks/platform/extended/CLUSTER_START.md) · [Upstream pilot results](benchmarks/platform/extended/PILOT_RESULTS_UPSTREAM.md)
+
+## PriorTilt paper comparison
+
+The separate BB144, BB70 and GB102 campaign is **READY_FOR_USER_REVIEW**.
+The pinned simulator prepared 26 exact author inputs and 104 shared-matrix
+cases. The local 256-shot screen committed 6,656 physical shots and 26,624
+verified decoder rows. The BB144 16-to-32 continuation preserved every
+accepted row and matched the fresh 32-shot run. The offline PBS preparation
+rehearsal passed with a mocked scheduler. The first actual PBS pilot and
+site resource measurements are pending user launch.
+[Campaign status](benchmarks/platform/priortilt_paper/STATUS.md) ·
+[Validation evidence](benchmarks/platform/priortilt_paper/VALIDATION.md) ·
+[Pilot figure](benchmarks/platform/priortilt_paper/reports/local_256/paper_ler.pdf)

@@ -29,6 +29,7 @@ local_config.toml
 external/
 .worktrees/
 runs/
+/work/priortilt_paper/
 artifacts/raw/
 artifacts/tmp/
 artifacts/benchmarks/local/

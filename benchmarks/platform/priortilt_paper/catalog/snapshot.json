@@ -1,0 +1,1319 @@
+{
+  "catalog_id": "qec-benchmark-catalog",
+  "created": "2026-12-04",
+  "description": "Remote author artifacts for the three standard X/Z PriorTilt paper code families.",
+  "notes": [
+    "The two dedicated BB144 XYZ circuits are excluded.",
+    "Use the source manifest paths and preserve the published circuit bytes.",
+    "No detector-level basis annotations or unpublished construction data are inferred."
+  ],
+  "paper_data": [],
+  "recipes": [
+    {
+      "artifacts": [
+        {
+          "format": "stim",
+          "id": "bb144/p0p001/memory_x",
+          "license": "CC-BY-NC-SA-4.0",
+          "locator": {
+            "upstream_path": "StimCircuit/BB[[144,12,12]],memory_X,error_rate=0.001,syndrome_rounds=12.stim",
+            "url": "https://raw.githubusercontent.com/ionq-publications/PriorTiltDecoder/8eefd37d694b5942fe60ec6d5c82ce97f3d2a450/StimCircuit/BB%5B%5B144%2C12%2C12%5D%5D%2Cmemory_X%2Cerror_rate%3D0.001%2Csyndrome_rounds%3D12.stim"
+          },
+          "metadata": {
+            "paper_num_merged_mechanisms": 8784,
+            "structure": {
+              "num_detectors": 936,
+              "num_observables": 12,
+              "num_qubits": 288
+            }
+          },
+          "parameters": {
+            "memory_basis": "X",
+            "p": 0.001,
+            "rounds": 12
+          },
+          "redistribution": "remote_only",
+          "sha256": "6628d4483489cd8ea792da846274e8e245c7168c3560bf4c5e1cd2b3fb736dc3",
+          "size_bytes": 219987,
+          "source_blob_sha1": "16287c511c8a565b2f8e951f6939051234a81481"
+        },
+        {
+          "format": "stim",
+          "id": "bb144/p0p001/memory_z",
+          "license": "CC-BY-NC-SA-4.0",
+          "locator": {
+            "upstream_path": "StimCircuit/BB[[144,12,12]],memory_Z,error_rate=0.001,syndrome_rounds=12.stim",
+            "url": "https://raw.githubusercontent.com/ionq-publications/PriorTiltDecoder/8eefd37d694b5942fe60ec6d5c82ce97f3d2a450/StimCircuit/BB%5B%5B144%2C12%2C12%5D%5D%2Cmemory_Z%2Cerror_rate%3D0.001%2Csyndrome_rounds%3D12.stim"
+          },
+          "metadata": {
+            "paper_num_merged_mechanisms": 8784,
+            "structure": {
+              "num_detectors": 936,
+              "num_observables": 12,
+              "num_qubits": 288
+            }
+          },
+          "parameters": {
+            "memory_basis": "Z",
+            "p": 0.001,
+            "rounds": 12
+          },
+          "redistribution": "remote_only",
+          "sha256": "106f45471003ecdf6d843ea3b9da45d2f0a766716569a9fababaacbcdeb356db",
+          "size_bytes": 219613,
+          "source_blob_sha1": "1cd767cf5b61fb64e53d3fe17bc31df145073d0c"
+        },
+        {
+          "format": "stim",
+          "id": "bb144/p0p002/memory_x",
+          "license": "CC-BY-NC-SA-4.0",
+          "locator": {
+            "upstream_path": "StimCircuit/BB[[144,12,12]],memory_X,error_rate=0.002,syndrome_rounds=12.stim",
+            "url": "https://raw.githubusercontent.com/ionq-publications/PriorTiltDecoder/8eefd37d694b5942fe60ec6d5c82ce97f3d2a450/StimCircuit/BB%5B%5B144%2C12%2C12%5D%5D%2Cmemory_X%2Cerror_rate%3D0.002%2Csyndrome_rounds%3D12.stim"
+          },
+          "metadata": {
+            "paper_num_merged_mechanisms": 8784,
+            "structure": {
+              "num_detectors": 936,
+              "num_observables": 12,
+              "num_qubits": 288
+            }
+          },
+          "parameters": {
+            "memory_basis": "X",
+            "p": 0.002,
+            "rounds": 12
+          },
+          "redistribution": "remote_only",
+          "sha256": "c4cf3bf092a6877a4db8c0d481bf719d5ca3ec63d534aba013a12d14deee7cd2",
+          "size_bytes": 219987,
+          "source_blob_sha1": "43e59dcc8a89c1d8f98257a859a67c7db8826a0f"
+        },
+        {
+          "format": "stim",
+          "id": "bb144/p0p002/memory_z",
+          "license": "CC-BY-NC-SA-4.0",
+          "locator": {
+            "upstream_path": "StimCircuit/BB[[144,12,12]],memory_Z,error_rate=0.002,syndrome_rounds=12.stim",
+            "url": "https://raw.githubusercontent.com/ionq-publications/PriorTiltDecoder/8eefd37d694b5942fe60ec6d5c82ce97f3d2a450/StimCircuit/BB%5B%5B144%2C12%2C12%5D%5D%2Cmemory_Z%2Cerror_rate%3D0.002%2Csyndrome_rounds%3D12.stim"
+          },
+          "metadata": {
+            "paper_num_merged_mechanisms": 8784,
+            "structure": {
+              "num_detectors": 936,
+              "num_observables": 12,
+              "num_qubits": 288
+            }
+          },
+          "parameters": {
+            "memory_basis": "Z",
+            "p": 0.002,
+            "rounds": 12
+          },
+          "redistribution": "remote_only",
+          "sha256": "6de26930cd8575daae63bfe244e7ce96a927152de2ef128295f0fc54717cc179",
+          "size_bytes": 219613,
+          "source_blob_sha1": "a1538ed2ab06fb90589b18dbb5dbe1069448bb06"
+        },
+        {
+          "format": "stim",
+          "id": "bb144/p0p003/memory_x",
+          "license": "CC-BY-NC-SA-4.0",
+          "locator": {
+            "upstream_path": "StimCircuit/BB[[144,12,12]],memory_X,error_rate=0.003,syndrome_rounds=12.stim",
+            "url": "https://raw.githubusercontent.com/ionq-publications/PriorTiltDecoder/8eefd37d694b5942fe60ec6d5c82ce97f3d2a450/StimCircuit/BB%5B%5B144%2C12%2C12%5D%5D%2Cmemory_X%2Cerror_rate%3D0.003%2Csyndrome_rounds%3D12.stim"
+          },
+          "metadata": {
+            "paper_num_merged_mechanisms": 8784,
+            "structure": {
+              "num_detectors": 936,
+              "num_observables": 12,
+              "num_qubits": 288
+            }
+          },
+          "parameters": {
+            "memory_basis": "X",
+            "p": 0.003,
+            "rounds": 12
+          },
+          "redistribution": "remote_only",
+          "sha256": "c22326f0170a657474525acec4eb97b6585bfa9ab512bd543ce6b0f18e7e2ddd",
+          "size_bytes": 219987,
+          "source_blob_sha1": "82d04d0260bee88a7bdcb27b55c636b7a6c6ddf1"
+        },
+        {
+          "format": "stim",
+          "id": "bb144/p0p003/memory_z",
+          "license": "CC-BY-NC-SA-4.0",
+          "locator": {
+            "upstream_path": "StimCircuit/BB[[144,12,12]],memory_Z,error_rate=0.003,syndrome_rounds=12.stim",
+            "url": "https://raw.githubusercontent.com/ionq-publications/PriorTiltDecoder/8eefd37d694b5942fe60ec6d5c82ce97f3d2a450/StimCircuit/BB%5B%5B144%2C12%2C12%5D%5D%2Cmemory_Z%2Cerror_rate%3D0.003%2Csyndrome_rounds%3D12.stim"
+          },
+          "metadata": {
+            "paper_num_merged_mechanisms": 8784,
+            "structure": {
+              "num_detectors": 936,
+              "num_observables": 12,
+              "num_qubits": 288
+            }
+          },
+          "parameters": {
+            "memory_basis": "Z",
+            "p": 0.003,
+            "rounds": 12
+          },
+          "redistribution": "remote_only",
+          "sha256": "690b3b4450ea9cc20bd17d69a5b27379817c705eff7c04860eb0e072010e5e8f",
+          "size_bytes": 219613,
+          "source_blob_sha1": "baef92ed807f0db868361517e8f4d1fd0720d867"
+        },
+        {
+          "format": "stim",
+          "id": "bb144/p0p004/memory_x",
+          "license": "CC-BY-NC-SA-4.0",
+          "locator": {
+            "upstream_path": "StimCircuit/BB[[144,12,12]],memory_X,error_rate=0.004,syndrome_rounds=12.stim",
+            "url": "https://raw.githubusercontent.com/ionq-publications/PriorTiltDecoder/8eefd37d694b5942fe60ec6d5c82ce97f3d2a450/StimCircuit/BB%5B%5B144%2C12%2C12%5D%5D%2Cmemory_X%2Cerror_rate%3D0.004%2Csyndrome_rounds%3D12.stim"
+          },
+          "metadata": {
+            "paper_num_merged_mechanisms": 8784,
+            "structure": {
+              "num_detectors": 936,
+              "num_observables": 12,
+              "num_qubits": 288
+            }
+          },
+          "parameters": {
+            "memory_basis": "X",
+            "p": 0.004,
+            "rounds": 12
+          },
+          "redistribution": "remote_only",
+          "sha256": "6b92b0a70d9e8e4e6049d02bc854c7f64b3b503262c730f5313ea4e1ddb6921b",
+          "size_bytes": 219987,
+          "source_blob_sha1": "5d1255c4bf37a96b8822ee5b20538fd3d5caaf07"
+        },
+        {
+          "format": "stim",
+          "id": "bb144/p0p004/memory_z",
+          "license": "CC-BY-NC-SA-4.0",
+          "locator": {
+            "upstream_path": "StimCircuit/BB[[144,12,12]],memory_Z,error_rate=0.004,syndrome_rounds=12.stim",
+            "url": "https://raw.githubusercontent.com/ionq-publications/PriorTiltDecoder/8eefd37d694b5942fe60ec6d5c82ce97f3d2a450/StimCircuit/BB%5B%5B144%2C12%2C12%5D%5D%2Cmemory_Z%2Cerror_rate%3D0.004%2Csyndrome_rounds%3D12.stim"
+          },
+          "metadata": {
+            "paper_num_merged_mechanisms": 8784,
+            "structure": {
+              "num_detectors": 936,
+              "num_observables": 12,
+              "num_qubits": 288
+            }
+          },
+          "parameters": {
+            "memory_basis": "Z",
+            "p": 0.004,
+            "rounds": 12
+          },
+          "redistribution": "remote_only",
+          "sha256": "44b7238c21acafea1473d254685a6fd9e1689e79c37c41732fa890f282fcf25a",
+          "size_bytes": 219613,
+          "source_blob_sha1": "19090a01fad80bea36bfc86afe5ec9cbc172935c"
+        },
+        {
+          "format": "stim",
+          "id": "bb144/p0p005/memory_x",
+          "license": "CC-BY-NC-SA-4.0",
+          "locator": {
+            "upstream_path": "StimCircuit/BB[[144,12,12]],memory_X,error_rate=0.005,syndrome_rounds=12.stim",
+            "url": "https://raw.githubusercontent.com/ionq-publications/PriorTiltDecoder/8eefd37d694b5942fe60ec6d5c82ce97f3d2a450/StimCircuit/BB%5B%5B144%2C12%2C12%5D%5D%2Cmemory_X%2Cerror_rate%3D0.005%2Csyndrome_rounds%3D12.stim"
+          },
+          "metadata": {
+            "paper_num_merged_mechanisms": 8784,
+            "structure": {
+              "num_detectors": 936,
+              "num_observables": 12,
+              "num_qubits": 288
+            }
+          },
+          "parameters": {
+            "memory_basis": "X",
+            "p": 0.005,
+            "rounds": 12
+          },
+          "redistribution": "remote_only",
+          "sha256": "13999915168d2aabf9f11d68ce5a52badacb5bb5104fc0464db479c2f3f6a1c0",
+          "size_bytes": 219987,
+          "source_blob_sha1": "6189e05d504ad973c2be41d06757ff81467ade13"
+        },
+        {
+          "format": "stim",
+          "id": "bb144/p0p005/memory_z",
+          "license": "CC-BY-NC-SA-4.0",
+          "locator": {
+            "upstream_path": "StimCircuit/BB[[144,12,12]],memory_Z,error_rate=0.005,syndrome_rounds=12.stim",
+            "url": "https://raw.githubusercontent.com/ionq-publications/PriorTiltDecoder/8eefd37d694b5942fe60ec6d5c82ce97f3d2a450/StimCircuit/BB%5B%5B144%2C12%2C12%5D%5D%2Cmemory_Z%2Cerror_rate%3D0.005%2Csyndrome_rounds%3D12.stim"
+          },
+          "metadata": {
+            "paper_num_merged_mechanisms": 8784,
+            "structure": {
+              "num_detectors": 936,
+              "num_observables": 12,
+              "num_qubits": 288
+            }
+          },
+          "parameters": {
+            "memory_basis": "Z",
+            "p": 0.005,
+            "rounds": 12
+          },
+          "redistribution": "remote_only",
+          "sha256": "75232092c811cbcdd553d257eecb093fbbd8d40f544ac4d09d4161134b5db4a2",
+          "size_bytes": 219613,
+          "source_blob_sha1": "c2bcf6598f0d37639280e60d7639c67c0a269b1f"
+        }
+      ],
+      "code": {
+        "construction_id": "priortilt-paper-bb144",
+        "d": 12,
+        "k": 12,
+        "n": 144
+      },
+      "description": "Published, already noisy single-basis detector circuits for the main PriorTilt figure.",
+      "experiment": {
+        "boundary_protocol": "Published memory-basis preparation, extraction and data readout.",
+        "detector_stream": "complete delivered single-basis stream",
+        "kind": "memory",
+        "round_unit": "syndrome_extraction_cycle"
+      },
+      "extraction": "bravyi-bb-uniform-memory",
+      "family": "bb",
+      "id": "bb/priortilt-paper/bb144",
+      "kind": "artifact",
+      "noise": {
+        "definition": "Bravyi et al. uniform circuit-level noise as embedded by the PriorTilt authors.",
+        "id": "bravyi-bb-uniform-memory",
+        "level": "circuit",
+        "p_definition": "CNOT error-rate parameter p_CNOT in the author source"
+      },
+      "paper_protocol_status": "published_circuit",
+      "parameter_schema": {
+        "additionalProperties": false,
+        "oneOf": [
+          {
+            "properties": {
+              "memory_basis": {
+                "const": "X"
+              },
+              "p": {
+                "const": 0.001
+              },
+              "rounds": {
+                "const": 12
+              }
+            }
+          },
+          {
+            "properties": {
+              "memory_basis": {
+                "const": "Z"
+              },
+              "p": {
+                "const": 0.001
+              },
+              "rounds": {
+                "const": 12
+              }
+            }
+          },
+          {
+            "properties": {
+              "memory_basis": {
+                "const": "X"
+              },
+              "p": {
+                "const": 0.002
+              },
+              "rounds": {
+                "const": 12
+              }
+            }
+          },
+          {
+            "properties": {
+              "memory_basis": {
+                "const": "Z"
+              },
+              "p": {
+                "const": 0.002
+              },
+              "rounds": {
+                "const": 12
+              }
+            }
+          },
+          {
+            "properties": {
+              "memory_basis": {
+                "const": "X"
+              },
+              "p": {
+                "const": 0.003
+              },
+              "rounds": {
+                "const": 12
+              }
+            }
+          },
+          {
+            "properties": {
+              "memory_basis": {
+                "const": "Z"
+              },
+              "p": {
+                "const": 0.003
+              },
+              "rounds": {
+                "const": 12
+              }
+            }
+          },
+          {
+            "properties": {
+              "memory_basis": {
+                "const": "X"
+              },
+              "p": {
+                "const": 0.004
+              },
+              "rounds": {
+                "const": 12
+              }
+            }
+          },
+          {
+            "properties": {
+              "memory_basis": {
+                "const": "Z"
+              },
+              "p": {
+                "const": 0.004
+              },
+              "rounds": {
+                "const": 12
+              }
+            }
+          },
+          {
+            "properties": {
+              "memory_basis": {
+                "const": "X"
+              },
+              "p": {
+                "const": 0.005
+              },
+              "rounds": {
+                "const": 12
+              }
+            }
+          },
+          {
+            "properties": {
+              "memory_basis": {
+                "const": "Z"
+              },
+              "p": {
+                "const": 0.005
+              },
+              "rounds": {
+                "const": 12
+              }
+            }
+          }
+        ],
+        "properties": {
+          "memory_basis": {
+            "enum": [
+              "X",
+              "Z"
+            ],
+            "type": "string"
+          },
+          "p": {
+            "enum": [
+              0.001,
+              0.002,
+              0.003,
+              0.004,
+              0.005
+            ],
+            "type": "number"
+          },
+          "rounds": {
+            "const": 12,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "memory_basis",
+          "rounds",
+          "p"
+        ],
+        "type": "object"
+      },
+      "references": [
+        {
+          "id": "ye-delfosse-priortilt-v1",
+          "relation": "benchmark_protocol",
+          "title": "PriorTilt: Decoding quantum LDPC codes with sparse perturbations of belief propagation priors",
+          "url": "https://arxiv.org/abs/2611.13373v1"
+        },
+        {
+          "id": "priortilt-stim-manifest",
+          "relation": "fixed_artifact_inventory",
+          "title": "PriorTilt author circuit manifest",
+          "url": "https://github.com/ionq-publications/PriorTiltDecoder/blob/8eefd37d694b5942fe60ec6d5c82ce97f3d2a450/StimCircuit/manifest.json"
+        },
+        {
+          "id": "bravyi-et-al-bb-memory",
+          "relation": "circuit_protocol_and_noise",
+          "url": "https://arxiv.org/abs/2308.07915"
+        }
+      ],
+      "revision": "1",
+      "source_id": "ionq-priortilt-paper",
+      "title": "PriorTilt paper BB144 standard X/Z memory circuits",
+      "transformations": [],
+      "validation_profile": "strict_raw_dem"
+    },
+    {
+      "artifacts": [
+        {
+          "format": "stim",
+          "id": "bb70/p0p0005/memory_x",
+          "license": "CC-BY-NC-SA-4.0",
+          "locator": {
+            "upstream_path": "StimCircuit/BB[[70,6,9]],memory_X,error_rate=0.0005,syndrome_rounds=9.stim",
+            "url": "https://raw.githubusercontent.com/ionq-publications/PriorTiltDecoder/8eefd37d694b5942fe60ec6d5c82ce97f3d2a450/StimCircuit/BB%5B%5B70%2C6%2C9%5D%5D%2Cmemory_X%2Cerror_rate%3D0.0005%2Csyndrome_rounds%3D9.stim"
+          },
+          "metadata": {
+            "paper_num_merged_mechanisms": 3850,
+            "structure": {
+              "num_detectors": 350,
+              "num_observables": 6,
+              "num_qubits": 140
+            }
+          },
+          "parameters": {
+            "memory_basis": "X",
+            "p": 0.0005,
+            "rounds": 9
+          },
+          "redistribution": "remote_only",
+          "sha256": "865d8a469ccbeaa00a1203b5006f029a9ff0c61facd86379b023d29eb038e6e1",
+          "size_bytes": 238033,
+          "source_blob_sha1": "d4a29cac804e13301111db9a51f57e22db9683cf"
+        },
+        {
+          "format": "stim",
+          "id": "bb70/p0p0005/memory_z",
+          "license": "CC-BY-NC-SA-4.0",
+          "locator": {
+            "upstream_path": "StimCircuit/BB[[70,6,9]],memory_Z,error_rate=0.0005,syndrome_rounds=9.stim",
+            "url": "https://raw.githubusercontent.com/ionq-publications/PriorTiltDecoder/8eefd37d694b5942fe60ec6d5c82ce97f3d2a450/StimCircuit/BB%5B%5B70%2C6%2C9%5D%5D%2Cmemory_Z%2Cerror_rate%3D0.0005%2Csyndrome_rounds%3D9.stim"
+          },
+          "metadata": {
+            "paper_num_merged_mechanisms": 3850,
+            "structure": {
+              "num_detectors": 350,
+              "num_observables": 6,
+              "num_qubits": 140
+            }
+          },
+          "parameters": {
+            "memory_basis": "Z",
+            "p": 0.0005,
+            "rounds": 9
+          },
+          "redistribution": "remote_only",
+          "sha256": "cbb00aedcf40900edbbdcd0244f557960ff907426b51ba5e43e86b7b2ad8af1b",
+          "size_bytes": 238460,
+          "source_blob_sha1": "9850d627d4fb93e2ebebe7b79bb40b2899fafc44"
+        },
+        {
+          "format": "stim",
+          "id": "bb70/p0p0008/memory_x",
+          "license": "CC-BY-NC-SA-4.0",
+          "locator": {
+            "upstream_path": "StimCircuit/BB[[70,6,9]],memory_X,error_rate=0.0008,syndrome_rounds=9.stim",
+            "url": "https://raw.githubusercontent.com/ionq-publications/PriorTiltDecoder/8eefd37d694b5942fe60ec6d5c82ce97f3d2a450/StimCircuit/BB%5B%5B70%2C6%2C9%5D%5D%2Cmemory_X%2Cerror_rate%3D0.0008%2Csyndrome_rounds%3D9.stim"
+          },
+          "metadata": {
+            "paper_num_merged_mechanisms": 3850,
+            "structure": {
+              "num_detectors": 350,
+              "num_observables": 6,
+              "num_qubits": 140
+            }
+          },
+          "parameters": {
+            "memory_basis": "X",
+            "p": 0.0008,
+            "rounds": 9
+          },
+          "redistribution": "remote_only",
+          "sha256": "35d34ee8514ce186128d81c581603a73e1b5cd808d0ed8d743e547dd8676c72a",
+          "size_bytes": 237772,
+          "source_blob_sha1": "5fb30b6ae531d6f963fbb36f3dd53b1cc72e4ce0"
+        },
+        {
+          "format": "stim",
+          "id": "bb70/p0p0008/memory_z",
+          "license": "CC-BY-NC-SA-4.0",
+          "locator": {
+            "upstream_path": "StimCircuit/BB[[70,6,9]],memory_Z,error_rate=0.0008,syndrome_rounds=9.stim",
+            "url": "https://raw.githubusercontent.com/ionq-publications/PriorTiltDecoder/8eefd37d694b5942fe60ec6d5c82ce97f3d2a450/StimCircuit/BB%5B%5B70%2C6%2C9%5D%5D%2Cmemory_Z%2Cerror_rate%3D0.0008%2Csyndrome_rounds%3D9.stim"
+          },
+          "metadata": {
+            "paper_num_merged_mechanisms": 3850,
+            "structure": {
+              "num_detectors": 350,
+              "num_observables": 6,
+              "num_qubits": 140
+            }
+          },
+          "parameters": {
+            "memory_basis": "Z",
+            "p": 0.0008,
+            "rounds": 9
+          },
+          "redistribution": "remote_only",
+          "sha256": "b142b166894a72bb4eba879d94756f8132211fbf55b43cc6aabd04d0136956af",
+          "size_bytes": 238199,
+          "source_blob_sha1": "ee36d9fa612f3d6c4aea7c466bfea74a813d3bd1"
+        },
+        {
+          "format": "stim",
+          "id": "bb70/p0p001/memory_x",
+          "license": "CC-BY-NC-SA-4.0",
+          "locator": {
+            "upstream_path": "StimCircuit/BB[[70,6,9]],memory_X,error_rate=0.001,syndrome_rounds=9.stim",
+            "url": "https://raw.githubusercontent.com/ionq-publications/PriorTiltDecoder/8eefd37d694b5942fe60ec6d5c82ce97f3d2a450/StimCircuit/BB%5B%5B70%2C6%2C9%5D%5D%2Cmemory_X%2Cerror_rate%3D0.001%2Csyndrome_rounds%3D9.stim"
+          },
+          "metadata": {
+            "paper_num_merged_mechanisms": 3850,
+            "structure": {
+              "num_detectors": 350,
+              "num_observables": 6,
+              "num_qubits": 140
+            }
+          },
+          "parameters": {
+            "memory_basis": "X",
+            "p": 0.001,
+            "rounds": 9
+          },
+          "redistribution": "remote_only",
+          "sha256": "7aea1c7bbfc0c486741c16430b16be0a7b764f049e1f15ddd9288854d5b1a410",
+          "size_bytes": 234225,
+          "source_blob_sha1": "b64e974a72dfa70ce3b72c600d63847ff3b8d798"
+        },
+        {
+          "format": "stim",
+          "id": "bb70/p0p001/memory_z",
+          "license": "CC-BY-NC-SA-4.0",
+          "locator": {
+            "upstream_path": "StimCircuit/BB[[70,6,9]],memory_Z,error_rate=0.001,syndrome_rounds=9.stim",
+            "url": "https://raw.githubusercontent.com/ionq-publications/PriorTiltDecoder/8eefd37d694b5942fe60ec6d5c82ce97f3d2a450/StimCircuit/BB%5B%5B70%2C6%2C9%5D%5D%2Cmemory_Z%2Cerror_rate%3D0.001%2Csyndrome_rounds%3D9.stim"
+          },
+          "metadata": {
+            "paper_num_merged_mechanisms": 3850,
+            "structure": {
+              "num_detectors": 350,
+              "num_observables": 6,
+              "num_qubits": 140
+            }
+          },
+          "parameters": {
+            "memory_basis": "Z",
+            "p": 0.001,
+            "rounds": 9
+          },
+          "redistribution": "remote_only",
+          "sha256": "50ba7ce52235c967408e8bbad77872e680c6966e858b675bc44ee1f9dbfd09fb",
+          "size_bytes": 234652,
+          "source_blob_sha1": "0adda3b3575c235ea4686044e8ba11f8161ed614"
+        },
+        {
+          "format": "stim",
+          "id": "bb70/p0p002/memory_x",
+          "license": "CC-BY-NC-SA-4.0",
+          "locator": {
+            "upstream_path": "StimCircuit/BB[[70,6,9]],memory_X,error_rate=0.002,syndrome_rounds=9.stim",
+            "url": "https://raw.githubusercontent.com/ionq-publications/PriorTiltDecoder/8eefd37d694b5942fe60ec6d5c82ce97f3d2a450/StimCircuit/BB%5B%5B70%2C6%2C9%5D%5D%2Cmemory_X%2Cerror_rate%3D0.002%2Csyndrome_rounds%3D9.stim"
+          },
+          "metadata": {
+            "paper_num_merged_mechanisms": 3850,
+            "structure": {
+              "num_detectors": 350,
+              "num_observables": 6,
+              "num_qubits": 140
+            }
+          },
+          "parameters": {
+            "memory_basis": "X",
+            "p": 0.002,
+            "rounds": 9
+          },
+          "redistribution": "remote_only",
+          "sha256": "91477d89e97165eb414852315a52e521623680f60ee1e7e48adb33d9c15848c2",
+          "size_bytes": 234072,
+          "source_blob_sha1": "74f07deb0af88919cfeb3186826ff22ae374df02"
+        },
+        {
+          "format": "stim",
+          "id": "bb70/p0p002/memory_z",
+          "license": "CC-BY-NC-SA-4.0",
+          "locator": {
+            "upstream_path": "StimCircuit/BB[[70,6,9]],memory_Z,error_rate=0.002,syndrome_rounds=9.stim",
+            "url": "https://raw.githubusercontent.com/ionq-publications/PriorTiltDecoder/8eefd37d694b5942fe60ec6d5c82ce97f3d2a450/StimCircuit/BB%5B%5B70%2C6%2C9%5D%5D%2Cmemory_Z%2Cerror_rate%3D0.002%2Csyndrome_rounds%3D9.stim"
+          },
+          "metadata": {
+            "paper_num_merged_mechanisms": 3850,
+            "structure": {
+              "num_detectors": 350,
+              "num_observables": 6,
+              "num_qubits": 140
+            }
+          },
+          "parameters": {
+            "memory_basis": "Z",
+            "p": 0.002,
+            "rounds": 9
+          },
+          "redistribution": "remote_only",
+          "sha256": "49c0ffa4af47fa728701e542e866a8f766c44834ac101126defe86ed0f58ae03",
+          "size_bytes": 234499,
+          "source_blob_sha1": "238b226c21f8ed75bbc88e052b34a2c247b1c4d8"
+        }
+      ],
+      "code": {
+        "construction_id": "priortilt-paper-bb70",
+        "d": 9,
+        "k": 6,
+        "n": 70
+      },
+      "description": "Published, already noisy single-basis detector circuits for the main PriorTilt figure.",
+      "experiment": {
+        "boundary_protocol": "Published memory-basis preparation, extraction and data readout.",
+        "detector_stream": "complete delivered single-basis stream",
+        "kind": "memory",
+        "round_unit": "syndrome_extraction_cycle"
+      },
+      "extraction": "tripier-moving-qubit-memory",
+      "family": "bb",
+      "id": "bb/priortilt-paper/bb70",
+      "kind": "artifact",
+      "noise": {
+        "definition": "Tripier et al. moving-qubit circuit-level noise with qubit loss and leakage omitted.",
+        "id": "tripier-moving-qubit-memory",
+        "level": "circuit",
+        "p_definition": "CNOT error-rate parameter p_CNOT in the author source"
+      },
+      "paper_protocol_status": "published_circuit",
+      "parameter_schema": {
+        "additionalProperties": false,
+        "oneOf": [
+          {
+            "properties": {
+              "memory_basis": {
+                "const": "X"
+              },
+              "p": {
+                "const": 0.0005
+              },
+              "rounds": {
+                "const": 9
+              }
+            }
+          },
+          {
+            "properties": {
+              "memory_basis": {
+                "const": "Z"
+              },
+              "p": {
+                "const": 0.0005
+              },
+              "rounds": {
+                "const": 9
+              }
+            }
+          },
+          {
+            "properties": {
+              "memory_basis": {
+                "const": "X"
+              },
+              "p": {
+                "const": 0.0008
+              },
+              "rounds": {
+                "const": 9
+              }
+            }
+          },
+          {
+            "properties": {
+              "memory_basis": {
+                "const": "Z"
+              },
+              "p": {
+                "const": 0.0008
+              },
+              "rounds": {
+                "const": 9
+              }
+            }
+          },
+          {
+            "properties": {
+              "memory_basis": {
+                "const": "X"
+              },
+              "p": {
+                "const": 0.001
+              },
+              "rounds": {
+                "const": 9
+              }
+            }
+          },
+          {
+            "properties": {
+              "memory_basis": {
+                "const": "Z"
+              },
+              "p": {
+                "const": 0.001
+              },
+              "rounds": {
+                "const": 9
+              }
+            }
+          },
+          {
+            "properties": {
+              "memory_basis": {
+                "const": "X"
+              },
+              "p": {
+                "const": 0.002
+              },
+              "rounds": {
+                "const": 9
+              }
+            }
+          },
+          {
+            "properties": {
+              "memory_basis": {
+                "const": "Z"
+              },
+              "p": {
+                "const": 0.002
+              },
+              "rounds": {
+                "const": 9
+              }
+            }
+          }
+        ],
+        "properties": {
+          "memory_basis": {
+            "enum": [
+              "X",
+              "Z"
+            ],
+            "type": "string"
+          },
+          "p": {
+            "enum": [
+              0.0005,
+              0.0008,
+              0.001,
+              0.002
+            ],
+            "type": "number"
+          },
+          "rounds": {
+            "const": 9,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "memory_basis",
+          "rounds",
+          "p"
+        ],
+        "type": "object"
+      },
+      "references": [
+        {
+          "id": "ye-delfosse-priortilt-v1",
+          "relation": "benchmark_protocol",
+          "title": "PriorTilt: Decoding quantum LDPC codes with sparse perturbations of belief propagation priors",
+          "url": "https://arxiv.org/abs/2611.13373v1"
+        },
+        {
+          "id": "priortilt-stim-manifest",
+          "relation": "fixed_artifact_inventory",
+          "title": "PriorTilt author circuit manifest",
+          "url": "https://github.com/ionq-publications/PriorTiltDecoder/blob/8eefd37d694b5942fe60ec6d5c82ce97f3d2a450/StimCircuit/manifest.json"
+        },
+        {
+          "id": "tripier-et-al-walking-cat",
+          "relation": "circuit_protocol_and_noise",
+          "url": "https://arxiv.org/abs/2604.19481"
+        }
+      ],
+      "revision": "1",
+      "source_id": "ionq-priortilt-paper",
+      "title": "PriorTilt paper BB70 standard X/Z memory circuits",
+      "transformations": [],
+      "validation_profile": "strict_raw_dem"
+    },
+    {
+      "artifacts": [
+        {
+          "format": "stim",
+          "id": "gb102/p0p0005/memory_x",
+          "license": "CC-BY-NC-SA-4.0",
+          "locator": {
+            "upstream_path": "StimCircuit/GB[[102,22,9]],memory_X,error_rate=0.0005,syndrome_rounds=9.stim",
+            "url": "https://raw.githubusercontent.com/ionq-publications/PriorTiltDecoder/8eefd37d694b5942fe60ec6d5c82ce97f3d2a450/StimCircuit/GB%5B%5B102%2C22%2C9%5D%5D%2Cmemory_X%2Cerror_rate%3D0.0005%2Csyndrome_rounds%3D9.stim"
+          },
+          "metadata": {
+            "paper_num_merged_mechanisms": 6528,
+            "structure": {
+              "num_detectors": 510,
+              "num_observables": 22,
+              "num_qubits": 204
+            }
+          },
+          "parameters": {
+            "memory_basis": "X",
+            "p": 0.0005,
+            "rounds": 9
+          },
+          "redistribution": "remote_only",
+          "sha256": "63eedcb05cca47498a72330903e7eaad1f20e5e7c1271606fb3128e54de67ab7",
+          "size_bytes": 396465,
+          "source_blob_sha1": "dee705e34a607fa4ca66b9c5211daab4ff3ec0a2"
+        },
+        {
+          "format": "stim",
+          "id": "gb102/p0p0005/memory_z",
+          "license": "CC-BY-NC-SA-4.0",
+          "locator": {
+            "upstream_path": "StimCircuit/GB[[102,22,9]],memory_Z,error_rate=0.0005,syndrome_rounds=9.stim",
+            "url": "https://raw.githubusercontent.com/ionq-publications/PriorTiltDecoder/8eefd37d694b5942fe60ec6d5c82ce97f3d2a450/StimCircuit/GB%5B%5B102%2C22%2C9%5D%5D%2Cmemory_Z%2Cerror_rate%3D0.0005%2Csyndrome_rounds%3D9.stim"
+          },
+          "metadata": {
+            "paper_num_merged_mechanisms": 6528,
+            "structure": {
+              "num_detectors": 510,
+              "num_observables": 22,
+              "num_qubits": 204
+            }
+          },
+          "parameters": {
+            "memory_basis": "Z",
+            "p": 0.0005,
+            "rounds": 9
+          },
+          "redistribution": "remote_only",
+          "sha256": "20100c19311b35f520415f4da36d0f67e14ee0d9b3615519ec38740b0f16dc03",
+          "size_bytes": 396346,
+          "source_blob_sha1": "c5bb7197c3fdbacadf7069db636f6915456acc5d"
+        },
+        {
+          "format": "stim",
+          "id": "gb102/p0p0008/memory_x",
+          "license": "CC-BY-NC-SA-4.0",
+          "locator": {
+            "upstream_path": "StimCircuit/GB[[102,22,9]],memory_X,error_rate=0.0008,syndrome_rounds=9.stim",
+            "url": "https://raw.githubusercontent.com/ionq-publications/PriorTiltDecoder/8eefd37d694b5942fe60ec6d5c82ce97f3d2a450/StimCircuit/GB%5B%5B102%2C22%2C9%5D%5D%2Cmemory_X%2Cerror_rate%3D0.0008%2Csyndrome_rounds%3D9.stim"
+          },
+          "metadata": {
+            "paper_num_merged_mechanisms": 6528,
+            "structure": {
+              "num_detectors": 510,
+              "num_observables": 22,
+              "num_qubits": 204
+            }
+          },
+          "parameters": {
+            "memory_basis": "X",
+            "p": 0.0008,
+            "rounds": 9
+          },
+          "redistribution": "remote_only",
+          "sha256": "4641648c9a500507f190b5a82f0c29db505eeec998fcaef05154c37000741686",
+          "size_bytes": 396375,
+          "source_blob_sha1": "71b2445e8963462cf8569565e6f43df15c661f7a"
+        },
+        {
+          "format": "stim",
+          "id": "gb102/p0p0008/memory_z",
+          "license": "CC-BY-NC-SA-4.0",
+          "locator": {
+            "upstream_path": "StimCircuit/GB[[102,22,9]],memory_Z,error_rate=0.0008,syndrome_rounds=9.stim",
+            "url": "https://raw.githubusercontent.com/ionq-publications/PriorTiltDecoder/8eefd37d694b5942fe60ec6d5c82ce97f3d2a450/StimCircuit/GB%5B%5B102%2C22%2C9%5D%5D%2Cmemory_Z%2Cerror_rate%3D0.0008%2Csyndrome_rounds%3D9.stim"
+          },
+          "metadata": {
+            "paper_num_merged_mechanisms": 6528,
+            "structure": {
+              "num_detectors": 510,
+              "num_observables": 22,
+              "num_qubits": 204
+            }
+          },
+          "parameters": {
+            "memory_basis": "Z",
+            "p": 0.0008,
+            "rounds": 9
+          },
+          "redistribution": "remote_only",
+          "sha256": "704b9696888ff833a56198dd972654e28f15256f94d048f4dad096bc4d329b79",
+          "size_bytes": 396256,
+          "source_blob_sha1": "41afae07faebaecf6f79b3a1a7d6610b59260e44"
+        },
+        {
+          "format": "stim",
+          "id": "gb102/p0p001/memory_x",
+          "license": "CC-BY-NC-SA-4.0",
+          "locator": {
+            "upstream_path": "StimCircuit/GB[[102,22,9]],memory_X,error_rate=0.001,syndrome_rounds=9.stim",
+            "url": "https://raw.githubusercontent.com/ionq-publications/PriorTiltDecoder/8eefd37d694b5942fe60ec6d5c82ce97f3d2a450/StimCircuit/GB%5B%5B102%2C22%2C9%5D%5D%2Cmemory_X%2Cerror_rate%3D0.001%2Csyndrome_rounds%3D9.stim"
+          },
+          "metadata": {
+            "paper_num_merged_mechanisms": 6528,
+            "structure": {
+              "num_detectors": 510,
+              "num_observables": 22,
+              "num_qubits": 204
+            }
+          },
+          "parameters": {
+            "memory_basis": "X",
+            "p": 0.001,
+            "rounds": 9
+          },
+          "redistribution": "remote_only",
+          "sha256": "87be92b61f1f6fc989739a6a885a4d61643c5c100e07f7fe162fcb131653a4bf",
+          "size_bytes": 390061,
+          "source_blob_sha1": "893c8b8e2bbd9e32355dee326360cbd8db143475"
+        },
+        {
+          "format": "stim",
+          "id": "gb102/p0p001/memory_z",
+          "license": "CC-BY-NC-SA-4.0",
+          "locator": {
+            "upstream_path": "StimCircuit/GB[[102,22,9]],memory_Z,error_rate=0.001,syndrome_rounds=9.stim",
+            "url": "https://raw.githubusercontent.com/ionq-publications/PriorTiltDecoder/8eefd37d694b5942fe60ec6d5c82ce97f3d2a450/StimCircuit/GB%5B%5B102%2C22%2C9%5D%5D%2Cmemory_Z%2Cerror_rate%3D0.001%2Csyndrome_rounds%3D9.stim"
+          },
+          "metadata": {
+            "paper_num_merged_mechanisms": 6528,
+            "structure": {
+              "num_detectors": 510,
+              "num_observables": 22,
+              "num_qubits": 204
+            }
+          },
+          "parameters": {
+            "memory_basis": "Z",
+            "p": 0.001,
+            "rounds": 9
+          },
+          "redistribution": "remote_only",
+          "sha256": "37b77027dbcdbe66df2e616d4d44c16a7cfad81fff5c13988185df4b76b5b645",
+          "size_bytes": 389942,
+          "source_blob_sha1": "226c6c18e711bb9312cf941b80c9ea03351ee5f7"
+        },
+        {
+          "format": "stim",
+          "id": "gb102/p0p002/memory_x",
+          "license": "CC-BY-NC-SA-4.0",
+          "locator": {
+            "upstream_path": "StimCircuit/GB[[102,22,9]],memory_X,error_rate=0.002,syndrome_rounds=9.stim",
+            "url": "https://raw.githubusercontent.com/ionq-publications/PriorTiltDecoder/8eefd37d694b5942fe60ec6d5c82ce97f3d2a450/StimCircuit/GB%5B%5B102%2C22%2C9%5D%5D%2Cmemory_X%2Cerror_rate%3D0.002%2Csyndrome_rounds%3D9.stim"
+          },
+          "metadata": {
+            "paper_num_merged_mechanisms": 6528,
+            "structure": {
+              "num_detectors": 510,
+              "num_observables": 22,
+              "num_qubits": 204
+            }
+          },
+          "parameters": {
+            "memory_basis": "X",
+            "p": 0.002,
+            "rounds": 9
+          },
+          "redistribution": "remote_only",
+          "sha256": "82d26daee2057c026eddac0e49308c77b11b75fc0d9399554dd0fcdd287a58a9",
+          "size_bytes": 389899,
+          "source_blob_sha1": "c3ad1cf61965adff8218013031f33ca2cd0a5306"
+        },
+        {
+          "format": "stim",
+          "id": "gb102/p0p002/memory_z",
+          "license": "CC-BY-NC-SA-4.0",
+          "locator": {
+            "upstream_path": "StimCircuit/GB[[102,22,9]],memory_Z,error_rate=0.002,syndrome_rounds=9.stim",
+            "url": "https://raw.githubusercontent.com/ionq-publications/PriorTiltDecoder/8eefd37d694b5942fe60ec6d5c82ce97f3d2a450/StimCircuit/GB%5B%5B102%2C22%2C9%5D%5D%2Cmemory_Z%2Cerror_rate%3D0.002%2Csyndrome_rounds%3D9.stim"
+          },
+          "metadata": {
+            "paper_num_merged_mechanisms": 6528,
+            "structure": {
+              "num_detectors": 510,
+              "num_observables": 22,
+              "num_qubits": 204
+            }
+          },
+          "parameters": {
+            "memory_basis": "Z",
+            "p": 0.002,
+            "rounds": 9
+          },
+          "redistribution": "remote_only",
+          "sha256": "beb3523a3338a2425f8a5c9c58c03abbf44f63c4dade8a5058a240d4b5d5a953",
+          "size_bytes": 389780,
+          "source_blob_sha1": "159dfaad6c699e280323e4528cf3c53fa914b14d"
+        }
+      ],
+      "code": {
+        "construction_id": "priortilt-paper-gb102",
+        "d": 9,
+        "k": 22,
+        "n": 102
+      },
+      "description": "Published, already noisy single-basis detector circuits for the main PriorTilt figure.",
+      "experiment": {
+        "boundary_protocol": "Published memory-basis preparation, extraction and data readout.",
+        "detector_stream": "complete delivered single-basis stream",
+        "kind": "memory",
+        "round_unit": "syndrome_extraction_cycle"
+      },
+      "extraction": "tripier-moving-qubit-memory",
+      "family": "generalized_bicycle",
+      "id": "gb/priortilt-paper/gb102",
+      "kind": "artifact",
+      "noise": {
+        "definition": "Tripier et al. moving-qubit circuit-level noise with qubit loss and leakage omitted.",
+        "id": "tripier-moving-qubit-memory",
+        "level": "circuit",
+        "p_definition": "CNOT error-rate parameter p_CNOT in the author source"
+      },
+      "paper_protocol_status": "published_circuit",
+      "parameter_schema": {
+        "additionalProperties": false,
+        "oneOf": [
+          {
+            "properties": {
+              "memory_basis": {
+                "const": "X"
+              },
+              "p": {
+                "const": 0.0005
+              },
+              "rounds": {
+                "const": 9
+              }
+            }
+          },
+          {
+            "properties": {
+              "memory_basis": {
+                "const": "Z"
+              },
+              "p": {
+                "const": 0.0005
+              },
+              "rounds": {
+                "const": 9
+              }
+            }
+          },
+          {
+            "properties": {
+              "memory_basis": {
+                "const": "X"
+              },
+              "p": {
+                "const": 0.0008
+              },
+              "rounds": {
+                "const": 9
+              }
+            }
+          },
+          {
+            "properties": {
+              "memory_basis": {
+                "const": "Z"
+              },
+              "p": {
+                "const": 0.0008
+              },
+              "rounds": {
+                "const": 9
+              }
+            }
+          },
+          {
+            "properties": {
+              "memory_basis": {
+                "const": "X"
+              },
+              "p": {
+                "const": 0.001
+              },
+              "rounds": {
+                "const": 9
+              }
+            }
+          },
+          {
+            "properties": {
+              "memory_basis": {
+                "const": "Z"
+              },
+              "p": {
+                "const": 0.001
+              },
+              "rounds": {
+                "const": 9
+              }
+            }
+          },
+          {
+            "properties": {
+              "memory_basis": {
+                "const": "X"
+              },
+              "p": {
+                "const": 0.002
+              },
+              "rounds": {
+                "const": 9
+              }
+            }
+          },
+          {
+            "properties": {
+              "memory_basis": {
+                "const": "Z"
+              },
+              "p": {
+                "const": 0.002
+              },
+              "rounds": {
+                "const": 9
+              }
+            }
+          }
+        ],
+        "properties": {
+          "memory_basis": {
+            "enum": [
+              "X",
+              "Z"
+            ],
+            "type": "string"
+          },
+          "p": {
+            "enum": [
+              0.0005,
+              0.0008,
+              0.001,
+              0.002
+            ],
+            "type": "number"
+          },
+          "rounds": {
+            "const": 9,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "memory_basis",
+          "rounds",
+          "p"
+        ],
+        "type": "object"
+      },
+      "references": [
+        {
+          "id": "ye-delfosse-priortilt-v1",
+          "relation": "benchmark_protocol",
+          "title": "PriorTilt: Decoding quantum LDPC codes with sparse perturbations of belief propagation priors",
+          "url": "https://arxiv.org/abs/2611.13373v1"
+        },
+        {
+          "id": "priortilt-stim-manifest",
+          "relation": "fixed_artifact_inventory",
+          "title": "PriorTilt author circuit manifest",
+          "url": "https://github.com/ionq-publications/PriorTiltDecoder/blob/8eefd37d694b5942fe60ec6d5c82ce97f3d2a450/StimCircuit/manifest.json"
+        },
+        {
+          "id": "tripier-et-al-walking-cat",
+          "relation": "circuit_protocol_and_noise",
+          "url": "https://arxiv.org/abs/2604.19481"
+        }
+      ],
+      "revision": "1",
+      "source_id": "ionq-priortilt-paper",
+      "title": "PriorTilt paper GB102 standard X/Z memory circuits",
+      "transformations": [],
+      "validation_profile": "strict_raw_dem"
+    }
+  ],
+  "release_version": "0.0.1",
+  "schema_version": "0.2.0",
+  "snapshot_id": "mero-priortilt-paper-xz-v1",
+  "sources": [
+    {
+      "entrypoints": [
+        "StimCircuit/manifest.json",
+        "priortilt/dem.py"
+      ],
+      "extensions": {
+        "manifest_sha256": "9ce7a3c5ed57a8d41b7273705d7d25757bc03d72243cb49ae4815d9dea059647"
+      },
+      "id": "ionq-priortilt-paper",
+      "license": "CC-BY-NC-SA-4.0",
+      "license_file": "https://github.com/ionq-publications/PriorTiltDecoder/blob/8eefd37d694b5942fe60ec6d5c82ce97f3d2a450/LICENSE",
+      "name": "Min Ye and Nicolas Delfosse, IonQ PriorTiltDecoder",
+      "provenance_notes": "Copyright (c) 2026 IonQ, Inc. Original published circuit bytes at the pinned revision.",
+      "references": [
+        {
+          "id": "ye-delfosse-priortilt-v1",
+          "relation": "benchmark_protocol",
+          "title": "PriorTilt: Decoding quantum LDPC codes with sparse perturbations of belief propagation priors",
+          "url": "https://arxiv.org/abs/2611.13373v1"
+        },
+        {
+          "id": "priortilt-stim-manifest",
+          "relation": "fixed_artifact_inventory",
+          "title": "PriorTilt author circuit manifest",
+          "url": "https://github.com/ionq-publications/PriorTiltDecoder/blob/8eefd37d694b5942fe60ec6d5c82ce97f3d2a450/StimCircuit/manifest.json"
+        }
+      ],
+      "revision": "8eefd37d694b5942fe60ec6d5c82ce97f3d2a450",
+      "revision_kind": "git_commit",
+      "url": "https://github.com/ionq-publications/PriorTiltDecoder"
+    }
+  ]
+}
