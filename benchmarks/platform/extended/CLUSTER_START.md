@@ -24,7 +24,7 @@ sha256sum --check qec-platform-extended-pbs.tar.gz.sha256 &&
 
 The bundle requires Linux x86_64 with the ABI, C library, C++ runtime and CPU features in its release and build receipts. The wheelhouse supplies the selected decoder and framework wheels. Set `QEC_BOOTSTRAP_PYTHON` to an absolute path to compatible CPython 3.12 on compute nodes. If the site requires a Python module or offline Conda, stage the compatible Python separately first and use its executable path. The prepare job creates a separate virtual environment and validates its files against the wheel identities and requirements.
 
-Use the reviewed MERO branch for the launch scripts and the exact simulator and catalog revisions for any source checkouts you want alongside the bundle. The deployment wheels are already built from those source revisions.
+Use the reviewed MERO branch for the launch scripts and the exact simulator and catalog revisions for the source checkouts. The bundle supplies the tested wheels. Their build revisions are recorded under `receipts/`, including the separate native source pin for the MERO wheel.
 
 ```sh
 # Substitute the actual shared workspace root and an unused deployment directory.
@@ -76,3 +76,5 @@ The prepare job uses the bundle's portable `inputs/bb72/lock.json`, runs `qec-be
 The login helper uses `qsub -o LOG -e LOG SCRIPT` for compiled jobs. For preparation and verification it adds the requested job name, select resources, walltime and, when configured, queue. See `QEC_RUN/submissions/STAGE/attempt-N/qsub.argv` for the exact argument list, `job_id` for the scheduler ID, and `scheduler.out` and `scheduler.err` in the same directory for execution logs. Invoking the same stage and attempt returns its original job ID. After a submission error or uncertain response, check the scheduler and the saved `qsub.out` and `qsub.err` before choosing an unused attempt number. Run one writer per durable dataset.
 
 The public reader verifies the 320-row prefix and saves `verification/prefix.json`. The final job verifies 640 rows in each 128-shot dataset and checks that truth, predictions, correction weights and per-shot metadata match exactly across fresh and continued execution. It also checks the original 64-shot prefix and writes `verification/final.json`. The fresh dataset is under `datasets/fresh` and the continued dataset is under `datasets/continued`.
+
+The released wheelhouse and generated scripts passed the offline PBS rehearsal. Real scheduler execution awaits a working cluster login. [Pilot results](PILOT_RESULTS.md)

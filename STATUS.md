@@ -38,3 +38,12 @@ receipts await a working PBS login route.
 The new figures are **AWAITING_USER_REVIEW**.
 [Completed local smoke reports](benchmarks/platform/reports/local-completed/README.md) ·
 [Campaign commands](benchmarks/platform/README.md)
+
+## Extended decoder campaign
+
+The extended release is **READY_FOR_CLUSTER_PILOT** on `feat/extended-decoder-campaign`.
+The published consumer uses five standard simulator adapters on the shared
+Gong BB72 and BB144 matrices. Clean offline installation and the generated
+PBS script rehearsal verified the 320-row pilot, exact 640-row continuation
+and fresh comparison, and 160 BB144 rows across both views. Actual PBS
+execution awaits a working cluster login. [Cluster start](benchmarks/platform/extended/CLUSTER_START.md) · [Pilot results](benchmarks/platform/extended/PILOT_RESULTS.md)
