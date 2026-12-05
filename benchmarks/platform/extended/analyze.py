@@ -207,7 +207,7 @@ class CaseTally:
                 raise ValueError("The decoder transport disagrees with its common matrix receipt")
             self.transport = receipt
         self.execution_policy = None
-        if case.row["adapter"] == "beamsearch_upstream_matrix":
+        if case.row["adapter"] in {"beamsearch_upstream_matrix", "beamsearch_stock_matrix"}:
             self.execution_policy = self.record["parameters"]["native_lifecycle"]
         if case.row["adapter"] == "tesseract_upstream_matrix":
             if self.transport is None:

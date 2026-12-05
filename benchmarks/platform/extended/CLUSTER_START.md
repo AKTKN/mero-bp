@@ -1,6 +1,47 @@
 # Start an upstream decoder campaign on PBS
 
-The first pilot runs 64 shared Gong BB72 shots through five installed decoders. It commits 320 rows to a durable dataset. The same environment can prepare a new BB144 research campaign or a campaign with a different source and decoder roster. The archived patched-engine release has its own runbook. [Historical archive workflow](CLUSTER_START_ARCHIVE.md)
+The first pilot runs 64 shared Gong BB72 shots through five installed decoders and commits 320 rows to a durable dataset. The BB144 pilot runs 16 shots in both views and commits 160 rows. Both pilots use the installed simulator and independently installed decoder packages. [Upstream pilot results](PILOT_RESULTS_UPSTREAM.md)
+
+## Submit with the shared Apptainer environment
+
+Use the simulator's package-first Apptainer setup on a PBS compute node. Install the catalog, MERO, Relay-BP, official Tesseract, PriorTilt and stock BeamSearch in the shared container Python environment before submitting these five-decoder pilots. The requirement lists below identify the latter decoder pins and the BeamSearch build source. A compatible prebuilt wheel can be installed independently through the same environment. Stage any required catalog data or portable inputs before running offline.
+
+From the MERO-BP repository root, use the corresponding command for a single pilot.
+
+```sh
+qsub -v PILOT=bb72 benchmarks/platform/extended/run_pilot.pbs.sh
+qsub -v PILOT=bb144 benchmarks/platform/extended/run_pilot.pbs.sh
+qstat -fx JOB_ID
+```
+
+The job requests one node, two CPUs including the coordinator, and 4gb of PBS memory. The corresponding `runtime.package-first.*.apptainer.local.yaml` uses two CPUs, an explicit 4GiB planning budget, and the simulator's local scheduler inside the container. The host checks the PBS allocation. Preparation uses `--offline`, writes a new lock under `work/apptainer-pilots/<pilot>/<job-id>/`, and preflights before decoding. Set `PREFLIGHT_ONLY=1` through `qsub -v` for a job that only prepares and checks the plan. The profiles keep five-minute checkpointing and write relative result paths under `runs/`. For an independent pilot, copy the matching profile beside the original, set its storage path to a new durable directory and pass it through `qsub -v RUNTIME_FILE=...`. Use a profile and allocation that agree when changing resource requests.
+
+The combined BB144 roster exceeds the current simulator's 4GiB admission
+limit. Its direct pilot prepares the full-view Tesseract case separately
+and runs it before the other nine cases in the same allocation. The groups
+retain the original source, seed, stopping rule, and decoder settings.
+They write to one durable dataset and keep separate locks under the job
+directory.
+
+In a PBS compute allocation, verify and summarize results using the same installed environment.
+
+```sh
+QEC_EXEC=${QEC_EXEC:-$HOME/containers/qec-decoder/bin/qec-exec}
+dataset=runs/apptainer-package-first-bb72-pilot
+"$QEC_EXEC" qec-benchmark verify "$dataset"
+"$QEC_EXEC" qec-benchmark summarize "$dataset"
+```
+
+Use `runs/apptainer-package-first-bb144-pilot` for BB144. To continue accepted prefixes, preserve the dataset, prepared lock and compatible implementation. Assign a new prepared directory after a package or native implementation changes. [Independent scientific recount and continuation commands](README.md)
+
+The direct PBS pilot uses `beamsearch_stock_matrix`, the current public
+BeamSearch adapter. Its campaign copy retains the declared search settings.
+Its new lock and default results are separate from the archived upstream
+campaigns. For a new BB144 study, start from `campaign_bb144_stock.v4.yaml`.
+
+## Optional automatic PBS workflow with host Python or Conda
+
+The generated-job workflow below uses the historical package-first host interpreter contract and retains its stage and shard receipts. It uses `runtime.package-first.*.pbs.yaml`. The separate bundle workflow and its frozen receipts are in the archive runbook. [Historical archive workflow](CLUSTER_START_ARCHIVE.md)
 
 ## Check out the launch tools
 

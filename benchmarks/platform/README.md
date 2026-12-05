@@ -23,7 +23,28 @@ qec-benchmark verify "$MEROSRC/runs/platform-surface-pilot"
 
 The surface pilot runs 256 shots across all six cases at distance 5 and p = 0.001. Prepare `campaign_catalog_pilot.v4.yaml` and use `runtime.catalog-pilot.local.yaml` for the 256-shot catalog Gong BB72 pilot. Both profiles resolve their durable paths relative to the profile file.
 
-The PBS pilot uses the same prepared lock and `runtime.surface-pilot.pbs.yaml`. Render the job with `qec-benchmark submit --lock ... --runtime ... --dry-run`. Set allocation and environment fields in the site profile for the approved cluster. The portable bundle contains the reviewed site profile, shard inventory, and installation receipts. A second `run` against the same lock and durable dataset verifies the committed prefix and resumes the selected point.
+The optional host Python or Conda PBS pilot uses the same prepared lock and `runtime.surface-pilot.pbs.yaml`. Render the job with `qec-benchmark submit --lock ... --runtime ... --dry-run`. Set allocation and environment fields in the site profile for the approved cluster. The portable bundle contains the reviewed site profile, shard inventory, and installation receipts. A second `run` against the same lock and durable dataset verifies the committed prefix and resumes the selected point.
+
+For ordinary PBS submission through Apptainer, use the [BB72 and BB144 package-first pilots](extended/CLUSTER_START.md). The `runtime.*.local.yaml` profiles in this directory are for local development. Choose explicit CPU and memory limits matched to the PBS allocation when adapting one for a new host-submitted job.
+
+## Legacy one-point YAMLs on PBS
+
+The existing BB72 schema-2 and surface schema-1 templates specify eight CPUs
+and 8GiB in their native execution fields. For an editable copy or a config
+produced by `scripts/make_cluster_configs.py`, submit from the repository root.
+
+```sh
+qsub -v CONFIG_FILE=configs/cluster_bb72.yaml scripts/preflight_cluster_legacy.pbs.sh
+qsub -v CONFIG_FILE=configs/cluster_surface.yaml scripts/preflight_cluster_legacy.pbs.sh
+```
+
+The preflight script requests eight CPUs and 8gb and uses the benchmark module
+from the shared container. Keep replica seeds and durable directories distinct.
+Legacy production still uses `scripts/run_native.py` with the exact historical
+simulator package, the accepted measured resource profile and its deployment
+receipt. The native driver verifies those identities and sets
+`MERO_MAX_WORKSPACE_BYTES` from the admitted profile.
+[Native driver admission and receipts](../../docs/modules/integration.md)
 
 ## Fixed-budget smoke
 

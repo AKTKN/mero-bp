@@ -1,0 +1,15 @@
+# CPUs include the coordinator. Relative paths are based on this file.
+schema_version: 1
+execution:
+  cpus: 2
+  memory_limit: 4GiB
+  tuning: auto
+storage:
+  path: ../../../runs/apptainer-package-first-bb72-pilot
+  scratch: auto
+  checkpoint: 5m
+  compaction: auto
+logging:
+  level: summary
+scheduler:
+  kind: local

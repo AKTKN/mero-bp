@@ -70,3 +70,15 @@ site resource measurements are pending user launch.
 [Campaign status](benchmarks/platform/priortilt_paper/STATUS.md) ·
 [Validation evidence](benchmarks/platform/priortilt_paper/VALIDATION.md) ·
 [Pilot figure](benchmarks/platform/priortilt_paper/reports/local_256/paper_ler.pdf)
+
+## Direct PBS Apptainer migration
+
+The direct PBS Apptainer pilots cover BB72 and BB144 and preserve the
+legacy preflight entry point. The BB144 pilot admits the Tesseract full view
+separately within its existing allocation and writes one durable dataset.
+The stock BeamSearch adapter retains the existing search settings.
+
+Five local PBS launcher tests, 20 tests against the audited native wheel
+and all six native CTest cases passed. The deployed cluster files matched
+the migration manifest; the earlier PBS evidence remains the cluster smoke
+record. See the [cluster start guide](benchmarks/platform/extended/CLUSTER_START.md).

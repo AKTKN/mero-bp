@@ -2,7 +2,7 @@
 schema_version: 1
 execution:
   cpus: 2
-  memory_limit: 2GiB
+  memory_limit: 4GiB
   tuning: auto
 storage:
   path: ../../../runs/package-first-bb72-pilot

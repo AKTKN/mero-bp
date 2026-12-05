@@ -1,5 +1,27 @@
 # PBS deployment
 
+## Direct PBS job on the deployed cluster
+
+From the MERO-BP repository root, `qsub cluster/run_simulation.sh` submits the
+deployed BB144 `p=0.004` campaign. Its node pin and cluster log paths are kept
+in the site script. PBS requests one node with 96 CPUs and 350gb; the deployed
+`runtime.yaml` uses 96 CPUs, a 350GiB simulator budget, and the local scheduler
+inside Apptainer. The job prepares a new lock in `work/<job-id>/` and retains
+the existing BB144 dataset under `cluster/runs/priortilt/bb144`.
+
+The script uses `$HOME/containers/qec-decoder/bin/qec-exec` by default. Prepare,
+preflight, run, verify and analyze with the same container environment. The
+deployed YAML uses MERO, PriorTilt and Relay-BP. Its original catalog
+acquisition policy permits fetching on a cache miss. Once the exact cache is
+staged and the site cache path is exported, submit with
+`qsub -v OFFLINE=1 cluster/run_simulation.sh` to require offline preparation.
+Add `PREFLIGHT_ONLY=1` to inspect the allocation plan without decoding.
+Submit a full job only after the bounded checks and within the approved site
+allocation. Keep each job's lock and use a new prepared directory after an
+implementation changes. [Catalog staging and portable inputs](catalog/README.md)
+
+## Optional automatic PBS workflow with host Python or Conda
+
 The campaign uses the schema-4 launcher at simulator main revision
 `ca3bab60a13f770c4afc274ccc0d0cd25d006d2f`. Run the commands below from the MERO-BP
 root. `plan` and `--dry-run` print their requests without writing files or

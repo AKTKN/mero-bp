@@ -1,16 +1,23 @@
 # Extended Gong BB campaigns
 
+The direct Apptainer pilot uses the `campaign_*_stock_pilot.v4.yaml` and
+`runtime.package-first.*.apptainer.local.yaml` pairs. The new campaign copies
+use the simulator's current public BeamSearch adapter and preserve its
+explicit search settings. Their locks and result paths are separate from
+the older `campaign_*_upstream*.v4.yaml` configurations, which reproduce
+the retired BeamSearch adapter under their original simulator revision.
+
 The upstream campaigns pair five installed engines on each exact Gong matrix. Every case at a physical point has the same underlying full DEM, global shot IDs and observable truth. Each view has its own model hash and original-prior costs.
 
 | Campaign | Setting | Budget |
 | --- | --- | --- |
-| [BB72 fixed pilot](campaign_bb72_upstream_pilot.v4.yaml) | Z memory, 6 rounds, p = 0.003, Z-only | 64 shots, 320 decoder rows |
-| [BB144 fixed view pilot](campaign_bb144_upstream_pilot.v4.yaml) | Z memory, 12 rounds, p = 0.003, full and Z-only | 16 shared shots, 160 decoder rows |
-| [BB144 research template](campaign_bb144_upstream.v4.yaml) | Z memory, 12 rounds, p = 0.002, 0.003, 0.004, both views | 30 cases across three points, adaptive stopping |
+| [BB72 fixed pilot](campaign_bb72_stock_pilot.v4.yaml) | Z memory, 6 rounds, p = 0.003, Z-only | 64 shots, 320 decoder rows |
+| [BB144 fixed view pilot](campaign_bb144_stock_pilot.v4.yaml) | Z memory, 12 rounds, p = 0.003, full and Z-only | 16 shared shots, 160 decoder rows |
+| [BB144 research template](campaign_bb144_stock.v4.yaml) | Z memory, 12 rounds, p = 0.002, 0.003, 0.004, both views | 30 cases across three points, adaptive stopping |
 
 The two fixed pilots keep the accepted numerical settings. MERO uses at most 90 iterations. Relay and PriorTilt each get 30 initial sweeps and at most ten six-sweep rounds. BeamSearch gets 30 initial sweeps, six per round, width four and at most ten rounds. Tesseract uses detector beam five and queue limit 50,000. PriorTilt's uniform phase is `[0.1, 0.5, 0.8, 2.0]`. The third value is the positive magnitude of the negative offset. The research template retains its independent scientific budgets and RNG streams. Use the fixed pilots to check a new installation. [Package installation and PBS launch](CLUSTER_START.md)
 
-The historical campaign files contain `_extended` in their names and use `beamsearch_matrix` and `tesseract_matrix`. Their archived package versions, runbook and existing data remain available. [Historical archive](CLUSTER_START_ARCHIVE.md), [Historical pilot results](PILOT_RESULTS.md)
+The earlier instrumented campaign files contain `_extended` in their names and use `beamsearch_matrix` and `tesseract_matrix`. Their archived package versions, runbook and existing data remain available. [Historical archive](CLUSTER_START_ARCHIVE.md), [Historical pilot results](PILOT_RESULTS.md)
 
 ## Run the local BB72 pilot
 
@@ -20,10 +27,10 @@ Activate the installed environment. Use absolute paths for the campaign and the 
 MERO=/absolute/path/to/mero-bp
 EXT="$MERO/benchmarks/platform/extended"
 PREPARED=/absolute/path/to/prepared-bb72
-DATASET="$MERO/runs/package-first-bb72-pilot"
-RUNTIME="$EXT/runtime.package-first.bb72.local.yaml"
+DATASET="$MERO/runs/apptainer-package-first-bb72-pilot"
+RUNTIME="$EXT/runtime.package-first.bb72.apptainer.local.yaml"
 
-qec-benchmark prepare "$EXT/campaign_bb72_upstream_pilot.v4.yaml" \
+qec-benchmark prepare "$EXT/campaign_bb72_stock_pilot.v4.yaml" \
   --output "$PREPARED/benchmark.lock.json"
 qec-benchmark preflight --lock "$PREPARED/benchmark.lock.json" --runtime "$RUNTIME"
 qec-benchmark run --lock "$PREPARED/benchmark.lock.json" --runtime "$RUNTIME"
@@ -32,7 +39,7 @@ python -I "$EXT/analyze.py" "$DATASET" --lock "$PREPARED/benchmark.lock.json" \
   --expected-shots 64 --output "$PREPARED/report-64"
 ```
 
-The local profiles request two CPUs including the coordinator. BB72 uses 2 GiB and the two-view BB144 pilot uses 4 GiB. To run the 16-shot BB144 pilot, select its YAML and `runtime.package-first.bb144.local.yaml`. Use a separate prepared directory and `$MERO/runs/package-first-bb144-view-pilot` as the dataset. Report with `--expected-shots 16`. [Verified pilot results](PILOT_RESULTS_UPSTREAM.md)
+The local profiles request two CPUs including the coordinator and a 4GiB planning budget. To run the 16-shot BB144 pilot, select its YAML and `runtime.package-first.bb144.apptainer.local.yaml`. Use a separate prepared directory and `$MERO/runs/apptainer-package-first-bb144-pilot` as the dataset. Report with `--expected-shots 16`. [Historical upstream pilot results](PILOT_RESULTS_UPSTREAM.md)
 
 ## Choose sources and decoders in YAML
 

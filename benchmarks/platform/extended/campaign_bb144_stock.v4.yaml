@@ -1,0 +1,122 @@
+# Current public BeamSearch binding. Prepare a fresh lock for this implementation.
+# Research template for the three-rate shared-matrix BB144 campaign.
+schema_version: 4
+experiment:
+  name: extended_bb144_comparison
+sources:
+- id: bb
+  kind: catalog
+  recipe: bb/bravyi/gong-uniform-all-detectors
+  parameters:
+    code_instance: bb144
+    rounds: 12
+    memory_basis: Z
+  sweep:
+    p:
+    - 0.002
+    - 0.003
+    - 0.004
+decoders:
+- id: mero
+  adapter: mero_bp_matrix
+  views:
+  - xyz
+  - z_only
+  profile: defaults
+  preprocessing:
+    input_dem: raw
+    merge_policy: detector_and_observable
+    observable_conflicts: error
+  parameters:
+    max_iterations: 18060
+    rng_seed: 2026120401
+  randomness:
+    policy: mero-global-shot-v1
+    rng_stream_id: extended-bb144-mero-v1
+- id: relay
+  adapter: relay_bp_matrix
+  views:
+  - xyz
+  - z_only
+  profile: defaults
+  preprocessing:
+    input_dem: raw
+    merge_policy: detector_and_observable
+    observable_conflicts: error
+  parameters:
+    pre_iter: 60
+    num_sets: 300
+    set_max_iter: 60
+    stop_nconv: 1
+- id: priortilt
+  adapter: priortilt_matrix
+  views:
+  - xyz
+  - z_only
+  profile: defaults
+  preprocessing:
+    input_dem: raw
+    merge_policy: detector_and_observable
+    observable_conflicts: error
+  parameters:
+    seed: 2026120401
+    initial_iters: 60
+    round_len: 6
+    max_rounds: 3000
+    schedule:
+      ends: []
+      phases:
+      - - 0.1
+        - 0.5
+        - 0.8
+        - 2.0
+  randomness:
+    policy: priortilt-global-shot-v1
+    rng_stream_id: extended-bb144-priortilt-v1
+- id: beamsearch
+  adapter: beamsearch_stock_matrix
+  views:
+  - xyz
+  - z_only
+  profile: defaults
+  preprocessing:
+    input_dem: raw
+    merge_policy: detector_and_observable
+    observable_conflicts: error
+  parameters:
+    initial_iters: 30
+    iters_per_round: 20
+    max_rounds: 10
+    beam_width: 8
+    num_results: 1
+- id: tesseract
+  adapter: tesseract_upstream_matrix
+  views:
+  - xyz
+  - z_only
+  profile: defaults
+  preprocessing:
+    input_dem: raw
+    merge_policy: detector_and_observable
+    observable_conflicts: error
+  parameters:
+    det_beam: 5
+    pqlimit: 200000
+    no_revisit_dets: true
+    beam_climbing: false
+    det_penalty: 0.0
+    merge_errors: false
+    sparsify_errors: false
+    det_order_policy: index
+sampling:
+  root_seed: 2026120402
+  max_shots: 100000000
+  max_errors: 1600
+  target_relative_ci_half_width: 0.05
+  confidence_level: 0.95
+  error_metric: logical_mismatch
+analysis:
+  metrics:
+    bb: logical_block_survival_per_round
+  confidence_level: 0.95
+  interval: wilson
