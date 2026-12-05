@@ -1,0 +1,35 @@
+c++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+rustc 1.89.0 (29483883e 2025-08-04)
+C++ command: c++ -std=c++17 -O3 -fno-fast-math -ffp-contract=off -Wall -Wextra -Wpedantic -Icpp cpp/kernel.cpp tests/cpp/test_kernel.cpp -o /tmp/sliding-test-kernel
+Fixture command: /tmp/sliding-test-kernel tests/fixtures/kernel_source_trace.txt
+0c14d0a4455c833b8c7fd6f955517d42f2359d8458bb209fc1ccfb0e2c57ab69  cpp/kernel.cpp
+ab5edf08506057bcde9e7a83b3453dc1260c759fa1fcf57ca75921cc65c240aa  cpp/kernel.hpp
+017432a22df7369a6d865f4590c9de7c3391e837f8bdc1a6be29ba9a54834c6b  tests/cpp/test_kernel.cpp
+db11a5a3be47e5a7d56598509ae5857d0ca544671b2d22795214685d5b2f2d9a  tests/fixtures/kernel_trace_build.py
+079f2f52fe7c9ca68aa7b8a11344d7d889a3bf462e5caf5b1013fc7da31fad5c  tests/fixtures/kernel_source_trace.txt
+43 tests/fixtures/kernel_source_trace.txt
+Pinned Rust source trajectory/result comparisons: 43
+Kernel tests passed
+	Command being timed: "/tmp/sliding-test-kernel tests/fixtures/kernel_source_trace.txt"
+	User time (seconds): 0.00
+	System time (seconds): 0.00
+	Percent of CPU this job got: 66%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.00
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3604
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 142
+	Voluntary context switches: 0
+	Involuntary context switches: 1
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
