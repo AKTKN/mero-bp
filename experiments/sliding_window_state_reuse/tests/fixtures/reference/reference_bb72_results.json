@@ -1,0 +1,408 @@
+{
+  "batch": 128,
+  "cpu_affinity": [
+    0,
+    2,
+    4,
+    6
+  ],
+  "point": {
+    "N": 72,
+    "max_iter": 200,
+    "method": 0,
+    "num_repeat": 6,
+    "p": 0.004,
+    "shorten": false,
+    "z_basis": true
+  },
+  "reference_rng": {
+    "backend": "dem",
+    "block_size": 256,
+    "root_seed": 2026120603,
+    "sample_model_hash": "dcca7cad55856142d44ba4b49e8d8c4dd07d20a0362b20451f6f4ee239ee9a27",
+    "seed_scheme_version": 1,
+    "stim_version": "1.16.0"
+  },
+  "sample_set_id": "d7a01403f387fc319935c7023582622db1b45e30479f54131ac9b4aa505d534e",
+  "schema_version": 1,
+  "software_versions": {
+    "ldpc": "2.4.1",
+    "numpy": "2.5.5",
+    "qec-decoder-sim": "0.1.0",
+    "scipy": "1.18.1",
+    "stim": "1.16.0"
+  },
+  "sources": {
+    "file_sha256": {
+      "LICENSE": "52e3675de20c322d3944f7b5a331feb764986ce61e80c8c0142da26c90862131",
+      "gong_reference_driver.patch": "ec9c496e071f860a03ca8cf37f111f6d334995bb95f6d2946782c5e33d86efb3",
+      "instrumented_driver.py": "1be1cd08bc2edc36f99f7af9b63bc4f415710092039e43bd3f2dc1eb964eeec5",
+      "osd.py": "0c70d3d7e9a05e1e2821348dd13eede6adc4c9e5454b220c8df5e31713b5cdcb",
+      "src/build_circuit.py": "ba0e867dd6d59035fc41fc2e35b5158a69001c3616e4b62d8f86c4a5abacdb74",
+      "src/codes_q.py": "7b201d6fb3d7337105406bf436f340bbf321b86d40d8341627121fa1fbf82166",
+      "src/utils.py": "cd5b68e39868a8d0e3758f2fc8a8c4f4c2fe88848da54d796ce631995b2a6d87"
+    },
+    "read_method": "git show <pin>:<path>",
+    "source_commit": "05d6b1f478f2b044effdc7477278647dfb99db07"
+  },
+  "stages": {
+    "conformance": {
+      "F": 1,
+      "W": 3,
+      "counts_and_intervals": {
+        "E": {
+          "block": 0.0380859375,
+          "block_ci95": [
+            0.027220429662996475,
+            0.05169918166438264
+          ],
+          "events": 39,
+          "per_round": 0.006450797761626381,
+          "per_round_ci95": [
+            0.0045890660568714825,
+            0.008808229592075167
+          ],
+          "shots": 1024
+        },
+        "F": {
+          "block": 0.0380859375,
+          "block_ci95": [
+            0.027220429662996475,
+            0.05169918166438264
+          ],
+          "events": 39,
+          "per_round": 0.006450797761626381,
+          "per_round_ci95": [
+            0.0045890660568714825,
+            0.008808229592075167
+          ],
+          "shots": 1024
+        },
+        "U": {
+          "block": 0.0,
+          "block_ci95": [
+            0.0,
+            0.003595940406834479
+          ],
+          "events": 0,
+          "per_round": 0.0,
+          "per_round_ci95": [
+            0.0,
+            0.0006002233508363153
+          ],
+          "shots": 1024
+        },
+        "W": {
+          "block": 0.0380859375,
+          "block_ci95": [
+            0.027220429662996475,
+            0.05169918166438264
+          ],
+          "events": 39,
+          "per_round": 0.006450797761626381,
+          "per_round_ci95": [
+            0.0045890660568714825,
+            0.008808229592075167
+          ],
+          "shots": 1024
+        }
+      },
+      "decoder_calls": 10240,
+      "mismatched_pairs": 0,
+      "sample_size": 1024,
+      "source_shot_ids": [
+        0,
+        1024
+      ],
+      "wall_seconds": 12.416471322001598,
+      "window_commit_blocks": [
+        1,
+        1,
+        1,
+        1,
+        3
+      ],
+      "window_full_invalid_counts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "window_invalid_counts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "independent_sanity": {
+      "F": 1,
+      "W": 3,
+      "counts_and_intervals": {
+        "E": {
+          "block": 0.041259765625,
+          "block_ci95": [
+            0.03537610286740007,
+            0.04780854206051053
+          ],
+          "events": 169,
+          "per_round": 0.006997918424803351,
+          "per_round_ci95": [
+            0.00598485191496434,
+            0.00813161692833575
+          ],
+          "shots": 4096
+        },
+        "F": {
+          "block": 0.041259765625,
+          "block_ci95": [
+            0.03537610286740007,
+            0.04780854206051053
+          ],
+          "events": 169,
+          "per_round": 0.006997918424803351,
+          "per_round_ci95": [
+            0.00598485191496434,
+            0.00813161692833575
+          ],
+          "shots": 4096
+        },
+        "U": {
+          "block": 0.0,
+          "block_ci95": [
+            0.0,
+            0.0009001999122098098
+          ],
+          "events": 0,
+          "per_round": 0.0,
+          "per_round_ci95": [
+            0.0,
+            0.00015008962467133458
+          ],
+          "shots": 4096
+        },
+        "W": {
+          "block": 0.041259765625,
+          "block_ci95": [
+            0.03537610286740007,
+            0.04780854206051053
+          ],
+          "events": 169,
+          "per_round": 0.006997918424803351,
+          "per_round_ci95": [
+            0.00598485191496434,
+            0.00813161692833575
+          ],
+          "shots": 4096
+        }
+      },
+      "decoder_calls": 40960,
+      "mismatched_pairs": 0,
+      "sample_size": 4096,
+      "source_shot_ids": [
+        1024,
+        5120
+      ],
+      "wall_seconds": 35.574589857998944,
+      "window_commit_blocks": [
+        1,
+        1,
+        1,
+        1,
+        3
+      ],
+      "window_full_invalid_counts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "window_invalid_counts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "stride_tail": {
+      "F": 2,
+      "W": 3,
+      "counts_and_intervals": {
+        "E": {
+          "block": 0.015625,
+          "block_ci95": [
+            0.0003955125140506643,
+            0.08401032643435365
+          ],
+          "events": 1,
+          "per_round": 0.0026212845793740502,
+          "per_round_ci95": [
+            6.592961817297738e-05,
+            0.014518604986131223
+          ],
+          "shots": 64
+        },
+        "F": {
+          "block": 0.015625,
+          "block_ci95": [
+            0.0003955125140506643,
+            0.08401032643435365
+          ],
+          "events": 1,
+          "per_round": 0.0026212845793740502,
+          "per_round_ci95": [
+            6.592961817297738e-05,
+            0.014518604986131223
+          ],
+          "shots": 64
+        },
+        "U": {
+          "block": 0.0,
+          "block_ci95": [
+            0.0,
+            0.05600908938663657
+          ],
+          "events": 0,
+          "per_round": 0.0,
+          "per_round_ci95": [
+            0.0,
+            0.009560462304124218
+          ],
+          "shots": 64
+        },
+        "W": {
+          "block": 0.015625,
+          "block_ci95": [
+            0.0003955125140506643,
+            0.08401032643435365
+          ],
+          "events": 1,
+          "per_round": 0.0026212845793740502,
+          "per_round_ci95": [
+            6.592961817297738e-05,
+            0.014518604986131223
+          ],
+          "shots": 64
+        }
+      },
+      "decoder_calls": 384,
+      "mismatched_pairs": 0,
+      "sample_size": 64,
+      "source_shot_ids": [
+        0,
+        64
+      ],
+      "wall_seconds": 0.7045115919972886,
+      "window_commit_blocks": [
+        2,
+        2,
+        3
+      ],
+      "window_full_invalid_counts": [
+        0,
+        0,
+        0
+      ],
+      "window_invalid_counts": [
+        0,
+        0,
+        0
+      ]
+    },
+    "wide": {
+      "F": 1,
+      "W": 4,
+      "counts_and_intervals": {
+        "E": {
+          "block": 0.03125,
+          "block_ci95": [
+            0.003807181381872369,
+            0.10837052222451712
+          ],
+          "events": 2,
+          "per_round": 0.005277474659339254,
+          "per_round_ci95": [
+            0.0006355391500793006,
+            0.018935856829685793
+          ],
+          "shots": 64
+        },
+        "F": {
+          "block": 0.03125,
+          "block_ci95": [
+            0.003807181381872369,
+            0.10837052222451712
+          ],
+          "events": 2,
+          "per_round": 0.005277474659339254,
+          "per_round_ci95": [
+            0.0006355391500793006,
+            0.018935856829685793
+          ],
+          "shots": 64
+        },
+        "U": {
+          "block": 0.0,
+          "block_ci95": [
+            0.0,
+            0.05600908938663657
+          ],
+          "events": 0,
+          "per_round": 0.0,
+          "per_round_ci95": [
+            0.0,
+            0.009560462304124218
+          ],
+          "shots": 64
+        },
+        "W": {
+          "block": 0.03125,
+          "block_ci95": [
+            0.003807181381872369,
+            0.10837052222451712
+          ],
+          "events": 2,
+          "per_round": 0.005277474659339254,
+          "per_round_ci95": [
+            0.0006355391500793006,
+            0.018935856829685793
+          ],
+          "shots": 64
+        }
+      },
+      "decoder_calls": 512,
+      "mismatched_pairs": 0,
+      "sample_size": 64,
+      "source_shot_ids": [
+        0,
+        64
+      ],
+      "wall_seconds": 1.4317470450041583,
+      "window_commit_blocks": [
+        1,
+        1,
+        1,
+        4
+      ],
+      "window_full_invalid_counts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "window_invalid_counts": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "status": "PASS",
+  "wall_seconds": 51.88248354999814,
+  "workers": 3
+}
