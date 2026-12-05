@@ -118,23 +118,22 @@ template <Family family>
 void check_update(const double* old_v, double* c, std::size_t degree, std::uint8_t syndrome) {
     double first = largest;
     double second = largest;
-    std::size_t first_edge = 0;
     bool negative = syndrome != 0;
     for (std::size_t e = 0; e < degree; ++e) {
         const double value = old_v[e];
         negative ^= message_negative<family>(value);
         const double magnitude = std::abs(value);
-        if (magnitude < first) {
-            second = first;
-            first = magnitude;
-            first_edge = e;
-        } else if (magnitude < second) {
-            second = magnitude;
-        }
+        const bool replaces_first = magnitude < first;
+        const double accept_second = replaces_first ? first : magnitude;
+        first = replaces_first ? magnitude : first;
+        second = accept_second < second ? accept_second : second;
     }
     for (std::size_t e = 0; e < degree; ++e) {
-        const auto magnitude = e == first_edge ? second : first;
-        c[e] = (negative ^ message_negative<family>(old_v[e])) ? -magnitude : magnitude;
+        const double value = old_v[e];
+        // When the minimum occurs twice, the second minimum is identical.
+        const auto magnitude = std::abs(value) == first ? second : first;
+        const bool sign = negative ^ message_negative<family>(value);
+        c[e] = std::copysign(magnitude, sign ? -1.0 : 1.0);
     }
 }
 
@@ -154,7 +153,39 @@ double effective_prior(const KernelState& s, const Graph& g, std::size_t i) {
     return prior + 0.0;
 }
 
-template <Family family, bool active>
+template <bool collect>
+void observe_extrema(double message, double& minimum, double& maximum) noexcept {
+    if constexpr (collect) {
+        minimum = std::min(minimum, message);
+        maximum = std::max(maximum, message);
+    }
+}
+
+// Compile the frequent short degrees as fixed-size, ordered recurrences.
+// Prefixes and incoming values remain in registers until the suffix is known.
+template <std::size_t degree, bool collect>
+double update_short(const std::uint32_t* edges, const double* c, double* v, double field,
+                    double& minimum, double& maximum) {
+    std::uint32_t edge[degree];
+    double incoming[degree], prefix[degree];
+    for (std::size_t k = 0; k < degree; ++k) {
+        edge[k] = edges[k];
+        incoming[k] = c[edge[k]];
+        prefix[k] = field;
+        field += incoming[k];
+    }
+    double tail = 0.0;
+    for (std::size_t k = degree; k != 0;) {
+        --k;
+        const auto message = prefix[k] + tail;
+        v[edge[k]] = message;
+        tail += incoming[k];
+        observe_extrema<collect>(message, minimum, maximum);
+    }
+    return field;
+}
+
+template <Family family, bool active, bool collect = false>
 void update_messages(KernelState& s, const Graph& g, const std::vector<std::uint8_t>& syndrome) {
     auto& signature = s.cache;
     std::uint64_t computed_c = 0;
@@ -185,10 +216,11 @@ void update_messages(KernelState& s, const Graph& g, const std::vector<std::uint
             signature.target[a] = syndrome[a];
         }
         check_update<family>(v, s.c.data() + first, degree, syndrome[a]);
-        computed_c += degree;
+        if constexpr (active) {
+            computed_c += degree;
+        }
     }
 
-    const bool collect = family == Family::prior_tilt && s.clock >= tilt_initial - tilt_round;
     std::uint64_t computed_v = 0;
     std::uint64_t computed_r = 0;
     for (std::size_t i = 0; i < g.prior.size(); ++i) {
@@ -208,50 +240,83 @@ void update_messages(KernelState& s, const Graph& g, const std::vector<std::uint
                 }
             }
         }
+        double minimum = largest;
+        double maximum = -largest;
         if (!unchanged) {
             double prefix = field;
-            for (auto k = begin; k < end; ++k) {
-                const auto edge = g.var_edges[k];
-                s.v[edge] = prefix;
-                prefix += s.c[edge];
-            }
-            s.marginal[i] = prefix;
-            double tail = 0.0;
-            for (auto k = end; k != begin;) {
-                const auto edge = g.var_edges[--k];
-                s.v[edge] += tail;
-                tail += s.c[edge];
-                if constexpr (active) {
-                    signature.previous_c[edge] = s.c[edge];
+            bool updated = false;
+            if constexpr (!active) {
+                const auto* edges = begin == end ? nullptr : g.var_edges.data() + begin;
+                updated = true;
+                switch (end - begin) {
+                case 0:
+                    break;
+                case 1:
+                    prefix = update_short<1, collect>(edges, s.c.data(), s.v.data(), field, minimum, maximum);
+                    break;
+                case 2:
+                    prefix = update_short<2, collect>(edges, s.c.data(), s.v.data(), field, minimum, maximum);
+                    break;
+                case 3:
+                    prefix = update_short<3, collect>(edges, s.c.data(), s.v.data(), field, minimum, maximum);
+                    break;
+                case 4:
+                    prefix = update_short<4, collect>(edges, s.c.data(), s.v.data(), field, minimum, maximum);
+                    break;
+                default:
+                    updated = false;
+                    break;
                 }
             }
+            if (!updated) {
+                for (auto k = begin; k < end; ++k) {
+                    const auto edge = g.var_edges[k];
+                    s.v[edge] = prefix;
+                    prefix += s.c[edge];
+                }
+                double tail = 0.0;
+                for (auto k = end; k != begin;) {
+                    const auto edge = g.var_edges[--k];
+                    const auto message = s.v[edge] + tail;
+                    s.v[edge] = message;
+                    tail += s.c[edge];
+                    observe_extrema<collect>(message, minimum, maximum);
+                    if constexpr (active) {
+                        signature.previous_c[edge] = s.c[edge];
+                    }
+                }
+            }
+            s.marginal[i] = prefix;
             s.hard[i] = hard_bit(family, prefix);
-            computed_v += end - begin;
-            ++computed_r;
             if constexpr (active) {
+                computed_v += end - begin;
+                ++computed_r;
                 signature.field[i] = field;
             }
         }
-        if (collect) {
-            // History always advances on a virtual sweep, including when the
-            // two message computations were both reused from the cache.
-            auto& node = s.node[i];
-            auto& slot = node.slots[node.filled++];
-            slot = {s.marginal[i], largest, -largest, true};
-            for (auto k = end; k != begin;) {
-                const auto message = s.v[g.var_edges[--k]];
-                slot.min_message = std::min(slot.min_message, message);
-                slot.max_message = std::max(slot.max_message, message);
+        if constexpr (collect) {
+            // A cache hit still records the extrema of the current real sweep.
+            if (unchanged) {
+                for (auto k = end; k != begin;) {
+                    observe_extrema<true>(s.v[g.var_edges[--k]], minimum, maximum);
+                }
             }
-            slot.min_message = std::min(slot.min_message, slot.posterior);
-            slot.max_message = std::max(slot.max_message, slot.posterior);
+            auto& node = s.node[i];
+            const auto posterior = s.marginal[i];
+            observe_extrema<true>(posterior, minimum, maximum);
+            node.slots[node.filled++] = {posterior, minimum, maximum, true};
         }
+    }
+    if constexpr (!active) {
+        computed_c = s.c.size();
+        computed_v = s.v.size();
+        computed_r = g.prior.size();
     }
     signature.valid = active;
     s.counters.c2v += computed_c;
     s.counters.v2c += computed_v;
     s.counters.marginal_updates += computed_r;
-    if (collect) {
+    if constexpr (collect) {
         s.counters.real_history += g.prior.size();
     }
 }
@@ -264,7 +329,11 @@ void dispatch_messages(KernelState& s, const Graph& g, Family family,
         update_messages<Family::min_sum, active>(s, g, syndrome);
         break;
     case Family::prior_tilt:
-        update_messages<Family::prior_tilt, active>(s, g, syndrome);
+        if (s.clock >= tilt_initial - tilt_round) {
+            update_messages<Family::prior_tilt, active, true>(s, g, syndrome);
+        } else {
+            update_messages<Family::prior_tilt, active>(s, g, syndrome);
+        }
         break;
     case Family::relay:
         update_messages<Family::relay, active>(s, g, syndrome);

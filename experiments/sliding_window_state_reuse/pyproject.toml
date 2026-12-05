@@ -1,0 +1,15 @@
+[build-system]
+requires = ["scikit-build-core>=0.10", "pybind11>=2.13"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "mero-bp-sliding-ablation"
+version = "0.1.0"
+description = "Independent persistent-state sliding-window QEC study"
+requires-python = ">=3.11"
+dependencies = ["numpy", "scipy"]
+
+[tool.scikit-build]
+cmake.version = ">=3.23"
+wheel.packages = ["src/mero_bp_sliding_ablation"]
+build-dir = ".build/wheel/{wheel_tag}"

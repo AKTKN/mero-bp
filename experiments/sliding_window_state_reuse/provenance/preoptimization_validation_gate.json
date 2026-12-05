@@ -1,0 +1,9 @@
+{
+  "native_sha256": "fee9ac5c4b018e9004bd09d6f94cbe0c609b8d364f6ffa16a52da11d2bd763ee",
+  "native_source_fixture_sha256": "079f2f52fe7c9ca68aa7b8a11344d7d889a3bf462e5caf5b1013fc7da31fad5c",
+  "native_tests_sha256": "897a42e122b7743ed1e23593d46dbfeaa12d9f84e2a88ae5b7f745cee7442627",
+  "passed": true,
+  "python_tests_sha256": "952cf4fde6eb59675bf3bb508398fdfe18788e405205b6cd01c16a665a2c455f",
+  "reference_receipt": "/home/quantum_teresheys/workspace/mero-bp/experiments/sliding_window_state_reuse/outputs/reference/gate/reference_receipt.json",
+  "reference_sha256": "53f0e34aa407795cf4835368d7a52e3e68ff882ae721d4ed5bfbb333a1d8a768"
+}

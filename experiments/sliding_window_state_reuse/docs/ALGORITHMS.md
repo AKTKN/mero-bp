@@ -140,3 +140,9 @@ toolchain and `--ignore-rust-version` because the pinned manifest declares
 Rust 1.92. The release arithmetic source files compared here have the
 verified hashes above. The trace generator does not replace any dependency
 or production source.
+
+## Exact local throughput optimization
+
+The benchmark kernel counts dense outputs after the complete C2V/V2C pass. The check kernel tracks the two smallest magnitudes including multiplicity. The common variable degrees one through four use a register-sized prefix/suffix computation with the same accumulation order. PriorTilt collects outgoing extrema within the reverse V2C pass, with a separate scan on exact cache hits. Source fixtures, absolute clocks and replayed RNG stay unchanged.
+
+On 32 held-out Gong BB144 streams per family, a pinned single-core interleaved benchmark measured median paired CPU speedups of 1.121× for standard messages, 1.119× for full-state PriorTilt and 1.161× for full-state relay. Every batch preserved window and endpoint bytes, including work counters. [Timing summary](../provenance/kernel_optimization_summary.csv) · [Batch timings](../provenance/kernel_optimization_timings.csv)

@@ -1,4 +1,5 @@
 {
+  "baseline_smoke_and_pilot_native_sha256": "fee9ac5c4b018e9004bd09d6f94cbe0c609b8d364f6ffa16a52da11d2bd763ee",
   "compile_flags": [
     "C++17",
     "-O3",
@@ -69,7 +70,10 @@
     "research_branch": "research/sliding-window-state-reuse"
   },
   "ldpc_wheel_sha256": "b49b8b14413ec0d4c68c4f5a9bcaff0232363aed71652a75ed6af1234c58031b",
-  "native_module_sha256": "fee9ac5c4b018e9004bd09d6f94cbe0c609b8d364f6ffa16a52da11d2bd763ee",
+  "native_module_sha256": "f9c5509f23f143b24d0bcd7eec42969f082091dbc23b6a5ac470b368448b855d",
+  "native_validation_gate_sha256": "334e5274d2c2b067462ca12c17d1de54d1f9aa99bf4244b1114230b01a033143",
+  "optimization_fixture_seed": 2026120606,
+  "optimization_receipt_sha256": "c7e4377340a27216ba3adfdfa12a733d0199fe922002162c44fbe85dc5f23db4",
   "prior_tilt": {
     "commit": "8eefd37d694b5942fe60ec6d5c82ce97f3d2a450",
     "kernel_sha256": "f3ee0550460277750dfb431b7e329af653cf3f86094a1bf7b9e1b2aea3d73095"
@@ -88,5 +92,5 @@
     "SLIDING_WINDOW_IMPLEMENTATION_SPEC.md": "546638d910ef85d8bd6ca269204985896f148715a6800884e42690dbbbc9814f",
     "WCODEX_START_PROMPT.md": "68c78574a4616109a1cd56c699cb1694c19d661572bb1fbfbbd0626a8332093c"
   },
-  "wheel_sha256": "591ce8772bd46eda5364884a801da9ba060480aeee29b5256241710308d258f9"
+  "wheel_sha256": "87cedc4b28f2f3941261d80db472e70090ea3f4e7893e3829eb280ed5aabcca4"
 }

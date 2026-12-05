@@ -15,3 +15,9 @@ The window tests exercise causal access, matching graph identities, pending inte
 ## Production isolation
 
 The existing Conda MERO wheel failed one malformed-offset rejection test in the initial baseline. A wheel built from the unmodified host revision 4db2a4a and installed in an experiment-local staging directory passed the same filtered suite with 31 passing tests and 13 passing subtests. Its wheel SHA-256 was `6e7cb7da98e606d5e2a6aa19982fb1ec202a92647e709d0ebc752041a104e93f`. The production Conda installation and source tree were preserved. The investigation selects a clean revision-matched baseline for the post-integration smoke.
+
+The historical production contract requires its own simulator pin, ab548e7. The initial run against the newer experiment environment was rejected by the pinned production identity check. With the matching simulator wheel staged beside the baseline MERO wheel, the loader and the surface/BB72 smoke paths passed all three selected integration tests. The experiment continues to use simulator 2cd4c67.
+
+The optimized study kernel passed the same pinned Rust traces and all 26,048 native reference-window checks. A second whole-window state audit compared exact binary64 V2C/C2V, marginals, histories and hard/residual state for cold and exact-active variants on real BB144 streams.
+
+The optimized local gate also passed both CTest executables and 49 Python tests. Its native extension SHA-256 is recorded beside the independent fixture and validation receipts. [Production smoke log](../provenance/production_regression.log)

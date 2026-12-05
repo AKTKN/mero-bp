@@ -1,0 +1,65 @@
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found Python: /home/quantum_teresheys/anaconda3/envs/qec-decoder-sim/bin/python3.12 (found version "3.12.16") found components: Interpreter Development.Module
+-- Performing Test HAS_FLTO_AUTO
+-- Performing Test HAS_FLTO_AUTO - Success
+-- Found pybind11: /home/quantum_teresheys/anaconda3/envs/qec-decoder-sim/lib/python3.12/site-packages/pybind11/include (found version "3.1.0")
+-- Configuring done (1.4s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/quantum_teresheys/workspace/mero-bp/experiments/sliding_window_state_reuse/.build/validation
+Processing ./.
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: mero-bp-sliding-ablation
+  Building wheel for mero-bp-sliding-ablation (pyproject.toml): started
+  Building wheel for mero-bp-sliding-ablation (pyproject.toml): finished with status 'done'
+  Created wheel for mero-bp-sliding-ablation: filename=mero_bp_sliding_ablation-0.1.0-cp312-cp312-linux_x86_64.whl size=230027 sha256=591ce8772bd46eda5364884a801da9ba060480aeee29b5256241710308d258f9
+  Stored in directory: /tmp/pip-ephem-wheel-cache-da0zxfai/wheels/df/5d/45/213a27c0e38ffa09c6573edc4350b7d1e21fbfa9b2402eae0c
+Successfully built mero-bp-sliding-ablation
+591ce8772bd46eda5364884a801da9ba060480aeee29b5256241710308d258f9  .build/wheelhouse/mero_bp_sliding_ablation-0.1.0-cp312-cp312-linux_x86_64.whl
+Processing ./.build/wheelhouse/mero_bp_sliding_ablation-0.1.0-cp312-cp312-linux_x86_64.whl
+Installing collected packages: mero-bp-sliding-ablation
+  Attempting uninstall: mero-bp-sliding-ablation
+    Found existing installation: mero-bp-sliding-ablation 0.1.0
+    Uninstalling mero-bp-sliding-ablation-0.1.0:
+      Successfully uninstalled mero-bp-sliding-ablation-0.1.0
+Successfully installed mero-bp-sliding-ablation-0.1.0
+Installed native fee9ac5c4b018e9004bd09d6f94cbe0c609b8d364f6ffa16a52da11d2bd763ee and verified simulator files 263
+usage: cli.py [-h] [--root ROOT] [--outputs OUTPUTS]
+              {reference,validate,run,analyze,archive} ...
+
+Validate, run, resume, analyze, and archive the local sliding-window study.
+
+positional arguments:
+  {reference,validate,run,analyze,archive}
+    reference           Run the pinned Gong BB72 conformance and sanity check
+    validate            Run native and Python tests and accept the reference
+                        gate
+    run                 Run or resume deterministic stages
+    analyze             Recount and plot all committed prefixes
+    archive             Package code, inputs, compact results, reports and
+                        figures
+
+options:
+  -h, --help            show this help message and exit
+  --root ROOT           Independent experiment source directory
+  --outputs OUTPUTS     Run root, default ROOT/outputs
+conformance: zero discrepancies across 1024 paired BB72 shots; E=39 U=0
+wide: zero discrepancies across 64 paired BB72 shots; E=2 U=0
+stride_tail: zero discrepancies across 64 paired BB72 shots; E=1 U=0
+independent_sanity: zero discrepancies across 4096 paired BB72 shots; E=169 U=0
+[1/9] Building CXX object CMakeFiles/sliding_core.dir/cpp/kernel.cpp.o
+[2/9] Building CXX object CMakeFiles/sliding_core.dir/cpp/window.cpp.o
+[3/9] Linking CXX static library libsliding_core.a
+[4/9] Building CXX object CMakeFiles/test_kernel.dir/tests/cpp/test_kernel.cpp.o
+[5/9] Building CXX object CMakeFiles/test_window.dir/tests/cpp/test_window.cpp.o
+[6/9] Linking CXX executable test_kernel
+[7/9] Linking CXX executable test_window
+[8/9] Building CXX object CMakeFiles/_sliding_native.dir/cpp/bindings.cpp.o
+[9/9] Linking CXX shared module _sliding_native.cpython-312-x86_64-linux-gnu.so
+/home/quantum_teresheys/workspace/mero-bp/experiments/sliding_window_state_reuse/outputs/native_tests.log
+/home/quantum_teresheys/workspace/mero-bp/experiments/sliding_window_state_reuse/outputs/python_tests.log

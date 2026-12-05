@@ -1,0 +1,91 @@
+.FF                                                                      [100%]
+=================================== FAILURES ===================================
+_______________ test_native_minimal_standard_circuits[surface-1] _______________
+
+family = 'surface', observables = 1
+tmp_path = PosixPath('/tmp/pytest-of-quantum_teresheys/pytest-17/test_native_minimal_standard_c0')
+
+    @pytest.mark.parametrize(("family", "observables"), (("surface", 1), ("bb72", 12)))
+    def test_native_minimal_standard_circuits(family, observables, tmp_path):
+>       installed_identity()
+
+tests/integration/test_native.py:173:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def installed_identity() -> dict:
+        """Return installed scientific package identities for a receipt or resource profile."""
+        simulator = _package_digest("qec_decoder_sim")
+        if simulator != SIMULATOR_PACKAGE_SHA256:
+>           raise ValueError(f"Installed qec-decoder-sim package differs from {SIMULATOR_COMMIT}")
+E           ValueError: Installed qec-decoder-sim package differs from ab548e71034f02f7458d0dd035e20768a6c8b319
+
+experiments/sliding_window_state_reuse/.build/production-oracle/mero_bp/benchmark/run.py:66: ValueError
+________________ test_native_minimal_standard_circuits[bb72-12] ________________
+
+family = 'bb72', observables = 12
+tmp_path = PosixPath('/tmp/pytest-of-quantum_teresheys/pytest-17/test_native_minimal_standard_c1')
+
+    @pytest.mark.parametrize(("family", "observables"), (("surface", 1), ("bb72", 12)))
+    def test_native_minimal_standard_circuits(family, observables, tmp_path):
+>       installed_identity()
+
+tests/integration/test_native.py:173:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def installed_identity() -> dict:
+        """Return installed scientific package identities for a receipt or resource profile."""
+        simulator = _package_digest("qec_decoder_sim")
+        if simulator != SIMULATOR_PACKAGE_SHA256:
+>           raise ValueError(f"Installed qec-decoder-sim package differs from {SIMULATOR_COMMIT}")
+E           ValueError: Installed qec-decoder-sim package differs from ab548e71034f02f7458d0dd035e20768a6c8b319
+
+experiments/sliding_window_state_reuse/.build/production-oracle/mero_bp/benchmark/run.py:66: ValueError
+=========================== short test summary info ============================
+FAILED tests/integration/test_native.py::test_native_minimal_standard_circuits[surface-1]
+FAILED tests/integration/test_native.py::test_native_minimal_standard_circuits[bb72-12]
+2 failed, 1 passed, 10 deselected in 0.67s
+commit
+Processing ./.build/production-simulator
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+  /home/quantum_teresheys/anaconda3/envs/qec-decoder-sim/lib/python3.12/site-packages/setuptools/config/_apply_pyprojecttoml.py:82: BuildBackendWarning: `project.license` as a TOML table is deprecated
+  !!
+
+          ********************************************************************************
+          Please use a simple string containing a SPDX expression for `project.license`. You can also use `project.license-files`. (Both options available on setuptools>=77.0.0).
+
+          By 2027-Feb-18, you need to update your project and remove deprecated calls
+          or your builds will no longer be supported.
+
+          See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+          ********************************************************************************
+
+  !!
+    corresp(dist, value, root_dir)
+Building wheels for collected packages: qec-decoder-sim
+  Building wheel for qec-decoder-sim (pyproject.toml): started
+  Building wheel for qec-decoder-sim (pyproject.toml): finished with status 'done'
+  /home/quantum_teresheys/anaconda3/envs/qec-decoder-sim/lib/python3.12/site-packages/setuptools/config/_apply_pyprojecttoml.py:82: BuildBackendWarning: `project.license` as a TOML table is deprecated
+  !!
+
+          ********************************************************************************
+          Please use a simple string containing a SPDX expression for `project.license`. You can also use `project.license-files`. (Both options available on setuptools>=77.0.0).
+
+          By 2027-Feb-18, you need to update your project and remove deprecated calls
+          or your builds will no longer be supported.
+
+          See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+          ********************************************************************************
+
+  !!
+    corresp(dist, value, root_dir)
+  Created wheel for qec-decoder-sim: filename=qec_decoder_sim-0.1.0-py3-none-any.whl size=399038 sha256=ccc34e6cd38b2b8e1f2269f1dfb3e3deb009d533701826fe3df670fe41c6c68c
+  Stored in directory: /tmp/pip-ephem-wheel-cache-pas7l40x/wheels/b5/0a/6e/859dc052b1c04fc7c75fead7d8272369c4bec6d9ff7894b539
+Successfully built qec-decoder-sim
+Processing ./.build/production-wheel/qec_decoder_sim-0.1.0-py3-none-any.whl
+Installing collected packages: qec-decoder-sim
+Successfully installed qec-decoder-sim-0.1.0
+.ss                                                                      [100%]
+1 passed, 2 skipped, 10 deselected in 0.36s
+...                                                                      [100%]
+3 passed, 10 deselected in 10.00s
