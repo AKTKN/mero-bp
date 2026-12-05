@@ -1,0 +1,4 @@
+main_prefix_shots: 10000
+transfer_modes: [marginal_seed, full_state_boundary_reset, full_state_active]
+window_cap: [[3, 256], [12, 256], [6, 64], [6, 1024]]
+stride: 1

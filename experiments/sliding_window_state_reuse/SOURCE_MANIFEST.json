@@ -1,0 +1,92 @@
+{
+  "compile_flags": [
+    "C++17",
+    "-O3",
+    "-fno-fast-math",
+    "-ffp-contract=off"
+  ],
+  "compiler": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+  "environment": {
+    "ldpc": {
+      "origin": "/home/quantum_teresheys/anaconda3/envs/qec-decoder-sim/lib/python3.12/site-packages",
+      "version": "2.4.1"
+    },
+    "mero-bp": {
+      "origin": "/home/quantum_teresheys/anaconda3/envs/qec-decoder-sim/lib/python3.12/site-packages",
+      "version": "0.1.0.dev0"
+    },
+    "mero-bp-sliding-ablation": {
+      "origin": "/home/quantum_teresheys/anaconda3/envs/qec-decoder-sim/lib/python3.12/site-packages",
+      "version": "0.1.0"
+    },
+    "numpy": {
+      "origin": "/home/quantum_teresheys/anaconda3/envs/qec-decoder-sim/lib/python3.12/site-packages",
+      "version": "2.5.5"
+    },
+    "priortilt-rs": {
+      "origin": "/home/quantum_teresheys/anaconda3/envs/qec-decoder-sim/lib/python3.12/site-packages",
+      "version": "1.0.0"
+    },
+    "psutil": {
+      "origin": "/home/quantum_teresheys/anaconda3/envs/qec-decoder-sim/lib/python3.12/site-packages",
+      "version": "7.2.2"
+    },
+    "pyarrow": {
+      "origin": "/home/quantum_teresheys/anaconda3/envs/qec-decoder-sim/lib/python3.12/site-packages",
+      "version": "26.0.1"
+    },
+    "pybind11": {
+      "origin": "/home/quantum_teresheys/anaconda3/envs/qec-decoder-sim/lib/python3.12/site-packages",
+      "version": "3.1.0"
+    },
+    "qec-decoder-sim": {
+      "origin": "/home/quantum_teresheys/anaconda3/envs/qec-decoder-sim/lib/python3.12/site-packages",
+      "version": "0.1.0"
+    },
+    "relay-bp": {
+      "origin": "/home/quantum_teresheys/anaconda3/envs/qec-decoder-sim/lib/python3.12/site-packages",
+      "version": "0.3.0"
+    },
+    "rsmf": {
+      "origin": "/home/quantum_teresheys/anaconda3/envs/qec-decoder-sim/lib/python3.12/site-packages",
+      "version": "0.2.1"
+    },
+    "scipy": {
+      "origin": "/home/quantum_teresheys/anaconda3/envs/qec-decoder-sim/lib/python3.12/site-packages",
+      "version": "1.18.1"
+    },
+    "stim": {
+      "origin": "/home/quantum_teresheys/anaconda3/envs/qec-decoder-sim/lib/python3.12/site-packages",
+      "version": "1.16.0"
+    }
+  },
+  "gong": {
+    "commit": "05d6b1f478f2b044effdc7477278647dfb99db07",
+    "reference_circuit_hash": "9af4b3ff806905e1f1bd416c47a5a667949f7132979ba5fb11a0c52318453f47"
+  },
+  "host_repo": {
+    "commit": "4db2a4a7540e10fa3e43e320e82162969d2b49ee",
+    "research_branch": "research/sliding-window-state-reuse"
+  },
+  "ldpc_wheel_sha256": "b49b8b14413ec0d4c68c4f5a9bcaff0232363aed71652a75ed6af1234c58031b",
+  "native_module_sha256": "fee9ac5c4b018e9004bd09d6f94cbe0c609b8d364f6ffa16a52da11d2bd763ee",
+  "prior_tilt": {
+    "commit": "8eefd37d694b5942fe60ec6d5c82ce97f3d2a450",
+    "kernel_sha256": "f3ee0550460277750dfb431b7e329af653cf3f86094a1bf7b9e1b2aea3d73095"
+  },
+  "python": "3.12.16 (main, Oct 26 2026, 11:37:43) [GCC 15.3.0]",
+  "relay": {
+    "commit": "5eb5b8fc61b2169066962ef90e4a6826024b5565",
+    "kernel_sha256": "9c47d4e6af9d7c03aa1ec718c756df13ef1de2311a44e3979fdb54ac612485ea",
+    "relay_sha256": "813306a9f53abc52f19b2d6c4e2aee4ee6e397b57d90bac3104b9b3d9fb821f7"
+  },
+  "simulator": {
+    "commit": "2cd4c672c0aef7a5bfde666969e120e1e7254891",
+    "installed_python_files_matching": 263
+  },
+  "source_spec_sha256": {
+    "SLIDING_WINDOW_IMPLEMENTATION_SPEC.md": "546638d910ef85d8bd6ca269204985896f148715a6800884e42690dbbbc9814f",
+    "WCODEX_START_PROMPT.md": "68c78574a4616109a1cd56c699cb1694c19d661572bb1fbfbbd0626a8332093c"
+  },
+  "wheel_sha256": "591ce8772bd46eda5364884a801da9ba060480aeee29b5256241710308d258f9"
+}

@@ -1,0 +1,16 @@
+code: BB72
+distance: 6
+p: 0.004
+repetitions: 6
+physical_memory: Z
+window: 3
+stride: 1
+method: 0
+shortening: false
+bp_cap: 200
+ms_scaling_factor: 1.0
+osd_method: OSD_CS
+osd_order: 10
+conformance_shots: 1024
+sanity_shots: 4096
+seed: 2026120603
