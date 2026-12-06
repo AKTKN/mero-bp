@@ -1,6 +1,6 @@
 # Sliding-window state reuse
 
-**Validation passed; paired main study running locally.** The release gate includes both native CTest targets, 49 Python tests, 43 exact pinned-source kernel comparisons, and native replay on 26,048 reference windows. The production loader and its surface/BB72 smoke passed under their original pins. [Validation](docs/VALIDATION_REPORT.md)
+**Local study paused at a verified checkpoint. The 96-CPU PBS continuation is staged.** The release gate includes both native CTest targets, 49 Python tests, 43 exact pinned-source kernel comparisons, and native replay on 26,048 reference windows. The production loader and its surface/BB72 smoke passed under their original pins. [Validation](docs/VALIDATION_REPORT.md)
 
 - Debug reference BB72: 1,024 and 4,096 independent paired shots, both with strictly zero driver discrepancies. The W4/F1 and W3/F2 checks also agreed on 64 shots each.
 - BB144 smoke: 256 physical streams over 18 arms. Exact-active endpoints and histogram bins matched dense parents on all streams. [Smoke figure archive](outputs/smoke_report/)
@@ -8,4 +8,8 @@
 - Optimized native main uses one thread per worker and a shared eight-core affinity, with a 32-shot microbatch. Independent exact replay measured 1.12–1.16× single-thread speedups. BB144 primary projection is about 11.5 h at ideal eight-worker utilization, with diagnostics additional. This is a projection, not measured completion time.
 - The frozen main target is 200,000 joint physical streams and 2,000,000 decoder-stream evaluations. Diagnostic configurations add 480,000 decoder-stream evaluations on the first 10,000 physical IDs.
 
-Current committed ranges are in `outputs/{main,diagnostics}/completion_ledger.json`. The local supervisor updates `outputs/pipeline_status.txt` and writes the current execution log to `outputs/pipeline.log`. On restart, reissue `bash scripts/run_to_completion.sh` from this directory. The supervisor proceeds through diagnostics, rsmf export and the reproduction bundle after the primary stage.
+The local runner drained submitted work and exited with status 130 on 2026-12-06 at 09:15:52 JST. Its main ledger contains 410 contiguous blocks on physical IDs `[0, 104960)`, covering 104,960 physical shots and 1,049,600 decoder evaluations. This leaves 95,040 primary shots and the full diagnostic stage.
+
+The checksummed transfer archive is staged at `$HOME/research/mero-bp/cluster/sliding-window-state-reuse/inbox/checkpoint.tar` on the cluster. A separate local restore passed bitwise sampler checks on six physical blocks and matched native outputs for three saved shots across all ten arms. The cluster admission reproduces these checks before executing either stage. [PBS configuration and submission commands](cluster/README.md)
+
+The cluster job is unsubmitted. The checkpoint archive contains the original scientific manifest and validation gate. Local progress and resource receipts remain under `outputs/main/`, `outputs/pipeline_status.txt`, and `outputs/cluster_stage/`.
