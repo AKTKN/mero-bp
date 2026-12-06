@@ -2,7 +2,7 @@
 
 The deployment lives at `$HOME/research/mero-bp/cluster/sliding-window-state-reuse`. The nearby research checkout and all existing jobs retain their own files and runtime. This folder contains an independent sparse GitHub checkout of the study branch, submission wrapper, runtime profile, immutable checkpoint in `inbox/`, wheels and logs. The coordinator restores the checkpoint into `outputs/` during the first compute-node allocation.
 
-The job requests one node, 96 CPUs, 64 GiB, and 12 hours. It reserves one CPU slot for the coordinator and uses up to 95 one-thread native workers under a 48 GiB application limit. The runtime can reduce worker admission when measured memory requires it. The scheduler can choose any eligible single node. PBS allocation and container affinity are verified before execution.
+The job requests one node with 96 CPUs and 256 GiB. It reserves one CPU slot for the coordinator and uses up to 95 one-thread native workers under a 192 GiB application limit. PBS allocation and container affinity are verified before execution. The production profile omits a walltime request and an application deadline. Site-imposed scheduler limits still apply.
 
 ## Submission commands
 
@@ -15,14 +15,20 @@ cd "$HOME/research/mero-bp/cluster/sliding-window-state-reuse"
   -o "$PWD/logs/preflight.out" run_sliding_window.pbs
 ```
 
-The 96-CPU continuation verifies the same admission gate and finishes the frozen primary and diagnostic stages:
+The 96-CPU continuation runs the admission gate and uses the enlarged primary target of 2,000,000 physical shots:
 
 ```bash
 cd "$HOME/research/mero-bp/cluster/sliding-window-state-reuse"
 /opt/pbs/bin/qsub -o "$PWD/logs/continuation.out" run_sliding_window.pbs
 ```
 
-Capture the scheduler job ID and inspect its actual terminal status before resubmitting. Reuse this directory and immutable input checkpoint. Completed shards are validated and skipped. The current common prefix and exact completed ranges are stored in `outputs/main/completion_ledger.json` and `outputs/diagnostics/completion_ledger.json`. Job-specific admission receipts are under `outputs/pbs_receipts/`. The runner stops new work before walltime and drains its active source blocks into durable storage.
+Capture the scheduler job ID and inspect its actual terminal status before resubmitting. Reuse this directory and immutable input checkpoint. Completed shards are validated and skipped. The current common prefix and exact completed ranges are stored in `outputs/main/completion_ledger.json` and `outputs/diagnostics/completion_ledger.json`. Job-specific admission receipts are under `outputs/pbs_receipts/`. Each completed shard is published durably. Aggregate ledgers refresh at most every 30 seconds during active commits and at exit. A stop signal or an optional `SW_WALLTIME_SECONDS` deadline stops new submissions and allows active blocks to drain. A scheduler kill can leave in-flight blocks to be repeated.
+
+## Point and shot budget
+
+The primary study uses one physical point, Gong BB144 Z memory at `p=0.003` with 48 extraction rounds and a `z_only` decoding view. Its ten paired arms use W6/F1/B256. Diagnostics reuse the first 10,000 physical IDs for eight alternative transfer arms and four ten-arm window/cap settings. The separate BB72 verification remains a recorded validation point.
+
+The initial 200,000-shot plan was extended to 2,000,000 after the local pause, when physical IDs `[0, 104960)` were already available. The original manifest remains recoverable as `outputs/checkpoint_main_manifest.json`. The active manifest records the amended shot target, with the same physical model, global shot IDs, seeds, and ten-arm roster. The admission gate verifies saved sampler bytes against both targets, including the original terminal-block prefix. Configure a target between 200,000 and 2,000,000 with `SW_MAIN_SHOTS` before the first production launch. A subsequent job uses the same active target.
 
 ## Portable numeric admission
 
@@ -32,10 +38,12 @@ The cluster coordinator calls the original locked local worker, topology builder
 
 ## Readout
 
-After the job has reached a terminal state, transfer the staged `outputs/` to a separate local directory and verify it using the original environment. Export tables and rsmf figures from the installed analysis CLI.
+Each 256-shot source block has `shot_metrics.parquet` for per-shot, per-arm endpoints and work counters, `window_iteration_histograms.parquet` for per-window aggregated counts, and a `receipt.json` with provenance and checksums. The final block can be shorter. Each stage stores its manifest, completion ledger, and resource summary as JSON.
+
+After the job has reached a terminal state, transfer the staged `outputs/` to a separate local directory. Use the analysis code from this branch with the local Conda environment to export CSV summaries, a consolidated histogram Parquet, JSON metadata, the Markdown report, and rsmf figures in PDF and PNG.
 
 ```bash
-$HOME/anaconda3/envs/qec-decoder-sim/bin/python -m mero_bp_sliding_ablation.cli \
-  --root "$HOME/workspace/mero-bp/experiments/sliding_window_state_reuse" \
-  --outputs /path/to/copied/outputs analyze
+cd "$HOME/workspace/mero-bp/experiments/sliding_window_state_reuse"
+PYTHONPATH="$PWD/src" "$HOME/anaconda3/envs/qec-decoder-sim/bin/python" \
+  -m mero_bp_sliding_ablation.analysis /path/to/copied/outputs
 ```

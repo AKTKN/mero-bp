@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 #PBS -N mero-sw-96
-#PBS -l select=1:ncpus=96:mem=64gb
-#PBS -l walltime=12:00:00
+#PBS -l select=1:ncpus=96:mem=256gb
 #PBS -j oe
 set -euo pipefail
 
@@ -21,11 +20,15 @@ source "$stage/runtime.conf"
 
 mode=${SLIDING_MODE:-run}
 [[ $mode == run || $mode == preflight ]] || die 'Set SLIDING_MODE to run or preflight'
-for name in SW_CPUS SW_WORKERS SW_MEMORY_GIB SW_MICROBATCH SW_WALLTIME_SECONDS; do
+for name in SW_CPUS SW_WORKERS SW_MEMORY_GIB SW_MICROBATCH; do
     [[ ${!name} =~ ^[1-9][0-9]{0,5}$ ]] || die "$name must be a positive decimal integer"
 done
-(( SW_CPUS <= 96 && SW_WORKERS < SW_CPUS && SW_MEMORY_GIB <= 48 &&
-    SW_MICROBATCH <= 256 && SW_WALLTIME_SECONDS <= 37800 )) ||
+[[ $SW_MAIN_SHOTS =~ ^[1-9][0-9]{0,6}$ ]] ||
+    die 'SW_MAIN_SHOTS must be a positive decimal integer'
+[[ -z $SW_WALLTIME_SECONDS || $SW_WALLTIME_SECONDS =~ ^[1-9][0-9]{0,17}$ ]] ||
+    die 'SW_WALLTIME_SECONDS must be empty or a positive decimal integer'
+(( SW_CPUS <= 96 && SW_WORKERS < SW_CPUS && SW_MEMORY_GIB <= 192 &&
+    SW_MICROBATCH <= 256 && SW_MAIN_SHOTS >= 200000 && SW_MAIN_SHOTS <= 2000000 )) ||
     die 'Runtime overrides exceed study bounds or leave no coordinator slot'
 
 export QEC_EXEC=${QEC_EXEC:-$HOME/containers/qec-decoder/bin/qec-exec}
@@ -47,14 +50,17 @@ read -r allocated_cpu allocated_bytes extra <<< "$allocation"
 
 private_venv=$(bash "$root/cluster/prepare_runtime.sh" "$stage")
 export QEC_VENV="$private_venv"
-remaining=$((SW_WALLTIME_SECONDS - (SECONDS - start)))
-(( remaining > 0 )) || die 'Runtime preparation exhausted the job budget'
-printf 'sliding-window mode=%s job=%s cpus=%s workers=%s budget=%sGiB remaining=%ss\n' \
-    "$mode" "$PBS_JOBID" "$SW_CPUS" "$SW_WORKERS" "$SW_MEMORY_GIB" "$remaining"
+remaining=0
+if [[ -n $SW_WALLTIME_SECONDS ]]; then
+    remaining=$((SW_WALLTIME_SECONDS - (SECONDS - start)))
+    (( remaining > 0 )) || die 'Runtime preparation exhausted the job budget'
+fi
+printf 'sliding-window mode=%s job=%s cpus=%s workers=%s budget=%sGiB main_shots=%s walltime_seconds=%s\n' \
+    "$mode" "$PBS_JOBID" "$SW_CPUS" "$SW_WORKERS" "$SW_MEMORY_GIB" "$SW_MAIN_SHOTS" "$remaining"
 
 exec "$QEC_EXEC" python -I -B "$root/cluster/driver.py" \
     --root "$root" --inputs "$stage/inbox" --outputs "$stage/outputs" \
     --cpus "$SW_CPUS" --workers "$SW_WORKERS" --memory-gib "$SW_MEMORY_GIB" \
     --allocation-cpus "$allocated_cpu" --allocation-bytes "$allocated_bytes" \
     --job-id "$PBS_JOBID" --microbatch "$SW_MICROBATCH" \
-    --walltime-seconds "$remaining" --mode "$mode"
+    --main-shots "$SW_MAIN_SHOTS" --walltime-seconds "$remaining" --mode "$mode"

@@ -2,6 +2,7 @@
 # Isolated qec-exec simulator: no scheduler, Apptainer or pip invocation.
 set -euo pipefail
 
+unset SW_CPUS SW_WORKERS SW_MEMORY_GIB SW_MICROBATCH SW_MAIN_SHOTS SW_WALLTIME_SECONDS
 root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd -P)
 fixture=$(mktemp -d)
 trap 'rm -rf -- "$fixture"' EXIT
@@ -23,11 +24,12 @@ cat > "$QEC_EXEC" <<'MOCK'
 set -euo pipefail
 printf '%s\n' "$*" >> "$MOCK_LOG"
 if [[ ${1:-} == '--check-pbs' ]]; then
-    (( ${MOCK_CPUS:-96} >= $2 && 64 >= $3 )) || exit 2
+    (( ${MOCK_CPUS:-96} >= $2 && ${MOCK_GIB:-256} >= $3 )) || exit 2
     exit 0
 fi
 if [[ $1 == --pbs-allocation ]]; then
-    printf '%s %s\n' "${MOCK_CPUS:-96}" "$((64 * 1024**3))"
+    if [[ -n ${MOCK_DELAY_SECONDS:-} ]]; then sleep "$MOCK_DELAY_SECONDS"; fi
+    printf '%s %s\n' "${MOCK_CPUS:-96}" "$((${MOCK_GIB:-256} * 1024**3))"
     exit 0
 fi
 [[ $1 == python && $2 == -I && $3 == -B ]]
@@ -55,10 +57,15 @@ case $1 in
         ;;
     *)
         [[ -f $QEC_VENV/private-installed && $1 == "$PBS_O_WORKDIR/repo/experiments/sliding_window_state_reuse/cluster/driver.py" ]]
-        [[ " $* " == *' --cpus 96 --workers 95 --memory-gib 48 --allocation-cpus 96 --allocation-bytes 68719476736 '* ]]
+        [[ " $* " == *' --cpus 96 --workers 95 --memory-gib 192 --allocation-cpus 96 --allocation-bytes 274877906944 '* ]]
+        [[ " $* " == *" --main-shots ${SW_MAIN_SHOTS:-2000000} "* ]]
         [[ "${*: -2}" == '--mode preflight' ]]
         remaining=${*: -3:1}
-        (( remaining > 0 && remaining <= 37800 ))
+        if [[ -n ${SW_WALLTIME_SECONDS:-} ]]; then
+            (( remaining > 0 && remaining <= SW_WALLTIME_SECONDS ))
+        else
+            [[ $remaining == 0 ]]
+        fi
         printf 'MOCK_DRIVER_OK\n'
         ;;
 esac
@@ -68,6 +75,9 @@ chmod +x "$QEC_EXEC"
 pbs="$root/cluster/run_sliding_window.pbs"
 prepare="$root/cluster/prepare_runtime.sh"
 for script in "$pbs" "$prepare" "$root/cluster/runtime.conf"; do bash -n "$script"; done
+grep -Fxq '#PBS -l select=1:ncpus=96:mem=256gb' "$pbs"
+if grep -q '^#PBS.*walltime' "$pbs"; then exit 1; fi
+printf 'PASS: 96 slots and 256 GiB with no explicit PBS walltime\n'
 if env -u PBS_JOBID -u PBS_O_WORKDIR -u PBS_NODEFILE bash "$pbs" >"$fixture/failed.log" 2>&1; then
     exit 1
 fi
@@ -76,22 +86,28 @@ printf 'PASS: no allocation refuses before touching runtime\n'
 
 export PBS_JOBID=42.mock PBS_O_WORKDIR="$stage" PBS_NODEFILE="$fixture/nodefile" SLIDING_MODE=preflight
 if MOCK_CPUS=95 bash "$pbs" >"$fixture/failed.log" 2>&1; then exit 1; fi
+if MOCK_GIB=191 bash "$pbs" >"$fixture/failed.log" 2>&1; then exit 1; fi
 [[ ! -e $stage/runtime ]]
 printf 'PASS: inadequate allocation refuses before private setup\n'
 if SW_WORKERS=96 bash "$pbs" >"$fixture/failed.log" 2>&1; then exit 1; fi
 [[ ! -e $stage/runtime ]]
 printf 'PASS: reserve one coordinator CPU slot\n'
-if SW_WALLTIME_SECONDS=37801 bash "$pbs" >"$fixture/failed.log" 2>&1; then exit 1; fi
+if SW_MAIN_SHOTS=199999 bash "$pbs" >"$fixture/failed.log" 2>&1; then exit 1; fi
+if SW_MAIN_SHOTS=2000001 bash "$pbs" >"$fixture/failed.log" 2>&1; then exit 1; fi
+if SW_WALLTIME_SECONDS=0 bash "$pbs" >"$fixture/failed.log" 2>&1; then exit 1; fi
 [[ ! -e $stage/runtime ]]
-printf 'PASS: protect the 90-minute drain margin\n'
+printf 'PASS: invalid shot target and explicit nonpositive limit refused\n'
 
 bash "$pbs" >"$fixture/first.log" 2>&1
-bash "$pbs" >"$fixture/second.log" 2>&1
+SW_MAIN_SHOTS=200000 SW_WALLTIME_SECONDS=86400 bash "$pbs" >"$fixture/second.log" 2>&1
 grep -q '^MOCK_DRIVER_OK$' "$fixture/first.log"
 grep -q '^MOCK_DRIVER_OK$' "$fixture/second.log"
 [[ $(grep -c '^python -I -B -m pip ' "$MOCK_LOG") == 1 && ! -e $stage/outputs ]]
 grep -q 'Reusing the private venv' "$fixture/second.log"
-printf 'PASS: exact offline private install once and preflight handoff twice\n'
+printf 'PASS: default unlimited application time and 2,000,000 shots, finite smoke override and private reuse\n'
+if SW_WALLTIME_SECONDS=1 MOCK_DELAY_SECONDS=2 bash "$pbs" >"$fixture/failed.log" 2>&1; then exit 1; fi
+grep -q 'Runtime preparation exhausted the job budget' "$fixture/failed.log"
+printf 'PASS: finite override accounts for setup time\n'
 
 printf 'unverified changes\n' >> "$wheel"
 if bash "$pbs" >"$fixture/failed.log" 2>&1; then exit 1; fi

@@ -2,13 +2,22 @@
 
 import csv
 import json
+from types import SimpleNamespace
 
 import numpy as np
 import pyarrow as pa
 import pyarrow.parquet as pq
 import pytest
-from mero_bp_sliding_ablation.analysis import analyze, arm_row, comparison
-from mero_bp_sliding_ablation.analysis_reader import StageData, sha256
+from mero_bp_sliding_ablation.analysis import (
+    FAMILIES,
+    MAIN_CONFIGURATION,
+    POLICY_ROLES,
+    analyze,
+    arm_row,
+    comparison,
+    stage_complete,
+)
+from mero_bp_sliding_ablation.analysis_reader import StageData, StageManifest, sha256
 from mero_bp_sliding_ablation.analysis_stats import exact_interval, nearest_rank_p99, per_round
 
 CONFIG = "W3_F1_B2"
@@ -218,3 +227,89 @@ def test_boundary_statistics():
     assert nearest_rank_p99(values) == 0
     values[-2] = 256
     assert nearest_rank_p99(values) == 256
+
+
+@pytest.mark.parametrize(
+    ("target", "configured_rows"),
+    [(200_000, 2_000_000), (2_000_000, 20_000_000)],
+)
+def test_main_progress_and_plan_follow_its_manifest(tmp_path, target, configured_rows):
+    main = tmp_path / "main"
+    main.mkdir()
+    primary_arms = [
+        {
+            "configuration": MAIN_CONFIGURATION,
+            "decoder_family": family,
+            "transfer_mode": mode,
+            "clock_policy": "window_local" if mode in ("cold", "messages") else "persistent",
+        }
+        for family in FAMILIES
+        for mode in (("cold", "messages") if family == "standard" else tuple(POLICY_ROLES))
+    ]
+    manifest = {
+        "stage": "main",
+        "target_shots": target,
+        "planned_decoder_streams": configured_rows,
+        "repetitions": 48,
+        "identity": {},
+        "sample_set_id": "main-sample",
+        "arms": primary_arms,
+        "configurations": [{"id": MAIN_CONFIGURATION, "window": 6, "stride": 1, "cap": 256}],
+    }
+    (main / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+    if target == 2_000_000:
+        original = tmp_path / "checkpoint_main_manifest.json"
+        original.write_text(
+            json.dumps({**manifest, "target_shots": 200_000, "planned_decoder_streams": 2_000_000}),
+            encoding="utf-8",
+        )
+        (tmp_path / "checkpoint_origin.json").write_text(
+            json.dumps(
+                {
+                    "manifest_sha256": sha256(original),
+                    "common_prefix": 104_960,
+                    "completed_shots": 104_960,
+                    "completed_decoder_streams": 1_049_600,
+                }
+            ),
+            encoding="utf-8",
+        )
+
+    # Reports limited to other stages still display the immutable main workload.
+    full = analyze(tmp_path, figures=False)
+    selected = analyze(tmp_path, output=tmp_path / "selected", figures=False, stages=("pilot",))
+    assert full["stages"]["main"]["common_prefix_shots"] == 0
+    assert "main" not in selected["stages"]
+    assert (
+        full["study_plan"]["main"]
+        == selected["study_plan"]["main"]
+        == {
+            "target_shots": target,
+            "arm_count": 10,
+            "planned_decoder_streams": configured_rows,
+            "from_manifest": True,
+        }
+    )
+    report = (tmp_path / "selected/EXPERIMENT_REPORT.md").read_text(encoding="utf-8")
+    assert f"The main manifest specifies {target:,} physical streams" in report
+    assert f"or {configured_rows:,} decoder-stream executions." in report
+    amendment = full["checkpoint_amendment"]
+    if target == 2_000_000:
+        assert amendment == selected["checkpoint_amendment"]
+        assert amendment["previous_target_shots"] == 200_000
+        assert amendment["amended_target_shots"] == 2_000_000
+        assert amendment["inherited_common_prefix_shots"] == 104_960
+        assert amendment["inherited_decoder_streams"] == 1_049_600
+        assert set(amendment["receipts"]) == {
+            "checkpoint_main_manifest.json",
+            "checkpoint_origin.json",
+        }
+        assert "after the first 104,960 paired streams had been committed" in report
+    else:
+        assert amendment is None
+    assert not full["primary_complete"]
+
+    locked = StageManifest.load(main)
+    assert not stage_complete(SimpleNamespace(manifest=locked, prefix=104_960))
+    assert stage_complete(SimpleNamespace(manifest=locked, prefix=200_000)) == (target == 200_000)
+    assert stage_complete(SimpleNamespace(manifest=locked, prefix=target))

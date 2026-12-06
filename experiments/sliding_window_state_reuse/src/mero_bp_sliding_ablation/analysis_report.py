@@ -412,17 +412,53 @@ def sensitivity_section(paired):
     )
 
 
+def amendment_section(amendment, output, run_root):
+    previous = amendment["previous_target_shots"]
+    current = amendment["amended_target_shots"]
+    prefix = amendment["inherited_common_prefix_shots"]
+    lines = [
+        "## Main target amendment",
+        (
+            f"The main target changed from {previous:,} to {current:,} physical streams."
+            if prefix is None
+            else f"The main target changed from {previous:,} to {current:,} physical streams "
+            f"after the first {prefix:,} paired streams had been committed."
+        ),
+        (
+            "The checkpoint and amended plan use physical sample set "
+            f"`{amendment['sample_set_id']}`."
+        ),
+    ]
+    labels = {
+        "checkpoint_main_manifest.json": "Original main manifest",
+        "checkpoint_origin.json": "Checkpoint origin and committed ranges",
+    }
+    lines.append(
+        "\n".join(
+            "- " + citation(run_root / record["path"], output, labels[name])
+            for name, record in amendment["receipts"].items()
+        )
+    )
+    return "\n\n".join(lines)
+
+
 def write_report(output, run_root, stages, points, phases, paired, manifest):
     state = (
         "COMPLETE"
         if manifest["primary_complete"] and manifest["diagnostics_complete"]
         else "PARTIAL"
     )
+    plans = manifest["study_plan"]
+    main, diagnostics = (plans[name] for name in ("main", "diagnostics"))
+    main_kind = "manifest" if main["from_manifest"] else "default plan"
+    diagnostic_kind = "manifest" if diagnostics["from_manifest"] else "default plan"
     stage_rows = []
     for name in ("smoke", "pilot", "main", "diagnostics"):
         current = manifest["stages"].get(name)
         if not current:
-            stage_rows.append((name, "Unavailable", "—", "—", "—", "—", "—"))
+            plan = plans.get(name)
+            progress = f"— / {plan['target_shots']:,}" if plan else "Unavailable"
+            stage_rows.append((name, progress, "—", "—", "—", "—", "—"))
             continue
         stage_rows.append(
             (
@@ -439,9 +475,11 @@ def write_report(output, run_root, stages, points, phases, paired, manifest):
         "# Sliding-window state reuse on BB144",
         (
             f"**{state}**. This report audits the complete committed physical-ID prefix across the "
-            "declared arms of each available stage. The planned main sample is 200,000 physical streams "
-            "across ten primary arms, or 2,000,000 decoder-stream executions. The fixed diagnostics "
-            "and sensitivity plan adds 480,000 executions on the matched main prefix."
+            f"declared arms of each available stage. The main {main_kind} specifies "
+            f"{main['target_shots']:,} physical streams across {main['arm_count']:,} "
+            f"primary arms, or {main['planned_decoder_streams']:,} decoder-stream executions. "
+            f"The diagnostics {diagnostic_kind} specifies {diagnostics['planned_decoder_streams']:,} "
+            f"additional executions on the first {diagnostics['target_shots']:,} main physical streams."
         ),
         "## Validation",
         validation_section(output, run_root),
@@ -484,6 +522,8 @@ def write_report(output, run_root, stages, points, phases, paired, manifest):
             "descriptive without a multiplicity adjustment."
         ),
     ]
+    if manifest["checkpoint_amendment"]:
+        parts.insert(2, amendment_section(manifest["checkpoint_amendment"], output, run_root))
     for stage in ("main", "pilot"):
         rows = [p for p in points if p["stage"] == stage]
         if not rows:

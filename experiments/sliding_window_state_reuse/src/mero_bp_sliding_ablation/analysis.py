@@ -13,7 +13,7 @@ import numpy as np
 import pyarrow as pa
 import pyarrow.parquet as pq
 
-from .analysis_reader import KNOWN_STAGES, StageData, read_json, sha256
+from .analysis_reader import KNOWN_STAGES, StageData, StageManifest, read_json, sha256
 from .analysis_stats import (
     BOOTSTRAP_REPLICATES,
     BOOTSTRAP_SEED,
@@ -26,8 +26,9 @@ from .analysis_stats import (
 )
 
 MAIN_CONFIGURATION = "W6_F1_B256"
-MAIN_SHOTS = 200_000
+DEFAULT_MAIN_TARGET = 2_000_000
 DIAGNOSTIC_SHOTS = 10_000
+DIAGNOSTIC_ARM_COUNT = 48
 FAMILIES = ("standard", "prior_tilt", "relay")
 WORK_FIELDS = ("total_iterations", "edge_outputs")
 POLICY_ROLES = {
@@ -474,6 +475,89 @@ def check_stage_identity(stages):
             raise ValueError(f"{primary.name} does not declare all ten frozen primary arms")
 
 
+def stage_complete(stage):
+    """A reported stage is complete only when its own target prefix was audited."""
+    return bool(stage and 0 < stage.prefix == stage.manifest.target_shots)
+
+
+def study_plan(run_root, index):
+    plan = {}
+    for name, fallback_target, fallback_arm_count in (
+        ("main", DEFAULT_MAIN_TARGET, 10),
+        ("diagnostics", DIAGNOSTIC_SHOTS, DIAGNOSTIC_ARM_COUNT),
+    ):
+        directory = run_root / name
+        manifest = index[name].manifest if name in index else None
+        if manifest is None and (directory / "manifest.json").is_file():
+            # A selective analysis can display the planned workload without loading its shards.
+            manifest = StageManifest.load(directory)
+        target = fallback_target if manifest is None else manifest.target_shots
+        arm_count = fallback_arm_count if manifest is None else len(manifest.arms)
+        planned_rows = target * arm_count
+        if (
+            manifest is not None
+            and manifest.document.get("planned_decoder_streams", planned_rows) != planned_rows
+        ):
+            raise ValueError(
+                f"{name} manifest workload does not equal target shots times arm count"
+            )
+        plan[name] = {
+            "target_shots": target,
+            "arm_count": arm_count,
+            "planned_decoder_streams": planned_rows,
+            "from_manifest": manifest is not None,
+        }
+    return plan
+
+
+def checkpoint_amendment(run_root, plan):
+    """Identify an extended study inheriting a previously observed checkpoint."""
+    if not plan["from_manifest"]:
+        return None
+    sources = {}
+    for filename in ("checkpoint_main_manifest.json", "checkpoint_origin.json"):
+        for directory in (run_root, run_root / "main"):
+            path = directory / filename
+            if path.is_file():
+                sources[filename] = path
+                break
+    original_path = sources.get("checkpoint_main_manifest.json")
+    if original_path is None:
+        return None
+    original = read_json(original_path)
+    original_target = original["target_shots"]
+    if plan["target_shots"] == original_target:
+        return None
+    current = read_json(run_root / "main/manifest.json")
+    if original["sample_set_id"] != current["sample_set_id"]:
+        raise ValueError("Target amendment uses a different checkpoint sample set")
+    origin = (
+        read_json(sources["checkpoint_origin.json"]) if "checkpoint_origin.json" in sources else {}
+    )
+    receipts = {
+        name: {"path": path.relative_to(run_root).as_posix(), "sha256": sha256(path)}
+        for name, path in sources.items()
+    }
+    expected_original_sha = origin.get("manifest_sha256")
+    if (
+        expected_original_sha is not None
+        and expected_original_sha != receipts["checkpoint_main_manifest.json"]["sha256"]
+    ):
+        raise ValueError("Previous main manifest differs from the checkpoint origin receipt")
+    prefix = origin.get("common_prefix")
+    if prefix is not None and (type(prefix) is not int or not 0 <= prefix <= original_target):
+        raise ValueError("The inherited common prefix is outside the former main target")
+    return {
+        "previous_target_shots": original_target,
+        "amended_target_shots": plan["target_shots"],
+        "inherited_common_prefix_shots": prefix,
+        "inherited_completed_shots": origin.get("completed_shots"),
+        "inherited_decoder_streams": origin.get("completed_decoder_streams"),
+        "sample_set_id": current["sample_set_id"],
+        "receipts": receipts,
+    }
+
+
 def analyze(
     run_root,
     output=None,
@@ -499,6 +583,8 @@ def analyze(
         loaded = [StageData.load(stage, Path(scratch)) for stage in available]
         check_stage_identity(loaded)
         index = {s.manifest.name: s for s in loaded}
+        plan = study_plan(run_root, index)
+        amendment = checkpoint_amendment(run_root, plan["main"])
         arms = [arm for stage in loaded for arm in stage.arms.values() if arm.prefix]
         diagnostic_prefix = index["diagnostics"].prefix if "diagnostics" in index else 0
         paired = [
@@ -537,11 +623,12 @@ def analyze(
             "bootstrap_seed": BOOTSTRAP_SEED,
             "bootstrap_replicates": bootstrap_replicates,
             "stages": resources["stages"],
-            "primary_complete": bool(index.get("main") and index["main"].prefix >= MAIN_SHOTS),
-            "diagnostics_complete": bool(
-                index.get("diagnostics")
-                and index["diagnostics"].prefix >= DIAGNOSTIC_SHOTS
-                and len(index["diagnostics"].arms) == 48
+            "study_plan": plan,
+            "checkpoint_amendment": amendment,
+            "primary_complete": stage_complete(index.get("main")),
+            "diagnostics_complete": (
+                stage_complete(index.get("diagnostics"))
+                and plan["diagnostics"]["arm_count"] == DIAGNOSTIC_ARM_COUNT
             ),
             "physical_id_join": "(sample_set_id, shot_id), with truth equality checked",
             "products": products,

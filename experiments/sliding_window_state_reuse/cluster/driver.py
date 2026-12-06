@@ -19,6 +19,9 @@ from concurrent.futures import FIRST_COMPLETED, ProcessPoolExecutor, wait
 from pathlib import Path
 from time import monotonic
 
+MAX_MAIN_SHOTS = 2_000_000
+SUMMARY_INTERVAL_SECONDS = 30
+
 for name in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS",
              "NUMEXPR_NUM_THREADS", "RAYON_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"):
     os.environ[name] = "1"
@@ -97,9 +100,25 @@ def restore(inputs, outputs, package):
                 original["ranges"] == package["checkpoint"]["ranges"], "checkpoint range receipt differs")
         require(runner.file_digest(target / "main/manifest.json") == package["checkpoint"]["manifest_sha256"],
                 "paused main manifest differs")
+        shutil.copyfile(target / "main/manifest.json", target / "checkpoint_main_manifest.json")
+        with (target / "checkpoint_main_manifest.json").open("rb") as handle:
+            os.fsync(handle.fileno())
         runner.write_json(target / "checkpoint_origin.json", package["checkpoint"])
         target.rename(outputs)
         runner.sync_dir(outputs.parent)
+
+
+def checkpoint_manifest(outputs, package):
+    reference = outputs / "checkpoint_main_manifest.json"
+    if not reference.is_file():
+        # Accept a restore completed by the original preflight script.
+        original = outputs / "main/manifest.json"
+        require(runner.file_digest(original) == package["checkpoint"]["manifest_sha256"],
+                "the saved checkpoint manifest is unavailable")
+        runner.write_json(reference, runner.read_json(original))
+    require(runner.file_digest(reference) == package["checkpoint"]["manifest_sha256"],
+            "the saved checkpoint manifest differs")
+    return runner.read_json(reference)
 
 
 def select_portable_llrs(doc, study, stored):
@@ -177,7 +196,26 @@ def admission(study, witnesses):
             "replayed_decoder_streams": len(witnesses["endpoint_shots"]) * len(study.decoders)}
 
 
-def execute_stage(outputs, doc, study, args, affinity, memory, deadline, stopped):
+def extend_main(source, study, target, witnesses):
+    require(source["target_shots"] <= target <= MAX_MAIN_SHOTS,
+            "main shot target must be between the original target and 2,000,000")
+    if target == source["target_shots"]:
+        return source
+    sampler = study.profile.make_sampler(source["identity"]["sampling_seed"], target)
+    require(sampler.sample_set_id == source["sample_set_id"], "an extended target changed sampling identity")
+    for entry in witnesses["sample_blocks"]:
+        block = sampler.block(entry["block"])
+        first, stop = entry["range"]
+        count = stop - first
+        require(block.shot_start == first and block.shot_stop >= stop
+                and digest_bytes(block.packed_detectors[:count]) == entry["detector_sha256"]
+                and digest_bytes(block.actual_obs_value[:count]) == entry["truth_sha256"],
+                "the extended sampler changed a saved detector or truth witness")
+    study.samplers = sampler
+    return {**source, "target_shots": target, "planned_decoder_streams": target * len(source["arms"])}
+
+
+def execute_stage(outputs, doc, study, args, affinity, memory, deadline, stopped, *, used=None):
     path = outputs / doc["stage"]
     path.mkdir(exist_ok=True)
     shards = path / "shards"
@@ -187,7 +225,8 @@ def execute_stage(outputs, doc, study, args, affinity, memory, deadline, stopped
         require(runner.read_json(manifest) == doc, f"existing {doc['stage']} manifest differs")
     else:
         runner.write_json(manifest, doc)
-    used = runner.committed_shards(shards, doc)
+    if used is None:
+        used = runner.committed_shards(shards, doc)
     pending = deque(i for i in range(math.ceil(doc["target_shots"] / runner.BLOCK)) if i not in used)
     baseline = runner.observation_memory()
     per_worker = baseline + 64 * 2**20 + doc["identity"]["prepared_native_bytes_upper_bound"]
@@ -196,15 +235,15 @@ def execute_stage(outputs, doc, study, args, affinity, memory, deadline, stopped
     started, peak = monotonic(), baseline
 
     def period_end():
-        return stopped[0] or monotonic() >= deadline or peak >= memory
+        return stopped[0] or (deadline is not None and monotonic() >= deadline) or peak >= memory
 
-    def commit():
+    def publish():
         return runner.resources(path, used, doc, peak, affinity, workers, args.microbatch,
                                 memory, monotonic() - started)
 
-    print(f"{doc['stage']}: {len(pending)} remaining source blocks, {workers} workers; dirty inputs preserved",
-          flush=True)
-    interrupted = False
+    print(f"{doc['stage']}: {len(pending)} remaining source blocks, {workers} workers", flush=True)
+    prefix = publish()
+    last_summary = monotonic()
     try:
         if pending and not period_end():
             with ProcessPoolExecutor(max_workers=workers, mp_context=mp.get_context("fork"),
@@ -223,16 +262,18 @@ def execute_stage(outputs, doc, study, args, affinity, memory, deadline, stopped
                         result = done.result()
                         require(result[2]["start"] == block * runner.BLOCK, "unexpected worker range")
                         used[block] = runner.checkpoint(shards, doc, result)
-                        prefix = commit()
+                        while prefix < doc["target_shots"] and prefix // runner.BLOCK in used:
+                            prefix = used[prefix // runner.BLOCK]["stop"]
                         print(f"{doc['stage']}: committed block {block}; common prefix {prefix}", flush=True)
-                    if period_end():
-                        interrupted = True
-                # Stop submitting at the configured deadline or external signal.
-                # In-flight 256-shot ranges are drained into the same durable store.
+                    if ready and monotonic() - last_summary >= SUMMARY_INTERVAL_SECONDS:
+                        publish()
+                        last_summary = monotonic()
+                # Shard publication is durable before the periodic summary is refreshed.
+                # In-flight blocks drain into the same store after a stop request.
     finally:
-        prefix = commit()
+        prefix = publish()
     require(peak < memory, f"observed RSS surpassed application cap: {peak} >= {memory}")
-    if prefix < doc["target_shots"] or interrupted:
+    if prefix < doc["target_shots"] or stopped[0]:
         print(f"{doc['stage']}: checkpointed {prefix}/{doc['target_shots']}; restart with this job script", flush=True)
         return False
     return True
@@ -246,17 +287,20 @@ def main():
         parser.add_argument(f"--{key}", type=int, required=True)
     parser.add_argument("--job-id", required=True)
     parser.add_argument("--microbatch", type=int, default=32)
+    parser.add_argument("--main-shots", type=int, default=MAX_MAIN_SHOTS)
     parser.add_argument("--mode", choices=("preflight", "run"), default="run")
     args = parser.parse_args()
-    require(1 <= args.microbatch <= runner.BLOCK and args.walltime_seconds > 0, "invalid batching or walltime")
+    require(1 <= args.microbatch <= runner.BLOCK and args.walltime_seconds >= 0, "invalid batching or walltime")
+    require(0 < args.main_shots <= MAX_MAIN_SHOTS, "invalid main shot target")
     require(args.job_id and Path(args.job_id).name == args.job_id and not args.job_id.startswith("."),
             "a safe, actual PBS job ID is required")
-    deadline = monotonic() + args.walltime_seconds
+    deadline = monotonic() + args.walltime_seconds if args.walltime_seconds else None
     affinity = allocate_cpus(args.cpus, args.workers, args.allocation_cpus)
     memory = args.memory_gib * 2**30
     require(0 < memory < args.allocation_bytes, "application memory must leave PBS allocation headroom")
     require(psutil.virtual_memory().available >= memory, "available memory is less than the configured application limit")
-    require(shutil.disk_usage(args.outputs.parent).free >= 512 * 2**20, "insufficient durable output space")
+    minimum_free = max(512 * 2**20, args.main_shots * 1024) if args.mode == "run" else 512 * 2**20
+    require(shutil.disk_usage(args.outputs.parent).free >= minimum_free, "insufficient durable output space")
     stopped = [False]
 
     def request_stop(_sig, _frame):
@@ -273,7 +317,7 @@ def main():
         require(runner.file_digest(args.inputs / "frozen_llr.npy") == package["frozen_llr_file_sha256"],
                 "channel prior artifact was changed")
         restore(args.inputs, args.outputs, package)
-        source = runner.read_json(args.outputs / "main/manifest.json")
+        source = checkpoint_manifest(args.outputs, package)
         gate = runner.read_json(args.outputs / "validation_gate.json")
         require(gate.get("passed") and gate.get("native_sha256") == package["native_sha256"] and
                 runner.file_digest(args.outputs / "validation_gate.json") == package["validation_gate_sha256"],
@@ -283,16 +327,27 @@ def main():
         with (args.outputs / ".writer.lock").open("ab") as writer:
             fcntl.flock(writer, fcntl.LOCK_EX | fcntl.LOCK_NB)
             doc, study, fallback = prepare(args.root, "main", source, args.inputs, args.microbatch)
-            prior = runner.committed_shards(args.outputs / "main/shards", source)
+            witness = admission(study, package)
+            doc = extend_main(doc, study, args.main_shots, package)
+            manifest = args.outputs / "main/manifest.json"
+            active = runner.read_json(manifest)
+            require(active == source or active == doc, "the existing main run has a different shot target or identity")
+            prior = runner.committed_shards(args.outputs / "main/shards", active)
+            require(all(row["stop"] == min(row["start"] + runner.BLOCK, args.main_shots)
+                        for row in prior.values()), "the extended target conflicts with an existing partial block")
             old = package["checkpoint"]["ranges"]
             require(all(int(first) // runner.BLOCK in prior and
                         prior[int(first) // runner.BLOCK]["stop"] == last for first, last in old),
                     "restored store lost original saved ranges")
-            witness = admission(study, package)
             runner.write_json(run_record / "admission.json", {
                 **witness, "job_id": args.job_id, "mode": args.mode, "affinity": affinity,
                 "application_memory_bytes": memory, "native_sha256": package["native_sha256"],
-                "main_manifest_sha256": runner.file_digest(args.outputs / "main/manifest.json"),
+                "checkpoint_main_manifest_sha256": package["checkpoint"]["manifest_sha256"],
+                "existing_main_manifest_sha256": runner.file_digest(manifest),
+                "checkpoint_main_target_shots": source["target_shots"],
+                "requested_main_target_shots": args.main_shots,
+                "extended_sampler_bitwise_blocks": len(package["sample_blocks"]) if doc != source else 0,
+                "application_walltime_seconds": args.walltime_seconds or None,
                 "runner_driver_sha256": runner.file_digest(__file__),
                 "portable_llr_superseded_host_sha256": fallback,
                 "restored_decoder_streams": sum(row["stop"]-row["start"] for row in prior.values()) * len(doc["arms"]),
@@ -300,7 +355,9 @@ def main():
             print(f"PBS admission passed: {witness}", flush=True)
             if args.mode == "preflight":
                 return 0
-            if not execute_stage(args.outputs, doc, study, args, affinity, memory, deadline, stopped):
+            if active != doc:
+                runner.write_json(manifest, doc)
+            if not execute_stage(args.outputs, doc, study, args, affinity, memory, deadline, stopped, used=prior):
                 return 130
             del study
             doc, study, _ = prepare(args.root, "diagnostics", source, args.inputs, args.microbatch)
