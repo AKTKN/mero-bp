@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+#PBS -N mero-sw-export
+#PBS -l select=1:ncpus=12:mem=32gb
+#PBS -l walltime=04:00:00
+#PBS -j oe
+set -euo pipefail
+
+[[ -n ${PBS_JOBID:-} && -n ${PBS_O_WORKDIR:-} && -r ${PBS_NODEFILE:-} ]]
+cd -- "$PBS_O_WORKDIR"
+post=$(pwd -P)
+exec > >(tee -a "$post/logs/runner-$PBS_JOBID.log") 2>&1
+stage=$(cd .. && pwd -P)
+study="$post/repo/experiments/sliding_window_state_reuse"
+mode=${EXPORT_MODE:-full}
+cpus=${EXPORT_CPUS:-12}
+workers=${EXPORT_WORKERS:-10}
+memory=${EXPORT_MEMORY_GIB:-24}
+for number in "$cpus" "$workers" "$memory"; do [[ $number =~ ^[1-9][0-9]{0,2}$ ]]; done
+(( cpus <= 96 && workers < cpus ))
+[[ $mode == pilot || $mode == full ]]
+exec 9>"$post/.aggregate.lock"
+flock -n 9
+QEC_EXEC=${QEC_EXEC:-$HOME/containers/qec-decoder/bin/qec-exec}
+"$QEC_EXEC" --check-pbs "$cpus" "$memory"
+receipt=("$stage"/runtime/venv-*.path)
+[[ ${#receipt[@]} == 1 && -f ${receipt[0]} ]]
+read -r QEC_VENV < "${receipt[0]}"
+[[ $QEC_VENV == "$stage/runtime/"* && -f $QEC_VENV/.ready ]]
+export QEC_VENV
+scratch_base=${TMPDIR:-"$post/scratch"}
+mkdir -p -- "$scratch_base"
+scratch=$(mktemp -d "$scratch_base/mero-sw-export.XXXXXXXX")
+trap 'if [[ -n $scratch && -d $scratch ]]; then rm -rf -- "$scratch"; fi' EXIT
+# The Python exporter owns and cleans its temporary dataset files.
+if [[ $scratch != "$HOME/"* ]]; then
+    export QEC_BIND_PATHS="$scratch${QEC_BIND_PATHS:+,$QEC_BIND_PATHS}"
+fi
+export MPLCONFIGDIR="$scratch/matplotlib"
+mkdir -p -- "$MPLCONFIGDIR"
+revision=$(git -C "$post/repo" rev-parse HEAD)
+[[ $(< "$post/source_revision.txt") == "$revision" && -z $(git -C "$post/repo" status --porcelain) ]]
+simulation=$(< "$stage/logs/submitted_job_id")
+args=(--source "$stage/outputs" --study "$study" --destination "$post/$mode"
+      --scratch "$scratch" --cpus "$cpus" --workers "$workers" --memory-gib "$memory"
+      --job-id "$PBS_JOBID" --revision "$revision"
+      --reference "$post/bb72_reference_receipt.json"
+      --simulation-receipt "$stage/logs/submission-$simulation.txt")
+if [[ $mode == pilot ]]; then
+    args+=(--pilot-blocks 2)
+else
+    state=$(/opt/pbs/bin/qstat -xf "$simulation")
+    grep -Eq '^[[:space:]]*job_state = F$' <<< "$state"
+    grep -Eq '^[[:space:]]*Exit_status = 0$' <<< "$state"
+    args+=(--pilot-receipt "$post/pilot/sliding_window_analysis_export/manifest.json")
+fi
+printf 'Aggregating %s with %s workers, source %s and revision %s\n' "$mode" "$workers" "$simulation" "$revision"
+status=0
+"$QEC_EXEC" python -I -B "$study/cluster/compact_export_entry.py" "${args[@]}" || status=$?
+printf 'Aggregation exit status %s\n' "$status"
+exit "$status"

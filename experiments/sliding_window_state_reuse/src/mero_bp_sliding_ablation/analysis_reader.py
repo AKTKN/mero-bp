@@ -6,6 +6,7 @@ import hashlib
 import json
 from collections import Counter
 from dataclasses import dataclass
+from itertools import islice
 from pathlib import Path
 
 import numpy as np
@@ -419,11 +420,11 @@ class Shard:
     receipt: dict
 
 
-def read_shards(manifest):
+def read_shards(manifest, *, limit=None):
     shards = []
-    for directory in sorted((manifest.directory / "shards").glob("[0-9]*")):
-        if not directory.is_dir() or not directory.name.isdecimal():
-            continue
+    paths = sorted((manifest.directory / "shards").glob("[0-9]*"))
+    directories = (path for path in paths if path.is_dir() and path.name.isdecimal())
+    for directory in islice(directories, limit):
         receipt = read_json(directory / "receipt.json")
         start, stop = receipt["start"], receipt["stop"]
         if (
