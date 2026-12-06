@@ -26,6 +26,9 @@ def read_table(path):
 
 def setup_figure():
     formatter = rsmf.setup(r"\documentclass[twocolumn,10pt]{revtex4-2}")
+    # rsmf selects PGF while loading its style. Keep those settings and choose
+    # Matplotlib's native renderers on compute nodes without a TeX installation.
+    plt.switch_backend("Agg")
     plt.rcParams["text.usetex"] = False
     return formatter.figure(wide=True, aspect_ratio=0.47)
 
@@ -34,9 +37,10 @@ def save(fig, directory, name):
     fig.savefig(
         directory / f"{name}.pdf",
         bbox_inches="tight",
+        backend="pdf",
         metadata={"CreationDate": None, "ModDate": None},
     )
-    fig.savefig(directory / f"{name}.png", dpi=180, bbox_inches="tight")
+    fig.savefig(directory / f"{name}.png", dpi=180, bbox_inches="tight", backend="agg")
     plt.close(fig)
 
 
