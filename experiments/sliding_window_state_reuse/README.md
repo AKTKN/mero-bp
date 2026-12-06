@@ -46,3 +46,7 @@ Stage outputs are under `outputs/{smoke,pilot,main,diagnostics}/`. Each complete
 The native live workspace retains the current and preceding window buffers. Precomputed, shared sparse window graphs duplicate overlap: their finite-source retention grows with both the stream and window width. This retention is measured separately from live workspace. The sampler can regenerate large source streams from frozen physical identity, fixed block geometry and the recorded Stim version.
 
 After the independent pilot and integrated validation are recorded, `bash scripts/run_to_completion.sh` resumes the remaining frozen native stages, renders the report and writes the bundle. It uses eight fixed CPU slots and one native kernel thread per worker. See `outputs/pipeline_status.txt` and the stage completion ledgers for progress. The main/diagnostic launcher allows a worker in each of the eight slots because the pilot coordinator spent almost all its time waiting for native blocks.
+
+## PBS continuation
+
+The separately staged [PBS handoff](cluster/README.md) uses the same native worker and immutable main run manifest. It validates binary portability and the paused data before admitting any continuation.

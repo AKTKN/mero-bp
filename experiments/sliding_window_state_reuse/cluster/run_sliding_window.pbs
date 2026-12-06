@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+#PBS -N mero-sw-96
+#PBS -l select=1:ncpus=96:mem=64gb
+#PBS -l walltime=12:00:00
+#PBS -j oe
+set -euo pipefail
+
+die() { printf 'sliding-window PBS: %s\n' "$*" >&2; exit 2; }
+
+[[ -n ${PBS_JOBID:-} && -n ${PBS_O_WORKDIR:-} && -r ${PBS_NODEFILE:-} ]] ||
+    die 'Run inside a PBS allocation from the staged study directory'
+start=$SECONDS
+cd -- "$PBS_O_WORKDIR"
+stage=$(pwd -P)
+root="$stage/repo/experiments/sliding_window_state_reuse"
+[[ -f $stage/runtime.conf && -f $root/cluster/driver.py ]] ||
+    die "Missing cluster checkout under $root"
+[[ -f $stage/inbox/stage_manifest.json && -f $stage/inbox/checkpoint.tar ]] ||
+    die "Missing staged checkpoint or input manifest under $stage/inbox"
+source "$stage/runtime.conf"
+
+mode=${SLIDING_MODE:-run}
+[[ $mode == run || $mode == preflight ]] || die 'Set SLIDING_MODE to run or preflight'
+for name in SW_CPUS SW_WORKERS SW_MEMORY_GIB SW_MICROBATCH SW_WALLTIME_SECONDS; do
+    [[ ${!name} =~ ^[1-9][0-9]{0,5}$ ]] || die "$name must be a positive decimal integer"
+done
+(( SW_CPUS <= 96 && SW_WORKERS < SW_CPUS && SW_MEMORY_GIB <= 48 &&
+    SW_MICROBATCH <= 256 && SW_WALLTIME_SECONDS <= 37800 )) ||
+    die 'Runtime overrides exceed study bounds or leave no coordinator slot'
+
+export QEC_EXEC=${QEC_EXEC:-$HOME/containers/qec-decoder/bin/qec-exec}
+export QEC_APPTAINER=${QEC_APPTAINER:-$HOME/.local/apptainer/bin/apptainer}
+export QEC_IMAGE=${QEC_IMAGE:-$HOME/containers/qec-decoder/python312-trixie.sif}
+export QEC_SHARED_VENV=${QEC_SHARED_VENV:-$HOME/containers/qec-decoder/venv}
+[[ -x $QEC_EXEC && -x $QEC_APPTAINER && -r $QEC_IMAGE &&
+   -f $QEC_SHARED_VENV/pyvenv.cfg ]] ||
+    die 'Missing the installed qec-exec, Apptainer, SIF or shared venv'
+
+"$QEC_EXEC" --check-pbs "$SW_CPUS" "$SW_MEMORY_GIB"
+allocation=$("$QEC_EXEC" --pbs-allocation)
+read -r allocated_cpu allocated_bytes extra <<< "$allocation"
+[[ $allocated_cpu =~ ^[1-9][0-9]{0,5}$ &&
+   $allocated_bytes =~ ^[1-9][0-9]{0,15}$ && -z $extra ]] ||
+    die 'Unexpected qec-exec allocation response'
+(( allocated_cpu >= SW_CPUS && allocated_bytes >= SW_MEMORY_GIB * 1024**3 )) ||
+    die 'Runtime exceeds the current single-node PBS allocation'
+
+private_venv=$(bash "$root/cluster/prepare_runtime.sh" "$stage")
+export QEC_VENV="$private_venv"
+remaining=$((SW_WALLTIME_SECONDS - (SECONDS - start)))
+(( remaining > 0 )) || die 'Runtime preparation exhausted the job budget'
+printf 'sliding-window mode=%s job=%s cpus=%s workers=%s budget=%sGiB remaining=%ss\n' \
+    "$mode" "$PBS_JOBID" "$SW_CPUS" "$SW_WORKERS" "$SW_MEMORY_GIB" "$remaining"
+
+exec "$QEC_EXEC" python -I -B "$root/cluster/driver.py" \
+    --root "$root" --inputs "$stage/inbox" --outputs "$stage/outputs" \
+    --cpus "$SW_CPUS" --workers "$SW_WORKERS" --memory-gib "$SW_MEMORY_GIB" \
+    --allocation-cpus "$allocated_cpu" --allocation-bytes "$allocated_bytes" \
+    --job-id "$PBS_JOBID" --microbatch "$SW_MICROBATCH" \
+    --walltime-seconds "$remaining" --mode "$mode"
