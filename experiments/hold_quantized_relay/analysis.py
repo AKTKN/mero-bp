@@ -305,7 +305,7 @@ def paired_tables(family, arms, matrices, shots, rate):
     return transitions, tests
 
 
-def aggregate(run):
+def aggregate(run, supplement=None):
     manifest = json.loads((run / "manifest.json").read_text(encoding="utf-8"))
     family, shots = manifest["family"], manifest["shots"]
     arms = FAMILIES[family]
@@ -331,6 +331,14 @@ def aggregate(run):
     executed = np.zeros(len(decoders), dtype=np.int64)
     executed[-1] = ref_iters.sum()
     diagnostics = Diagnostics(formats)
+    additional = defaultdict(list)
+    if supplement is not None:
+        with supplement.open(encoding="utf-8") as stream:
+            for line in stream:
+                record = json.loads(line)
+                if record["outcome"] != 2:
+                    raise ValueError("Supplemental diagnostics must be for non-converged shots")
+                additional[record["shot_id"]].append(record)
     covered = np.zeros(shots, dtype=bool)
     paths = sorted((run / "shards").glob("*/*.npz"))
     if not paths:
@@ -383,8 +391,13 @@ def aggregate(run):
                     minlength=3 * (CAP + 1),
                 ).reshape(3, -1)
                 _common.add_pair(matrices[col], outcome[:, col], labels)
-            if "diagnostics_json" in data:
-                diagnostics.add_chunk(json.loads(data["diagnostics_json"].item()), ids, iterations, outcome, arms)
+            records = json.loads(data["diagnostics_json"].item()) if "diagnostics_json" in data else []
+            if additional:
+                for shot in ids:
+                    records.extend(additional.pop(int(shot), ()))
+            diagnostics.add_chunk(records, ids, iterations, outcome, arms)
+    if additional:
+        raise ValueError("Supplemental diagnostic shots were not present in the run")
     if not covered.all():
         raise ValueError(f"Missing {int((~covered).sum())} committed shot IDs")
 
@@ -764,12 +777,15 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run", type=Path, help="Production checkpoint directory")
     parser.add_argument("report", type=Path, help="Output directory for CSV reports and PDF figures")
+    parser.add_argument("--nonconvergence-diagnostics", type=Path)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--no-plots", action="store_true", help="Only write the aggregate tables")
     mode.add_argument("--plot-only", action="store_true", help="Plot from existing report tables")
     args = parser.parse_args(argv)
+    if args.plot_only and args.nonconvergence_diagnostics:
+        parser.error("Supplemental diagnostics require aggregation before plotting")
     if not args.plot_only:
-        tables, traces, manifest, chunks = aggregate(args.run)
+        tables, traces, manifest, chunks = aggregate(args.run, args.nonconvergence_diagnostics)
         args.report.mkdir(parents=True, exist_ok=True)
         for name, rows in tables.items():
             _common.write_csv(args.report / name, rows)
@@ -785,6 +801,9 @@ def main(argv=None):
             "historical_baseline_sha256": _common.digest(args.run / "baseline.npz"),
             "timing_sha256": _common.digest(args.run / "timing.npz") if tables["timing.csv"] else None,
             "probes_sha256": _common.digest(args.run / "probes.jsonl") if (args.run / "probes.jsonl").exists() else None,
+            "supplemental_nonconvergence_sha256": (
+                _common.digest(args.nonconvergence_diagnostics) if args.nonconvergence_diagnostics else None
+            ),
             "rate_intervals": "Wilson score, 95%",
             "holm_correction": "Within this experiment and each metric at 18,080 iterations",
             "paired_matrix_axes": "Reference outcome rows and candidate outcome columns",

@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+#PBS -N hqr-diagnostics
+#PBS -q workq
+#PBS -l select=1:ncpus=8:mem=16gb
+#PBS -l walltime=00:30:00
+#PBS -j oe
+set -euo pipefail
+[[ ${PBS_JOBID:-} =~ ^[a-zA-Z0-9_.-]+$ && -r ${PBS_NODEFILE:-} && -n ${PBS_O_WORKDIR:-} ]]
+cd -- "$PBS_O_WORKDIR"
+stage=$(pwd -P)
+[[ $(sort -u "$PBS_NODEFILE" | wc -l) == 1 ]]
+source="$stage/supplement-source"
+[[ $(git -C "$source" rev-parse HEAD) == "$(<"$stage/SUPPLEMENT_SHA")" ]]
+[[ -z $(git -C "$source" status --porcelain --untracked-files=no) ]]
+experiment="$source/experiments/hold_quantized_relay"
+state="$stage/state"
+previous="$HOME/research/mero-bp-selective-memory-bb144/state"
+joblog="$stage/logs/$PBS_JOBID"
+qec="$HOME/containers/qec-decoder/bin/qec-exec"
+[[ -x $qec && -x "$HOME/.local/apptainer/bin/apptainer" &&
+   -r "$HOME/containers/qec-decoder/python312-trixie.sif" &&
+   -d "$HOME/containers/qec-decoder/venv" ]]
+"$qec" --check-pbs 8 16
+mkdir -p -- "$joblog"
+exec > >(tee "$joblog/job.log") 2>&1
+export MPLCONFIGDIR="$joblog/matplotlib"
+mkdir -p -- "$MPLCONFIGDIR"
+plot='import runpy, sys; del sys.argv[0]; sys.path.insert(0, sys.argv.pop(0)); runpy.run_path(sys.argv[0], run_name="__main__")'
+cd "$state"
+for family in A B; do
+    run="$state/production/$family"
+    supplement="$joblog/nonconvergence-$family.jsonl"
+    "$qec" python -B "$experiment/add_nonconvergence_diagnostics.py" \
+        "$previous" "$state/native" "$run" "$supplement" --workers 7
+    "$qec" python -B -c "$plot" "$state/dependencies" "$experiment/analysis.py" \
+        "$run" "$joblog/report-$family" --nonconvergence-diagnostics "$supplement"
+    first=$(<"$state/submissions/$family-analysis.jobid")
+    for name in summary.csv finite_budget_metrics.csv paired_mcnemar.csv paired_transitions.csv timing.csv work.csv; do
+        cmp -- "$joblog/report-$family/$name" "$stage/logs/$first/report/$name"
+    done
+    printf 'Verified unchanged accuracy, paired, timing and work tables for %s\n' "$family"
+done

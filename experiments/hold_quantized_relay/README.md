@@ -135,3 +135,10 @@ mechanism diagnostics. Sampled mechanism diagnostics use distinct
 deterministic strides for correct, wrong and non-converged outcomes.
 A separate fixed set of selected historical difficult shots is used
 to generate short trajectory probes without saving production states.
+
+The non-convergence supplement replays up to eight matched, already
+committed non-converged shots per arm beyond the stride-based sample.
+It uses the original binary hashes and verifies the stored stopping
+sweep and evaluator outcome. Its PBS job produces separate refreshed
+reports and verifies that the accuracy, paired, timing, and work tables
+are byte-for-byte equal to the first reports.

@@ -164,3 +164,25 @@ def test_end_to_end_figures(tmp_path, family, pdfs):
     manifest = json.loads((report / "analysis_manifest.json").read_text())
     assert manifest["shots_verified"] == 6
     assert manifest["timing_sha256"] and manifest["probes_sha256"]
+
+
+def test_matched_nonconvergence_supplement(tmp_path):
+    run = tmp_path / "b"
+    make_run(run, "B")
+    original, _, _, _ = analysis.aggregate(run)
+    extra = tmp_path / "extra.jsonl"
+    record = {"shot_id": 3, "decoder": "Q3-A0-Q6", "outcome": 2, "marginal_samples": 5, "marginal_zero": 2}
+    extra.write_text(json.dumps(record) + "\n")
+    updated, _, _, _ = analysis.aggregate(run, extra)
+    for key in ("summary.csv", "work.csv", "finite_budget_metrics.csv", "paired_mcnemar.csv", "timing.csv"):
+        assert updated[key] == original[key]
+    added = next(row for row in updated["diagnostics.csv"] if row["outcome"] == "non_convergence")
+    assert added["sampled_shots"] == 1
+    assert added["marginal_zero_fraction"] == 0.4
+    extra.write_text((json.dumps(record) + "\n") * 2)
+    with pytest.raises(ValueError, match="duplicate"):
+        analysis.aggregate(run, extra)
+    record["shot_id"] = 0
+    extra.write_text(json.dumps(record) + "\n")
+    with pytest.raises(ValueError, match="stored outcome"):
+        analysis.aggregate(run, extra)
