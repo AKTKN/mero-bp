@@ -1,0 +1,38 @@
+{
+  "code": "BB144",
+  "code_parameters": [144, 12, 12],
+  "memory_basis": "X",
+  "syndrome_extraction_rounds": 12,
+  "noise_model": "uniform_circuit_level",
+  "physical_error_rate": 0.0025,
+  "shots": 1000000,
+  "reference": {
+    "experiment_revision": "bdd90f19a52ed0c92e9a20237e2a99120d5995c5",
+    "production_manifest_sha256": "4d4fe52b221877a4cc2c4cf02bb67a153f53f38a5ab5f2b79bc2c533f7bf4bd7",
+    "analysis_job": "269783.CPUcluster-PRISM",
+    "matrix_model_hash": "065681b9efcb91390eb34df111bb891aea6b6b847266c311507c8835ac2a5bf4",
+    "raw_dem_sha256": "2bcbd7641ec9d7d35dd6d03364c41c700732e0481556cd6a7b4b26df53146e69",
+    "sample_set_id": "4b4e278cc639515a7a7d844f005a8e0bb817e87c9c2089137c19118a27888b5c",
+    "baseline_counts": [999829, 149, 22]
+  },
+  "decoder": {
+    "min_sum_alpha": 1.0,
+    "initial_iterations": 60,
+    "iterations_per_stage": 20,
+    "local_hybrid_switch_sweep": 121,
+    "maximum_total_iterations": 600,
+    "solutions_requested": 1,
+    "reset_messages_between_stages": false,
+    "error_prone_detection": {"history_window": 6, "threshold": 0.5, "cumulative": true},
+    "nonnegative_disordered_memory": {"distribution": "uniform", "lower": 0.0, "upper": 0.66},
+    "schedule_randomization": {"frequency": "every_sweep", "layer_method": "static_check_coloring"},
+    "rng_root_seed": 2026120803
+  },
+  "execution": {
+    "checkpoint_shots": 512,
+    "shards": 12,
+    "correct_diagnostic_stride": 32,
+    "failure_diagnostic_stride": 4,
+    "timing_shots": 2048
+  }
+}

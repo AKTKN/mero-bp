@@ -1,0 +1,93 @@
+#!/usr/bin/env bash
+#PBS -q workq
+#PBS -j oe
+set -euo pipefail
+
+[[ ${PBS_JOBID:-} =~ ^[a-zA-Z0-9_.-]+$ && -r ${PBS_NODEFILE:-} && -n ${PBS_O_WORKDIR:-} ]]
+cd -- "$PBS_O_WORKDIR"
+stage=$(pwd -P)
+source="$stage/source"
+experiment="$source/experiments/adaptive_local_bp"
+state="$stage/state"
+build="$state/native"
+reference="$HOME/research/mero-bp-selective-memory-bb144/state"
+dependencies="$HOME/research/mero-bp-selective-memory-bb144/dependencies.tar.gz"
+production="$state/production"
+joblog="$stage/logs/$PBS_JOBID"
+[[ $(sort -u "$PBS_NODEFILE" | wc -l) == 1 ]]
+[[ $(git -C "$source" rev-parse HEAD) == "$(<"$stage/SOURCE_SHA")" ]]
+[[ -z $(git -C "$source" status --porcelain --untracked-files=no) ]]
+
+qec="$HOME/containers/qec-decoder/bin/qec-exec"
+[[ -x $qec && -x "$HOME/.local/apptainer/bin/apptainer" &&
+   -r "$HOME/containers/qec-decoder/python312-trixie.sif" &&
+   -d "$HOME/containers/qec-decoder/venv" ]]
+mkdir -p -- "$joblog"
+exec > >(tee "$joblog/job.log") 2>&1
+export MPLCONFIGDIR="$joblog/matplotlib"
+mkdir -p -- "$MPLCONFIGDIR"
+
+action=${ALBP_ACTION:?Set ALBP_ACTION via submit.sh}
+case $action in
+    pilot) cpus=4; mem=16 ;;
+    production) cpus=96; mem=256 ;;
+    analysis) cpus=1; mem=16 ;;
+    *) printf 'Unrecognized action %s\n' "$action" >&2; exit 2 ;;
+esac
+"$qec" --check-pbs "$cpus" "$mem"
+printf 'job=%s host=%s action=%s source=%s allocation=%s\n' \
+    "$PBS_JOBID" "$(hostname)" "$action" "$(<"$stage/SOURCE_SHA")" "$("$qec" --pbs-allocation)"
+lscpu | awk '/^Architecture:|^Model name:|^CPU\(s\):/'
+cd -- "$state"
+python=("$qec" python -B)
+native_tests='import sys, pytest; sys.path.insert(0, sys.argv[1]); raise SystemExit(pytest.main(["-q", *sys.argv[2:]]))'
+plot='import runpy, sys; del sys.argv[0]; sys.path.insert(0, sys.argv.pop(0)); runpy.run_path(sys.argv[0], run_name="__main__")'
+
+case $action in
+    pilot)
+        exec 9>"$state/.pilot.lock"
+        flock -n 9
+        printf "%s  %s\n" 09ab8d7e9b21520a12c2de20395b6f014cc9dcada1253473fc5a0f10fe5eff2e "$dependencies" | sha256sum -c -
+        tar -xzf "$dependencies" -C "$state"
+        (cd "$state/dependencies" && sha256sum --quiet -c SHA256SUMS)
+        if [[ ! -s "$build/build.json" ]]; then
+            "${python[@]}" "$experiment/build_native.py" "$build" --dependencies "$state/dependencies"
+        fi
+        test -s "$reference/production/manifest.json"
+        test -s "$reference/prepared/provenance.json"
+        "${python[@]}" -c "$native_tests" "$build" "$experiment/tests/test_native.py"
+        "${python[@]}" -c "$native_tests" "$state/dependencies" "$experiment/tests/test_analysis.py"
+        "${python[@]}" "$experiment/smoke.py" "$reference" "$build" "$joblog/smoke" --workers 3
+        "${python[@]}" -c "$plot" "$state/dependencies" "$experiment/analysis.py" \
+            "$joblog/smoke/resumed" "$joblog/smoke/report"
+        "${python[@]}" "$experiment/campaign.py" init "$reference" "$build" "$production"
+        "${python[@]}" -c '
+import json, pathlib, sys
+path = pathlib.Path(sys.argv[1])
+report = json.loads(path.read_text())
+peak = report["peak_worker_rss_kib"] * 1024
+projected = 96 * peak + (24 << 30)
+if projected > int(0.8 * (256 << 30)):
+    raise ValueError("Measured smoke RSS exceeds the production admission estimate")
+print(json.dumps({"smoke_peak_worker_rss_bytes": peak, "projected_with_reserve_bytes": projected}))
+' "$joblog/smoke/validation.json" >"$joblog/admission.json"
+        cp -- "$joblog/smoke/validation.json" "$state/pilot-validation.json.pending"
+        mv -- "$state/pilot-validation.json.pending" "$state/pilot-validation.json"
+        ;;
+    production)
+        [[ -s "$state/pilot-validation.json" && -s "$production/manifest.json" ]]
+        # Reserve one of the 96 slots for the checkpoint coordinator.
+        "${python[@]}" "$experiment/campaign.py" run "$reference" "$build" "$production" \
+            --workers 95 --rank "${ALBP_RANK:?Missing production node rank}" --nodes "${ALBP_NODES:?Missing node count}"
+        ;;
+    analysis)
+        exec 9>"$state/.analysis.lock"
+        flock -n 9
+        [[ -s "$state/pilot-validation.json" && -s "$production/manifest.json" ]]
+        if [[ ! -s "$production/timing.npz" ]]; then
+            "${python[@]}" "$experiment/campaign.py" time "$reference" "$build" "$production"
+        fi
+        "${python[@]}" -c "$plot" "$state/dependencies" "$experiment/analysis.py" \
+            "$production" "$joblog/report"
+        ;;
+esac

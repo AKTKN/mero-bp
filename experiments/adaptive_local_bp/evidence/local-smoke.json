@@ -1,0 +1,96 @@
+{
+  "baseline_replay_matches": 42,
+  "decoder_rows": 3328,
+  "diagnostic_records": 10,
+  "early_stop_counts_ms_and_pdm": [
+    226,
+    241
+  ],
+  "elapsed_seconds": 55.50424315399869,
+  "hybrid_switch_exercised": true,
+  "max_sweeps": [
+    600,
+    122,
+    115,
+    116,
+    109,
+    116,
+    600,
+    600,
+    600,
+    600,
+    600,
+    600,
+    600
+  ],
+  "outcome_counts": {
+    "MS-F": [
+      254,
+      0,
+      2
+    ],
+    "MS-GL": [
+      256,
+      0,
+      0
+    ],
+    "MS-GS": [
+      256,
+      0,
+      0
+    ],
+    "MS-LL": [
+      256,
+      0,
+      0
+    ],
+    "MS-LL-LS": [
+      256,
+      0,
+      0
+    ],
+    "MS-LS": [
+      256,
+      0,
+      0
+    ],
+    "PDM-F": [
+      246,
+      0,
+      10
+    ],
+    "PDM-GL": [
+      248,
+      0,
+      8
+    ],
+    "PDM-GS": [
+      247,
+      0,
+      9
+    ],
+    "PDM-INIT-LL-LS": [
+      254,
+      0,
+      2
+    ],
+    "PDM-LL": [
+      246,
+      0,
+      10
+    ],
+    "PDM-LL-LS": [
+      246,
+      0,
+      10
+    ],
+    "PDM-LS": [
+      247,
+      0,
+      9
+    ]
+  },
+  "peak_worker_rss_kib": 69776,
+  "shots": 256,
+  "standalone_matched_shots": 42
+}
