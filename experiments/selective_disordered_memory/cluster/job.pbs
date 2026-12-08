@@ -40,7 +40,7 @@ lscpu | awk '/^Architecture:|^Model name:|^CPU\(s\):/'
 cd -- "$state"
 python=("$qec" python -B)
 native_tests='import sys, pytest; sys.path.insert(0, sys.argv[1]); raise SystemExit(pytest.main(["-q", *sys.argv[2:]]))'
-plot='import runpy, sys; sys.path.insert(0, sys.argv.pop(1)); runpy.run_path(sys.argv[0], run_name="__main__")'
+plot='import runpy, sys; del sys.argv[0]; sys.path.insert(0, sys.argv.pop(0)); runpy.run_path(sys.argv[0], run_name="__main__")'
 
 case $action in
     pilot)
