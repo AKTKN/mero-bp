@@ -1,0 +1,138 @@
+{
+  "confirmed_k1_against_rust_and_historical_shots": 32,
+  "family_a": {
+    "diagnostic_records": 4,
+    "family": "A",
+    "max_sweeps": [
+      722,
+      751,
+      835,
+      5913
+    ],
+    "mean_executed_sweeps": [
+      42.1875,
+      47.6875,
+      76.625,
+      544.9375
+    ],
+    "observed_batch_seconds": 23.550996101999772,
+    "outcome_counts": {
+      "SH-20": [
+        32,
+        0,
+        0
+      ],
+      "SH-3": [
+        32,
+        0,
+        0
+      ],
+      "SH-6": [
+        32,
+        0,
+        0
+      ],
+      "SH-LEG": [
+        32,
+        0,
+        0
+      ]
+    },
+    "rows": 128,
+    "serial_seconds": 11.357687869000074,
+    "shots": 32
+  },
+  "family_b": {
+    "diagnostic_records": 11,
+    "family": "B",
+    "max_sweeps": [
+      350,
+      296,
+      537,
+      114,
+      359,
+      363,
+      159,
+      157,
+      361,
+      173,
+      368
+    ],
+    "mean_executed_sweeps": [
+      33.625,
+      88.59375,
+      35.625,
+      26.96875,
+      29.59375,
+      29.875,
+      21.40625,
+      21.0,
+      29.9375,
+      21.90625,
+      28.0625
+    ],
+    "observed_batch_seconds": 16.113080347000505,
+    "outcome_counts": {
+      "GAMMA-Q6": [
+        32,
+        0,
+        0
+      ],
+      "Q3-2A0-Q6": [
+        32,
+        0,
+        0
+      ],
+      "Q3-A0-Q6": [
+        32,
+        0,
+        0
+      ],
+      "Q4-2A0-Q6": [
+        32,
+        0,
+        0
+      ],
+      "Q4-A0-Q3": [
+        32,
+        0,
+        0
+      ],
+      "Q4-A0-Q6": [
+        32,
+        0,
+        0
+      ],
+      "Q5-2A0-Q6": [
+        32,
+        0,
+        0
+      ],
+      "Q5-A0-Q3": [
+        32,
+        0,
+        0
+      ],
+      "Q5-A0-Q6": [
+        32,
+        0,
+        0
+      ],
+      "Q6-2A0-Q6": [
+        32,
+        0,
+        0
+      ],
+      "Q6-A0-Q6": [
+        32,
+        0,
+        0
+      ]
+    },
+    "rows": 352,
+    "serial_seconds": 5.664987050000491,
+    "shots": 32
+  },
+  "peak_worker_rss_kib": 137648,
+  "reference_relay_max_sweeps": 277
+}

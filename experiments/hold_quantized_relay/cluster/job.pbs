@@ -1,0 +1,98 @@
+#!/usr/bin/env bash
+#PBS -q workq
+#PBS -j oe
+set -euo pipefail
+
+[[ ${PBS_JOBID:-} =~ ^[a-zA-Z0-9_.-]+$ && -r ${PBS_NODEFILE:-} && -n ${PBS_O_WORKDIR:-} ]]
+cd -- "$PBS_O_WORKDIR"
+stage=$(pwd -P)
+source="$stage/source"
+experiment="$source/experiments/hold_quantized_relay"
+state="$stage/state"
+build="$state/native"
+previous="$HOME/research/mero-bp-selective-memory-bb144/state"
+dependencies="$HOME/research/mero-bp-selective-memory-bb144/dependencies.tar.gz"
+joblog="$stage/logs/$PBS_JOBID"
+[[ $(sort -u "$PBS_NODEFILE" | wc -l) == 1 ]]
+[[ $(git -C "$source" rev-parse HEAD) == "$(<"$stage/SOURCE_SHA")" ]]
+[[ -z $(git -C "$source" status --porcelain --untracked-files=no) ]]
+
+qec="$HOME/containers/qec-decoder/bin/qec-exec"
+[[ -x $qec && -x "$HOME/.local/apptainer/bin/apptainer" &&
+   -r "$HOME/containers/qec-decoder/python312-trixie.sif" &&
+   -d "$HOME/containers/qec-decoder/venv" ]]
+mkdir -p -- "$joblog"
+exec > >(tee "$joblog/job.log") 2>&1
+export MPLCONFIGDIR="$joblog/matplotlib"
+mkdir -p -- "$MPLCONFIGDIR"
+action=${HQR_ACTION:?Set HQR_ACTION via submit.sh}
+family=${HQR_FAMILY:-}
+case $action in
+    pilot) cpus=4; mem=16 ;;
+    production) cpus=96; mem=256 ;;
+    analysis) cpus=1; mem=16 ;;
+    *) printf 'Unknown action %s\n' "$action" >&2; exit 2 ;;
+esac
+if [[ $action != pilot ]]; then
+    [[ $family == A || $family == B ]]
+    test -s "$state/pilot-validation.json"
+fi
+"$qec" --check-pbs "$cpus" "$mem"
+printf 'job=%s host=%s action=%s family=%s source=%s allocation=%s\n' \
+    "$PBS_JOBID" "$(hostname)" "$action" "$family" "$(<"$stage/SOURCE_SHA")" "$("$qec" --pbs-allocation)"
+lscpu | awk '/^Architecture:|^Model name:|^CPU\(s\):/'
+cd -- "$state"
+python=("$qec" python -B)
+test_runner='import sys, pytest; sys.path[:0] = sys.argv[1:3]; raise SystemExit(pytest.main(["-q", *sys.argv[3:]]))'
+plot='import runpy, sys; del sys.argv[0]; sys.path.insert(0, sys.argv.pop(0)); runpy.run_path(sys.argv[0], run_name="__main__")'
+case $action in
+    pilot)
+        exec 9>"$state/.pilot.lock"
+        flock -n 9
+        printf '%s  %s\n' 09ab8d7e9b21520a12c2de20395b6f014cc9dcada1253473fc5a0f10fe5eff2e "$dependencies" | sha256sum -c -
+        tar -xzf "$dependencies" -C "$state"
+        (cd "$state/dependencies" && sha256sum --quiet -c SHA256SUMS)
+        for f in A B; do
+            if [[ ! -s "$build/build-$f.json" ]]; then
+                "${python[@]}" "$experiment/build_native.py" "$build" "$f" --dependencies "$state/dependencies"
+            fi
+        done
+        "${python[@]}" -c "$test_runner" "$build" "$state/dependencies" "$experiment/tests"
+        "${python[@]}" "$experiment/smoke.py" "$previous" "$build" "$joblog/smoke" --workers 3
+        for f in A B; do
+            "${python[@]}" -c "$plot" "$state/dependencies" "$experiment/analysis.py" \
+                "$joblog/smoke/resumed/$f" "$joblog/smoke/report/$f"
+            "${python[@]}" "$experiment/study.py" init "$f" "$previous" "$build" "$state/production/$f" \
+                --baseline-dir "$state/reference"
+        done
+        "${python[@]}" "$experiment/smoke.py" "$previous" "$build" "$state/production/A" --audit-existing \
+            | tee "$joblog/relay-baseline-audit.json"
+        "${python[@]}" -c '
+import json, pathlib, sys
+report = json.loads(pathlib.Path(sys.argv[1]).read_text())
+peak = report["peak_worker_rss_kib"] * 1024
+reserve = 96 * peak + (24 << 30)
+if reserve > int(0.8 * (256 << 30)):
+    raise ValueError("Measured worker RSS exceeds the production admission estimate")
+print(json.dumps({"smoke_peak_worker_rss_bytes": peak, "projected_with_reserve_bytes": reserve}))
+' "$joblog/smoke/validation.json" >"$joblog/admission.json"
+        cp -- "$joblog/smoke/validation.json" "$state/pilot-validation.json.pending"
+        mv -- "$state/pilot-validation.json.pending" "$state/pilot-validation.json"
+        ;;
+    production)
+        "${python[@]}" "$experiment/study.py" run "$family" "$previous" "$build" "$state/production/$family" \
+            --workers 95 --rank "${HQR_RANK:?Missing rank}" --nodes "${HQR_NODES:?Missing node count}"
+        ;;
+    analysis)
+        exec 9>"$state/.analysis-$family.lock"
+        flock -n 9
+        run="$state/production/$family"
+        if [[ ! -s "$run/timing.npz" ]]; then
+            "${python[@]}" "$experiment/study.py" time "$family" "$previous" "$build" "$run"
+        fi
+        if [[ ! -s "$run/probes.jsonl" ]]; then
+            "${python[@]}" "$experiment/study.py" probes "$family" "$previous" "$build" "$run"
+        fi
+        "${python[@]}" -c "$plot" "$state/dependencies" "$experiment/analysis.py" "$run" "$joblog/report"
+        ;;
+esac

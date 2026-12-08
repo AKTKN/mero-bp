@@ -1,0 +1,46 @@
+{
+  "code": "BB144",
+  "code_parameters": [144, 12, 12],
+  "memory_basis": "X",
+  "syndrome_extraction_rounds": 12,
+  "noise_model": "uniform_circuit_level",
+  "physical_error_rate": 0.0025,
+  "shots": 1000000,
+  "reference": {
+    "experiment_revision": "bdd90f19a52ed0c92e9a20237e2a99120d5995c5",
+    "production_manifest_sha256": "4d4fe52b221877a4cc2c4cf02bb67a153f53f38a5ab5f2b79bc2c533f7bf4bd7",
+    "analysis_job": "269783.CPUcluster-PRISM",
+    "matrix_model_hash": "065681b9efcb91390eb34df111bb891aea6b6b847266c311507c8835ac2a5bf4",
+    "raw_dem_sha256": "2bcbd7641ec9d7d35dd6d03364c41c700732e0481556cd6a7b4b26df53146e69",
+    "sample_set_id": "4b4e278cc639515a7a7d844f005a8e0bb817e87c9c2089137c19118a27888b5c",
+    "baseline_counts": [999829, 149, 22]
+  },
+  "relay_bp": {
+    "solutions_requested": 1,
+    "min_sum_alpha": 1.0,
+    "initial_memory_strength": 0.125,
+    "memory_strength_interval": [-0.24, 0.66],
+    "initial_leg_iterations": 80,
+    "subsequent_leg_iterations": 60,
+    "maximum_subsequent_legs": 300,
+    "maximum_total_iterations": 18080,
+    "seed": 0
+  },
+  "experiment_a": {"hold_intervals": [3, 6, 20, "leg"]},
+  "experiment_b": {
+    "magnitude_bits": [3, 4, 5, 6],
+    "nominal_full_scale_multipliers": [1, 2],
+    "gamma_fractional_bits": 6,
+    "low_gamma_fractional_bits": 3,
+    "low_gamma_magnitude_bits": [4, 5],
+    "low_gamma_full_scale_multiplier": 1
+  },
+  "execution": {
+    "checkpoint_shots": 512,
+    "shards": 12,
+    "correct_diagnostic_stride": 512,
+    "wrong_diagnostic_stride": 16,
+    "nonconverged_diagnostic_stride": 4096,
+    "timing_shots": 256
+  }
+}
