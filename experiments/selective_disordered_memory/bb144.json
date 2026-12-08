@@ -1,0 +1,48 @@
+{
+  "code": "BB144",
+  "code_parameters": [144, 12, 12],
+  "memory_basis": "X",
+  "syndrome_extraction_rounds": 12,
+  "noise_model": "uniform_circuit_level",
+  "physical_error_rate": 0.0025,
+  "shots": 1000000,
+  "sampling_root_seed": 2026120801,
+  "memory_root_seed": 2026120802,
+  "decoder": {
+    "base": "min_sum",
+    "min_sum_alpha": 1.0,
+    "solutions_requested": 1,
+    "initial_iterations": 60,
+    "iterations_per_leg": 20,
+    "maximum_total_iterations": 18080,
+    "maximum_disordered_memory_legs": 901,
+    "reset_messages_between_legs": false,
+    "memory_strength_interval": [-0.24, 0.66],
+    "inactive_memory_strength": 0.0,
+    "selection": {
+      "history_window": 6,
+      "error_prone_threshold": 0.5,
+      "competitive_gap_threshold": 0.2,
+      "minimum_competitive_events": 2,
+      "competitive_gap_epsilon": 1e-12
+    },
+    "bounded_memory_kappa": 1.0
+  },
+  "relay_bp_1": {
+    "pre_iter": 80,
+    "num_sets": 300,
+    "set_max_iter": 60,
+    "stop_nconv": 1,
+    "alpha": 1.0,
+    "seed": 0,
+    "gamma0": 0.125,
+    "gamma_dist_interval": [-0.24, 0.66]
+  },
+  "execution": {
+    "checkpoint_shots": 1024,
+    "shards": 12,
+    "correct_diagnostic_stride": 64,
+    "failure_diagnostic_stride": 8,
+    "timing_shots": 2048
+  }
+}

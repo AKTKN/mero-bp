@@ -1,0 +1,54 @@
+{
+  "arm_counts": {
+    "COMP-B": {
+      "correct": 128,
+      "max_iterations": 104,
+      "unconverged": 0,
+      "wrong": 0
+    },
+    "COMP-U": {
+      "correct": 128,
+      "max_iterations": 114,
+      "unconverged": 0,
+      "wrong": 0
+    },
+    "DENSE-B": {
+      "correct": 128,
+      "max_iterations": 732,
+      "unconverged": 0,
+      "wrong": 0
+    },
+    "DENSE-U": {
+      "correct": 128,
+      "max_iterations": 433,
+      "unconverged": 0,
+      "wrong": 0
+    },
+    "PRONE-B": {
+      "correct": 128,
+      "max_iterations": 428,
+      "unconverged": 0,
+      "wrong": 0
+    },
+    "PRONE-U": {
+      "correct": 128,
+      "max_iterations": 205,
+      "unconverged": 0,
+      "wrong": 0
+    },
+    "Relay-BP-1": {
+      "correct": 128,
+      "max_iterations": 277,
+      "unconverged": 0,
+      "wrong": 0
+    }
+  },
+  "diagnostic_records": 6,
+  "elapsed_seconds": 14.54334154099979,
+  "initial_phase_matched_shots": 110,
+  "peak_worker_rss_kib": 61068,
+  "rows": 896,
+  "second_leg_exercised": true,
+  "shots": 128,
+  "smoke_workers": 3
+}
