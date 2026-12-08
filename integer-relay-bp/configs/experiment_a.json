@@ -1,0 +1,219 @@
+{
+  "family": "A",
+  "configurations": {
+    "FP-EXISTING": {
+      "arithmetic": "existing",
+      "normalization": "constant_1",
+      "memory_sampling": "continuous"
+    },
+    "FP-IBM": {
+      "arithmetic": "float",
+      "normalization": "ibm_exponential",
+      "memory_sampling": "continuous"
+    },
+    "FP-G8": {
+      "arithmetic": "float",
+      "normalization": "ibm_exponential",
+      "memory_sampling": "discrete",
+      "beta_alphabet": [
+        10,
+        9,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3
+      ],
+      "memory_scale": 8
+    },
+    "INT4-IBM": {
+      "arithmetic": "integer",
+      "magnitude_bits": 4,
+      "llr_scale": 2,
+      "memory_product": "reduced",
+      "memory_sampling": "discrete",
+      "beta_alphabet": [
+        10,
+        9,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3
+      ],
+      "memory_scale": 8,
+      "families": [
+        "A",
+        "B"
+      ],
+      "aliases": [
+        "INT4",
+        "INT4-G8"
+      ]
+    },
+    "INT4-EXACT": {
+      "arithmetic": "integer",
+      "magnitude_bits": 4,
+      "llr_scale": 2,
+      "memory_product": "exact",
+      "memory_sampling": "discrete",
+      "beta_alphabet": [
+        10,
+        9,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3
+      ],
+      "memory_scale": 8
+    },
+    "INT6": {
+      "arithmetic": "integer",
+      "magnitude_bits": 6,
+      "llr_scale": 2,
+      "memory_product": "reduced",
+      "memory_sampling": "discrete",
+      "beta_alphabet": [
+        10,
+        9,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3
+      ],
+      "memory_scale": 8
+    },
+    "INT5": {
+      "arithmetic": "integer",
+      "magnitude_bits": 5,
+      "llr_scale": 2,
+      "memory_product": "reduced",
+      "memory_sampling": "discrete",
+      "beta_alphabet": [
+        10,
+        9,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3
+      ],
+      "memory_scale": 8
+    },
+    "INT3": {
+      "arithmetic": "integer",
+      "magnitude_bits": 3,
+      "llr_scale": 2,
+      "memory_product": "reduced",
+      "memory_sampling": "discrete",
+      "beta_alphabet": [
+        10,
+        9,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3
+      ],
+      "memory_scale": 8
+    },
+    "INT2": {
+      "arithmetic": "integer",
+      "magnitude_bits": 2,
+      "llr_scale": 2,
+      "memory_product": "reduced",
+      "memory_sampling": "discrete",
+      "beta_alphabet": [
+        10,
+        9,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3
+      ],
+      "memory_scale": 8
+    },
+    "INT1": {
+      "arithmetic": "integer",
+      "magnitude_bits": 1,
+      "llr_scale": 2,
+      "memory_product": "reduced",
+      "memory_sampling": "discrete",
+      "beta_alphabet": [
+        10,
+        9,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3
+      ],
+      "memory_scale": 8
+    },
+    "INT3-RANGE": {
+      "arithmetic": "integer",
+      "magnitude_bits": 3,
+      "llr_scale": 0.9333333333333333,
+      "memory_product": "reduced",
+      "memory_sampling": "discrete",
+      "beta_alphabet": [
+        10,
+        9,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3
+      ],
+      "memory_scale": 8
+    },
+    "INT2-RANGE": {
+      "arithmetic": "integer",
+      "magnitude_bits": 2,
+      "llr_scale": 0.4,
+      "memory_product": "reduced",
+      "memory_sampling": "discrete",
+      "beta_alphabet": [
+        10,
+        9,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3
+      ],
+      "memory_scale": 8
+    },
+    "INT1-RANGE": {
+      "arithmetic": "integer",
+      "magnitude_bits": 1,
+      "llr_scale": 0.13333333333333333,
+      "memory_product": "reduced",
+      "memory_sampling": "discrete",
+      "beta_alphabet": [
+        10,
+        9,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3
+      ],
+      "memory_scale": 8
+    }
+  }
+}

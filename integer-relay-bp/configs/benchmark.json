@@ -1,0 +1,55 @@
+{
+  "benchmark": {
+    "code": "BB144",
+    "parameters": [
+      144,
+      12,
+      12
+    ],
+    "basis": "X",
+    "rounds": 12,
+    "noise_model": "uniform_circuit_level",
+    "rates": [
+      0.001,
+      0.0015,
+      0.002,
+      0.0025,
+      0.003
+    ],
+    "source_recipe": "bb/priortilt-paper/bb144",
+    "author_p002_sha256": "c4cf3bf092a6877a4db8c0d481bf719d5ca3ec63d534aba013a12d14deee7cd2",
+    "author_p003_sha256": "c22326f0170a657474525acec4eb97b6585bfa9ab512bd543ce6b0f18e7e2ddd",
+    "known_p0025_sample_set_id": "4b4e278cc639515a7a7d844f005a8e0bb817e87c9c2089137c19118a27888b5c",
+    "known_p0025_raw_dem_sha256": "2bcbd7641ec9d7d35dd6d03364c41c700732e0481556cd6a7b4b26df53146e69",
+    "known_p0025_matrix_model_hash": "065681b9efcb91390eb34df111bb891aea6b6b847266c311507c8835ac2a5bf4",
+    "sampling_root_seed": 2026120801,
+    "stim_version": "1.16.0",
+    "sample_block_shots": 256
+  },
+  "relay": {
+    "solutions_requested": 1,
+    "initial_memory_strength": 0.125,
+    "continuous_gamma_interval": [
+      -0.24,
+      0.66
+    ],
+    "initial_leg_iterations": 80,
+    "subsequent_leg_iterations": 60,
+    "maximum_subsequent_legs": 300,
+    "maximum_total_iterations": 18080,
+    "inherit_marginals": true,
+    "reset_edge_messages_between_legs": true,
+    "reset_normalization_each_leg": true,
+    "schedule": "flooding",
+    "zero_syndrome_shortcut": false,
+    "existing_relay_seed": 0,
+    "integer_memory_seed": 20261209
+  },
+  "execution": {
+    "checkpoint_shots": 4096,
+    "task_shots": 64,
+    "diagnostic_seed": 20261210,
+    "diagnostic_shot_limit": 32,
+    "timing_shots": 256
+  }
+}

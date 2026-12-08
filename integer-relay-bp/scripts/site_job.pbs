@@ -1,0 +1,185 @@
+#!/usr/bin/env bash
+#PBS -j oe
+set -euo pipefail
+
+[[ ${PBS_JOBID:-} =~ ^[0-9]+(\.[A-Za-z0-9_.-]+)?$ && -r ${PBS_NODEFILE:-} ]]
+cd -- "${PBS_O_WORKDIR:?}"
+stage=$(pwd -P)
+state="$stage/state"
+source="$stage/source"
+package="$source/integer-relay-bp"
+phase=${IRBP_PHASE:?}
+action=${IRBP_ACTION:?}
+group=${IRBP_GROUP:?}
+[[ $phase == smoke || $phase == pilot || $phase == primary || $phase == extended ]]
+[[ $action == prep || $action == run || $action == report ]]
+[[ $group =~ ^[0-9]{4}$ ]]
+[[ ${IRBP_CPUS:?} =~ ^[1-9][0-9]*$ && ${IRBP_MEM_GB:?} =~ ^[1-9][0-9]*$ ]]
+joblog="$stage/logs/$PBS_JOBID"
+mkdir -p -- "$joblog"
+exec >> "$joblog/job.log" 2>&1
+group_path="$state/submissions/$phase-$group"
+[[ -d $group_path ]]
+receipt="$group_path/receipts"
+mkdir -p -- "$receipt"
+
+row=0
+if [[ $action == run ]]; then
+    [[ ${IRBP_OFFSET:?} =~ ^[0-9]+$ && ${IRBP_COUNT:?} =~ ^[1-9][0-9]*$ ]]
+    row=$((IRBP_OFFSET + 1))
+fi
+receipt="$receipt/$action-$row"
+begin=$SECONDS
+child=
+cleanup() {
+    local code=$?
+    trap - EXIT
+    if (( code != 0 )); then
+        printf '%s\t%s\t%s\t%s\t%s\t%s\n' "$PBS_JOBID" "$phase" "$action" "$row" "$code" "$(date -u +%FT%TZ)" > "$receipt.failed.$PBS_JOBID.pending"
+        mv -- "$receipt.failed.$PBS_JOBID.pending" "$receipt.failed.$PBS_JOBID"
+        # Do not start further work in a failed group before operator review.
+        touch -- "$group_path/FAILED"
+    fi
+    exit "$code"
+}
+stop() {
+    if [[ -n $child ]]; then
+        kill -TERM "$child" 2>/dev/null || true
+        wait "$child" || true
+    fi
+    exit 143
+}
+trap cleanup EXIT
+trap stop TERM INT
+check_active() {
+    [[ ! -e "$state/HALT" && ! -e "$group_path/FAILED" ]] || {
+        printf 'Campaign has been paused following a recorded failure.\n' >&2
+        exit 90
+    }
+}
+invoke() {
+    "$@" &
+    child=$!
+    wait "$child"
+    child=
+}
+check_active
+[[ $(sort -u "$PBS_NODEFILE" | wc -l) == 1 ]]
+[[ $(git -C "$source" rev-parse HEAD) == "$(<"$stage/SOURCE_SHA")" ]]
+[[ -z $(git -C "$source" status --porcelain --untracked-files=no) ]]
+
+qec="$HOME/containers/qec-decoder/bin/qec-exec"
+[[ -x $qec && -x "$HOME/.local/apptainer/bin/apptainer" &&
+   -r "$HOME/containers/qec-decoder/python312-trixie.sif" &&
+   -d "$HOME/containers/qec-decoder/venv" ]]
+"$qec" --check-pbs "$IRBP_CPUS" "$IRBP_MEM_GB"
+printf 'job=%s host=%s phase=%s action=%s source=%s allocation=%s\n' \
+    "$PBS_JOBID" "$(hostname)" "$phase" "$action" "$(<"$stage/SOURCE_SHA")" "$("$qec" --pbs-allocation)"
+lscpu | awk '/^Architecture:|^Model name:|^CPU\(s\):/'
+native="$state/native"
+deps="$HOME/research/mero-bp-selective-memory-bb144/state/dependencies"
+if [[ -s "$stage/PYTHON_DEPS" ]]; then
+    deps=$(<"$stage/PYTHON_DEPS")
+    [[ $deps == /* && -d $deps ]]
+fi
+result="$state/$phase"
+datasets="$state/datasets"
+workers=$(( IRBP_CPUS > 1 ? IRBP_CPUS - 1 : 1 ))
+launcher='import os,runpy,sys
+native,deps,cache = sys.argv[1:4]
+del sys.argv[:4]
+sys.path[:0] = [native, os.path.dirname(sys.argv[0])]
+if os.path.isdir(deps):
+    sys.path.append(deps)
+for name in ("OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "OMP_NUM_THREADS", "RAYON_NUM_THREADS"):
+    os.environ[name] = "1"
+os.environ["MPLCONFIGDIR"] = cache
+runpy.run_path(sys.argv[0], run_name="__main__")
+'
+mkdir -p -- "$native" "$joblog/mplconfig"
+cd -- "$native"
+python=("$qec" python -B -c "$launcher" "$native" "$deps" "$joblog/mplconfig")
+workflow=("${python[@]}" "$package/experiments/workflow.py")
+report="$state/reports/$phase"
+total=${IRBP_TOTAL:?}
+scope=()
+run_scope=()
+additional=()
+if [[ $phase == primary ]]; then
+    run_scope=(--reuse-pilot "$state/pilot")
+fi
+if [[ $phase == extended ]]; then
+    [[ $total == 10000000 || $total == 100000000 ]]
+    result="$state/extended-$total"
+    report="$state/reports/extended-$total"
+    scope=(--total "$total")
+    additional=(--additional-root "$state/primary")
+    if [[ $total == 100000000 ]]; then
+        additional+=(--additional-root "$state/extended-10000000")
+    fi
+fi
+success() {
+    printf '%s\t%s\t%s\t%s\t%s\n' "$PBS_JOBID" "$action" "$row" "$((SECONDS - begin))" "$(date -u +%FT%TZ)" > "$receipt.ok.pending"
+    mv -- "$receipt.ok.pending" "$receipt.ok"
+}
+if [[ $action == prep ]]; then
+    if [[ ! -s "$native/build.json" ]]; then
+        invoke "${python[@]}" "$package/scripts/build_native.py" "$native" --cpus "$IRBP_CPUS"
+    fi
+    # Input cohorts are incrementally materialized once, under a single
+    # coordinator, before this phase's decoding tasks use shared data.
+    if [[ $phase == extended ]]; then
+        while read -r p; do
+            invoke "${workflow[@]}" prepare --root "$result" --datasets "$datasets" --stage "$phase" --materialize --p "$p" "${scope[@]}"
+        done < <(awk -F '\t' 'NR > 1 && !seen[$1]++ { print $1 }' "$group_path/plan.tsv")
+    else
+        invoke "${workflow[@]}" prepare --root "$result" --datasets "$datasets" --stage "$phase" --materialize
+    fi
+    success
+elif [[ $action == run ]]; then
+    [[ -s "$native/build.json" ]]
+    if [[ $phase == smoke ]]; then
+        # Decode every configuration in this allocation after the build gate.
+        while IFS=$'\t' read -r p config start stop total; do
+            [[ $p == p ]] && continue
+            check_active
+            invoke "${workflow[@]}" run --root "$result" --datasets "$datasets" --stage "$phase" \
+                 --p "$p" --config "$config" --packed --workers "$workers" --start "$start" --stop "$stop"
+        done < "$group_path/plan.tsv"
+        success
+    else
+        for ((index=0; index<IRBP_COUNT; index++)); do
+            row=$((IRBP_OFFSET + index + 1))
+            receipt="$group_path/receipts/run-$row"
+            begin=$SECONDS
+            check_active
+            IFS=$'\t' read -r p config start stop total < <(sed -n "$((row + 1))p" "$group_path/plan.tsv")
+            [[ -n $total && $p != p ]]
+            log_size=$(stat -c %s "$joblog/job.log")
+            invoke "${workflow[@]}" run --root "$result" --datasets "$datasets" --stage "$phase" \
+                 --p "$p" --config "$config" --packed --workers "$workers" --start "$start" --stop "$stop" "${scope[@]}" "${run_scope[@]}"
+            tail -c "+$((log_size + 1))" "$joblog/job.log" |
+                awk '/"event": *"range_complete"/ { last=$0 } END { if (!length(last)) exit 1; print last }' > "$receipt.metrics.json.pending"
+            mv -- "$receipt.metrics.json.pending" "$receipt.metrics.json"
+            success
+        done
+    fi
+elif [[ $action == report ]]; then
+    if [[ $phase == primary && -d "$result/points/0.0025" ]]; then
+        for point in "$result/points/0.0025/"*/manifest.json; do
+            [[ -f $point ]] || continue
+            configuration=$(basename "$(dirname "$point")")
+            invoke "${workflow[@]}" timing --root "$result" --datasets "$datasets" --stage "$phase" \
+                 --p 0.0025 --config "$configuration"
+        done
+    fi
+    analyze=("${python[@]}" "$package/experiments/analyze.py" --root "$result" --output "$report/tables" "${additional[@]}")
+    invoke "${analyze[@]}"
+    if [[ $phase == primary ]]; then
+        invoke "${workflow[@]}" probes --root "$result" --datasets "$datasets" \
+               --cohorts "$report/tables/diagnostic_cohorts.csv" --output "$report/trapping"
+        invoke "${analyze[@]}"
+    fi
+    invoke "${python[@]}" "$package/experiments/plot.py" --input "$report/tables" --output "$report/figures"
+    success
+fi

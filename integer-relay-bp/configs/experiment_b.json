@@ -1,0 +1,66 @@
+{
+  "family": "B",
+  "precision": {
+    "magnitude_bits": 4,
+    "llr_scale": 2
+  },
+  "base": {
+    "arithmetic": "integer",
+    "magnitude_bits": 4,
+    "llr_scale": 2,
+    "memory_product": "reduced",
+    "memory_sampling": "discrete",
+    "beta_alphabet": [
+      10,
+      9,
+      8,
+      7,
+      6,
+      5,
+      4,
+      3
+    ],
+    "memory_scale": 8
+  },
+  "shared_reference": "INT4-IBM",
+  "controls": {
+    "G4": {
+      "beta_alphabet": [
+        10,
+        8,
+        5,
+        3
+      ]
+    },
+    "G2": {
+      "beta_alphabet": [
+        9,
+        4
+      ]
+    },
+    "G1": {
+      "beta_alphabet": [
+        7
+      ]
+    },
+    "DYADIC-G4": {
+      "beta_alphabet": [
+        5,
+        4,
+        3,
+        2
+      ],
+      "memory_scale": 4
+    },
+    "DYADIC-G2": {
+      "beta_alphabet": [
+        5,
+        2
+      ],
+      "memory_scale": 4
+    },
+    "G8-ROUND-CONTINUOUS": {
+      "memory_sampling": "rounded_continuous"
+    }
+  }
+}
