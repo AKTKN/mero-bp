@@ -82,3 +82,12 @@ Five local PBS launcher tests, 20 tests against the audited native wheel
 and all six native CTest cases passed. The deployed cluster files matched
 the migration manifest; the earlier PBS evidence remains the cluster smoke
 record. See the [cluster start guide](benchmarks/platform/extended/CLUSTER_START.md).
+
+## Serial / Layered study
+
+The separate research API and Dev protocol are under evaluation. The accepted
+MERO default is unchanged. The new Release gate passed seven CTest cases,
+including the five historical trajectories. The 32-shot BB144 X-memory smoke
+checked 42 arms and 1,344 independent H/O evaluations with zero disagreements.
+See [engine](docs/modules/study.md), [inputs](docs/modules/study_models.md) and
+[diagnostics](docs/modules/study_tools.md).

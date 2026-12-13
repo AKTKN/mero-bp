@@ -40,3 +40,18 @@ D27 (Phase 6): Enable tested strict Release interprocedural optimization when su
 D28 (Phase 7): The verified figure grids use the measured native task geometry and separate endpoint transformations for surface parity and BB72 block survival. Suppress automatic log minor tick labels and use the simulation source timestamp for reproducible TeX metadata. Record the plotting source hash alongside the originating simulation wheel and native runs.
 
 D29 (Phase 8): Keep the exact simulation wheel and the source renderer identities in the figure manifest. Write compact count CSVs with LF line endings so the recorded SHA-256 is stable across checkouts.
+
+## Serial / Layered study, 2026-12-13
+
+D30. The requested schedule study is opt-in. Its horizontal delta-sum control
+and continuation API are separate from the accepted prefix/suffix MERO engine.
+Independent single-thread processes share the read-only input blocks. A single
+worker handles each matched set of shots. The evaluator checks every candidate
+using sparse row products. Truth is unavailable to the online policy.
+
+D31. Use a common cap of 256 sweeps for study arms, including 128 before an NC
+schedule change, and at most 128 additional sweeps after a flagged valid solution.
+The supplied experiment design fixes the intervention length and leaves the
+baseline cap open. Preserve both the author and Gong detector orders as controls.
+Use the authored BB144 circuit and a uniform retuning on the GB102 noise locations.
+See [model provenance](modules/study_models.md) and [protocol](../benchmarks/serial_layered_study/protocol.py).

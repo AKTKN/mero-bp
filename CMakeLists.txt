@@ -28,6 +28,8 @@ set(MERO_CORE_SOURCES
   cpp/src/hard_decision.cpp
   cpp/src/workspace.cpp
   cpp/src/decoder.cpp
+  cpp/src/study.cpp
+  cpp/src/study_policy.cpp
 )
 add_library(mero_core STATIC ${MERO_CORE_SOURCES})
 target_include_directories(mero_core PUBLIC cpp/include)

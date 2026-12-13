@@ -1,6 +1,9 @@
 #include "mero/capacity.hpp"
 #include "mero/decoder.hpp"
 #include "mero/hard_decision.hpp"
+#include "mero/study_policy.hpp"
+
+#include <algorithm>
 
 #include <pybind11/numpy.h>
 #include <pybind11/pybind11.h>
@@ -264,9 +267,86 @@ py::tuple decode_batch(mero::Decoder& decoder, const py::array& syndromes,
                           std::move(converged), std::move(marginals));
 }
 
+template <class T>
+py::array_t<T> owned_vector(const std::vector<T>& values) {
+    py::array_t<T> out(values.size());
+    std::copy(values.begin(), values.end(), out.mutable_data());
+    out.attr("setflags")(false);
+    return out;
+}
+
+std::unique_ptr<mero::StudyDecoder> new_study(
+    const py::array& hptr, const py::array& hcol, const py::array& optr,
+    const py::array& ocol, const py::array& prior, const py::dict& data,
+    mero::StudyMemory memory, double constant, bool tilt, bool ramp, bool diagnostics) {
+    auto options = mero::StudyOptions{memory, constant, tilt, ramp, diagnostics,
+                                      parse_parameters(data)};
+    const auto n = static_cast<std::uint64_t>(prior.size());
+    const auto checks = matrix_view(hptr, hcol, n, "check_offsets", "check_indices");
+    const auto observables = matrix_view(optr, ocol, n, "observable_offsets", "observable_indices");
+    return std::make_unique<mero::StudyDecoder>(checks, observables,
+        vector_data<double>(prior, "prior"), mero::PriorFormat::probability, options);
+}
+
+void bind_study(py::module_& module) {
+    using namespace mero;
+    py::enum_<StudyMemory>(module, "StudyMemory")
+        .value("none", StudyMemory::none)
+        .value("constant", StudyMemory::constant)
+        .value("adaptive", StudyMemory::adaptive)
+        .value("track", StudyMemory::track)
+        .value("pulse", StudyMemory::pulse);
+    py::enum_<StudyOrder>(module, "StudyOrder")
+        .value("fixed", StudyOrder::fixed)
+        .value("alternating", StudyOrder::alternating)
+        .value("random", StudyOrder::random);
+    py::class_<SchedulePlan>(module, "SchedulePlan")
+        .def_property_readonly("depth", &SchedulePlan::depth);
+    py::class_<DecoderStateSnapshot>(module, "DecoderStateSnapshot");
+    // Study calls retain the GIL to serialize each state access. Independent
+    // worker processes parallelize blocks and never share a mutable decoder.
+    py::class_<StudyDecoder>(module, "StudyDecoder")
+        .def(py::init(&new_study))
+        .def("plan", [](const StudyDecoder& d,
+                       std::vector<std::vector<std::uint32_t>> layers, StudyOrder order) {
+            return SchedulePlan(d.graph(), std::move(layers), order);
+        }, py::keep_alive<0, 1>())
+        .def("reset", [](StudyDecoder& d, const py::array& syndrome, std::uint64_t id) {
+            const auto* data = syndrome_data(syndrome, 1, false);
+            if (static_cast<std::size_t>(syndrome.size()) != d.graph().num_checks()) {
+                throw py::value_error("wrong syndrome width");
+            }
+            d.reset(data, id);
+        }, "syndrome"_a.noconvert(), "shot_id"_a)
+        .def("run", &StudyDecoder::run, "plan"_a, "sweeps"_a, "stop_on_valid"_a = true)
+        .def("snapshot", &StudyDecoder::snapshot, py::keep_alive<0, 1>())
+        .def("restore", &StudyDecoder::restore)
+        .def("continue_valid", [](StudyDecoder& d, const SchedulePlan& plan,
+                                  std::uint32_t budget, bool adaptive) {
+            const auto work = continue_valid(d, plan, budget, adaptive);
+            return py::make_tuple(work.iterations, work.depth);
+        })
+        .def("metrics", [](const StudyDecoder& d) {
+            const auto& s = d.state();
+            return py::make_tuple(s.converged, s.iterations, s.depth, s.cost, s.min_abs, s.hist);
+        })
+        .def("candidate", [](const StudyDecoder& d) {
+            const auto& s = d.state();
+            return py::make_tuple(owned_vector(s.hard), owned_vector(s.observables));
+        })
+        .def("diagnostics", [](const StudyDecoder& d) {
+            const auto& s = d.state();
+            return py::make_tuple(owned_vector(s.active), owned_vector(s.run));
+        })
+        .def("marginal", [](const StudyDecoder& d) {
+            return owned_vector(d.state().marginal);
+        });
+}
+
 }  // namespace
 
 PYBIND11_MODULE(_core, module) {
+    bind_study(module);
     module.def("default_parameters", [] { return parameters_dict(mero::Parameters{}); });
     module.def("validate_parameters",
                [](const py::dict& data) { parse_parameters(data).validate(); },

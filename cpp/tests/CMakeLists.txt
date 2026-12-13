@@ -24,3 +24,7 @@ if(TARGET test_phase3 AND EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/test_allocations.c
   add_test(NAME allocations COMMAND test_allocations)
   set_tests_properties(allocations PROPERTIES LABELS resource)
 endif()
+
+add_executable(test_study test_study.cpp)
+target_link_libraries(test_study PRIVATE mero_core)
+add_test(NAME study COMMAND test_study)
