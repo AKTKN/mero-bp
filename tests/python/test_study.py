@@ -85,3 +85,18 @@ def test_invalid_study_inputs():
         Policy(cap=5, switch_at=5)
     d.reset(S, 0)
     assert [len(a) for a in d.diagnostics()] == [0, 0]
+
+
+def test_gate_log_is_independent_of_ambient_precision():
+    from decimal import localcontext
+
+    from mero_bp.study import Metrics, _log1p, risk
+
+    # High precision reference for ln(1 + 7) and ln(1 + 5/4).
+    m = Metrics(True, 7, 14, 12.0, 0.75, 5)
+    expected = 0.5 + 2.07944154167983592825 / 3 + 0.81093021621632876396 / 2
+    for prec in (3, 33):
+        with localcontext() as c:
+            c.prec = prec
+            _log1p.cache_clear()
+            assert risk(m, 4) == expected

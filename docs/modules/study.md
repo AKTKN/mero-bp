@@ -51,3 +51,16 @@ syndromes of shape (B,M) with explicit uint64 IDs of length B. It returns
 observable bytes (B,K), iterations, validity and prior cost. A 256 MiB output
 limit applies per call. It uses one fresh decoder per worker and no nested
 parallelism. Standard builds and the PBS experiment do not enable this module.
+
+## Portable risk computation
+
+The first PBS pilot agreed with the local run on every classification,
+iteration count, cost, minimum absolute marginal and hard-decision diagnostic.
+NumPy log1p in the two-feature score differed in 73 of 1,344 rows by up to two
+binary64 representable steps. The exact-equality pilot stopped. Use a fixed
+40-digit decimal context and round-to-nearest-even logarithm for the two
+scalar log1p terms, then return to binary64. A bounded cache stores only
+computed scalar log values. The message kernel, policy and frozen thresholds
+are unchanged. On the Dev preparation host, portability.py replays the NC
+switches, checks the original score and compares all gate decisions. All
+23,966 first-valid rows agreed at each of 1%, 2% and 5%.

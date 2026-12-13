@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from decimal import ROUND_HALF_EVEN, Context, Decimal
+from functools import lru_cache
 from typing import NamedTuple
 
 import numpy as np
@@ -52,13 +54,22 @@ class Outcome(NamedTuple):
     score: float
 
 
+@lru_cache(maxsize=16384)
+def _log1p(value):
+    # Native vector log1p differed across the two x86 hosts at the last bits.
+    # Round the exact input ratio to binary64 first, then use one fixed software
+    # log on the two scalar features. No quantization of the score or threshold.
+    ctx = Context(prec=40, rounding=ROUND_HALF_EVEN)
+    return float(ctx.ln(ctx.add(Decimal(1), Decimal.from_float(float(value)))))
+
+
 def risk(metrics, fired):
     """Uncalibrated risk index. Scale by observed syndrome weight, never hidden truth."""
     scale = max(1, fired)
     return (
         metrics.cost / (6 * scale)
-        + np.log1p(metrics.iterations) / 3
-        + np.log1p(metrics.hist / scale) / 2
+        + _log1p(metrics.iterations) / 3
+        + _log1p(metrics.hist / scale) / 2
     )
 
 
