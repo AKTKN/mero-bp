@@ -1,0 +1,8 @@
+code,basis,p,distance,rounds,split,first_mc,greedy_hit,switched_hit,switched_only_hit,any_hit,any_hit_rate,no_plan_hit,stuck_all
+bb144,X,0.004,12,12,dev,9,0,0,0,0,0,9,7
+bb72,X,0.002,6,6,dev,12,0,0,0,0,0,12,10
+bb72,X,0.003,6,6,dev,58,0,0,0,0,0,58,40
+bb72,X,0.004,6,6,dev,124,0,1,1,1,0.008064516129,123,92
+gb102,X,0.001,9,9,dev,12,0,0,0,0,0,12,7
+gb102,X,0.002,9,9,dev,141,0,0,0,0,0,141,117
+gb102,X,0.003,9,9,dev,51,0,1,1,1,0.01960784314,50,40

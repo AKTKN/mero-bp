@@ -13,7 +13,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.lines import Line2D
-from matplotlib.ticker import PercentFormatter
+from matplotlib.ticker import NullFormatter, PercentFormatter
 
 INK = "#142d41"
 ACCENT = "#ce5630"
@@ -97,7 +97,10 @@ def scaling(root, dest):
             low = np.array([float(r["ci95_lo"]) for r in data])
             high = np.array([float(r["ci95_hi"]) for r in data])
             ax.plot(x, y, "o-", lw=2, ms=5, color=COLORS[a])
-            ax.fill_between(x, low, high, color=COLORS[a], alpha=0.10, linewidth=0)
+            if len(x) == 1:
+                ax.errorbar(x, y, yerr=[y - low, high - y], fmt="none", color=COLORS[a], capsize=3)
+            else:
+                ax.fill_between(x, low, high, color=COLORS[a], alpha=0.10, linewidth=0)
             if a in ("serial", "greedy", "timeblock"):
                 bottom = axes[1, j]
                 v = np.array([float(r["infeasible_fraction"] or "nan") for r in data])
@@ -109,6 +112,13 @@ def scaling(root, dest):
         axes[1, j].set_ylim(-0.02, 1.02)
         percent(axes[1, j])
         ax.set_yscale("log")
+        ax.yaxis.set_minor_formatter(NullFormatter())
+        if len({r["p"] for r in subset}) == 1:
+            ax.set_yticks([0.05, 0.10, 0.20])
+        else:
+            lower, upper = ax.get_ylim()
+            ticks = [i * 10.0**k for k in range(-5, 1) for i in (1, 2, 5)]
+            ax.set_yticks([v for v in ticks if lower <= v <= upper])
         ax.yaxis.set_major_formatter(PercentFormatter(1, decimals=2))
         ax.grid(axis="y", which="minor", color="#edf2f4", linewidth=0.5)
     axes[0, 0].set_ylabel("総失敗率  (対数目盛)")
@@ -124,12 +134,13 @@ def scaling(root, dest):
         fig,
         dest / "scaling",
         "物理エラー率ごとの失敗率と未収束の内訳",
-        "X-memory。上段の帯は Wilson 95% 信頼区間。下段の分母は各方式の未収束数で、活動集合は最後の64反復から求めた。",
+        "X-memory。上段の帯・誤差棒は Wilson 95% 信頼区間。下段の分母は各方式の未収束数で、活動集合は最後の64反復から求めた。",
     )
 
 
 def factors(root, dest):
     data = read(root / "h5.csv")
+    hit_upper = 0.01 if data[0]["split"] == "test" else 0.02
     fig, axes = plt.subplots(2, 3, figsize=(13, 7.1))
     fig.subplots_adjust(left=0.092, right=0.98, bottom=0.17, top=0.79, wspace=0.32, hspace=0.42)
     for j, (c, d, p) in enumerate(FAMILIES):
@@ -141,7 +152,7 @@ def factors(root, dest):
         layers = sorted({int(r["layers"]) for r in rows})
         lookup = {(int(r["layers"]), int(r["plan"].split("mix")[1])): r for r in rows}
         for i, (field, color, upper) in enumerate(
-            [("stuck_rate", "#26518a", 1), ("hit_rate", "#007863", 0.1)]
+            [("stuck_rate", "#26518a", 1), ("hit_rate", "#007863", hit_upper)]
         ):
             ax = axes[i, j]
             values = np.array(
@@ -175,7 +186,7 @@ def factors(root, dest):
         fig,
         dest / "interventions",
         "初回誤収束から128反復後までの挙動",
-        "上段は128回連続で同じ誤クラスに留まった割合、下段は一度でも正解した割合。色の上限は上段100%、下段10%。実現混在率は h5.csv に記載。",
+        f"上段は128回連続で同じ誤クラスに留まった割合、下段は一度でも正解した割合。色の上限は上段100%、下段{hit_upper:.0%}。実現混在率は h5.csv に記載。",
     )
 
 
@@ -219,6 +230,128 @@ def transfer(root, dest):
         dest / "transfer",
         "同じ外部制御を異なる更新順序に適用したときの変化",
         "BB144、X-memory、p=0.004。半強度は PriorTilt の摂動振幅を半分にした条件。AUROC は収束解のみで算出し、誤収束が0件の点は省略した。",
+    )
+
+
+def bb144_comparison(root, dest):
+    methods = [
+        ("greedy", "貪欲20層"),
+        ("timeblock", "時間ブロック保存172層"),
+        ("serial", "Check-Serial"),
+        ("serial_adaptive", "Check-Serial ＋ 適応記憶"),
+        ("serial_weak", "Check-Serial ＋ 半振幅 PriorTilt"),
+        ("greedy_pulse", "貪欲20層 ＋ 5段階記憶"),
+        ("timeblock_pulse", "時間保存層 ＋ 5段階記憶"),
+        ("serial_pulse", "Check-Serial ＋ 5段階記憶"),
+        ("v2_nc", "提案法の未収束切替のみ"),
+        ("v2", "提案法 v2"),
+    ]
+    values = {
+        (float(r["p"]), r["arm"]): r
+        for r in read(root / "metrics.csv")
+        if r["code"] == "bb144" and r["basis"] == "X"
+    }
+    fig, axes = plt.subplots(1, 3, figsize=(13.2, 6.6))
+    fig.subplots_adjust(left=0.225, right=0.982, bottom=0.19, top=0.793, wspace=0.12)
+    for j, (ax, p) in enumerate(zip(axes, (0.002, 0.003, 0.004))):
+        rows = [values[p, k] for k, _ in methods]
+        xmax = max(float(r["ci95_hi"]) for r in rows) * 100
+        ax.set_xlim(0, xmax * 1.33)
+        ax.set_ylim(len(rows) - 0.45, -0.55)
+        ax.set_title(f"p = {p:.3f}    {int(rows[0]['shots']):,} 件", fontsize=11)
+        ax.set_yticks(range(len(rows)), [v if j == 0 else "" for _, v in methods])
+        ax.tick_params(axis="y", length=0, pad=10)
+        ax.xaxis.set_major_formatter(PercentFormatter(100, decimals=(1, 1, 0)[j]))
+        ax.set_xticks([np.arange(0, 0.41, 0.1), np.arange(0, 1.61, 0.4), np.arange(0, 8.1, 2)][j])
+        ax.grid(axis="x", color="#dce7ed", linewidth=0.7)
+        ax.spines["left"].set_visible(False)
+        for y, ((k, _), m) in enumerate(zip(methods, rows)):
+            if y % 2 == 0:
+                ax.axhspan(y - 0.47, y + 0.47, facecolor="#f1f6f8", edgecolor="none", zorder=-1)
+            if y in (2, 4, 7):
+                ax.axhline(y + 0.5, color="#cedce4", lw=0.7)
+            val, lo, hi = [float(m[t]) * 100 for t in ("failure_rate", "ci95_lo", "ci95_hi")]
+            color = {
+                "serial_weak": "#bd5127",
+                "serial_pulse": "#006957",
+                "v2": "#87306a",
+                "v2_nc": "#87306a",
+            }.get(k, "#415d77")
+            ax.errorbar(
+                val,
+                y,
+                xerr=[[val - lo], [hi - val]],
+                fmt="D" if k == "v2" else "o",
+                color=color,
+                capsize=3,
+                ms=5.5,
+                lw=1.5,
+                mfc="white" if k == "v2_nc" else color,
+            )
+            ax.text(hi + 0.043 * xmax, y, f"{val:.3f}%", va="center", fontsize=9, color=color)
+        ax.set_xlabel("総失敗率")
+    save(
+        fig,
+        dest / "bb144",
+        "BB144 の物理エラー率と更新方式別の総失敗率",
+        "X-memory の未見データ。横棒は Wilson 95% 信頼区間。横軸の範囲はパネルごとに異なる。方式間の検定には同一ショットの対応を使用した。",
+    )
+
+
+def confidence(root, dest):
+    rows = read(root / "risk.csv")
+    fig, axes = plt.subplots(2, 3, figsize=(12.75, 7.8))
+    fig.subplots_adjust(left=0.091, right=0.975, bottom=0.15, top=0.796, hspace=0.44, wspace=0.39)
+    labels = [
+        ("minus_min_abs", "最小事後 LLR 絶対値", "#c76032"),
+        ("dynamic", "動的スコア", "#16687d"),
+    ]
+    for j, (code, d, p) in enumerate(FAMILIES):
+        for i, (arm, method) in enumerate(
+            [("serial_adaptive", "適応記憶付き Check-Serial"), ("v2_nc", "提案法の初回収束")]
+        ):
+            ax = axes[i, j]
+            subset = [
+                r
+                for r in rows
+                if r["code"] == code
+                and r["basis"] == "X"
+                and float(r["p"]) == p
+                and r["arm"] == arm
+            ]
+            for k, label, color in labels:
+                pts = sorted(
+                    (float(r["coverage_valid"]), float(r["risk"]))
+                    for r in subset
+                    if r["score"] == k and float(r["coverage_valid"]) >= 0.48
+                )
+                if pts:
+                    ax.plot(*zip(*pts), "o-", label=label, lw=1.6, ms=3, color=color)
+            if not i:
+                ax.set_title(f"{code.upper()}    p={p:.3f}")
+            else:
+                ax.set_xlabel("初回収束解の受入率")
+            ax.set_ylim(bottom=0)
+            ax.set_xlim(0.48, 1.02)
+            ax.xaxis.set_major_formatter(PercentFormatter(1, decimals=0))
+            ax.yaxis.set_major_formatter(
+                PercentFormatter(1, decimals=2 if ax.get_ylim()[1] >= 0.004 else 3)
+            )
+            ax.grid(axis="y", color="#deeaef", linewidth=0.7)
+            if j == 0:
+                ax.set_ylabel(method + "\n受入解中の誤収束率", fontsize=9)
+    fig.legend(
+        *axes[0, 0].get_legend_handles_labels(),
+        ncol=2,
+        loc="upper center",
+        bbox_to_anchor=(0.5, 0.92),
+        frameon=False,
+    )
+    save(
+        fig,
+        dest / "confidence",
+        "初回収束時の信頼度と、受け入れた解の誤り率",
+        "未見 X-memory。低リスク順に同点をまとめて受け入れる。線は観測点を結んだもので、追加反復後の訂正効果は含まない。",
     )
 
 
@@ -286,6 +419,9 @@ if __name__ == "__main__":
     parser.add_argument("dest", type=Path)
     args = parser.parse_args()
     args.dest.mkdir(parents=True, exist_ok=True)
+    if (args.root / "postselection.csv").exists():
+        bb144_comparison(args.root, args.dest)
+        confidence(args.root, args.dest)
     for plot in (scaling, factors, transfer, pareto):
         if plot != pareto or (args.root / "timing.csv").exists():
             plot(args.root, args.dest)

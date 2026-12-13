@@ -114,11 +114,22 @@ def summarize(meta, name, r, first_name, first):
         "sweeps_mean": r["sweeps"].mean(),
         **{f"sweeps_p{q}": np.percentile(r["sweeps"], q) for q in (50, 95, 99)},
         "converged_sweeps_mean": ratio(valid["first_sweeps"].sum(), len(valid)),
+        **{
+            f"converged_sweeps_p{q}": np.percentile(valid["first_sweeps"], q)
+            if len(valid)
+            else math.nan
+            for q in (50, 95, 99)
+        },
         "depth_mean": r["depth"].mean(),
         "switched": int(r["switched"].sum()),
         "continued": int(r["continued"].sum()),
         "infeasible": len(frozen),
         "infeasible_fraction": ratio(len(frozen), nc),
+        "solvable_nc": nc - len(frozen),
+        "expanded_solvable_additional": int(frozen["expanded_solvable"].sum()),
+        "nc_max_run_mean": ratio(missed["max_run"].sum(), nc),
+        "nc_hist_mean": ratio(missed["hist"].sum(), nc),
+        "mc_hist_mean": ratio(wrong["hist"].sum(), mc),
         "active_size_mean": ratio(missed["active_size"].sum(), nc),
         "outside_fraction": ratio(missed["outside_errors"].sum(), missed["residual_errors"].sum()),
         "boundary_fraction": ratio(
@@ -130,6 +141,8 @@ def summarize(meta, name, r, first_name, first):
         "expanded_solvable_given_infeasible": ratio(frozen["expanded_solvable"].sum(), len(frozen)),
         "higher_mc": int(heavy),
         "higher_fraction": ratio(heavy, mc),
+        "lower_or_equal_mc": int(mc - heavy),
+        "lower_or_equal_fraction": ratio(mc - heavy, mc),
         "equal_mc": int((wrong["cost_order"] == 0).sum()),
         "raw_higher_mc": int((wrong["raw_cost_order"] > 0).sum()),
         "first_arm": first_name,
@@ -241,8 +254,13 @@ def write_csv(path, records):
 
 
 def complement(meta, rows):
-    for name, target in (("greedy", "timeblock"), ("serial", "greedy"), ("timeblock", "greedy")):
-        switched = name + "_switch"
+    for name, target, switched in (
+        ("greedy", "timeblock", "greedy_switch"),
+        ("serial", "greedy", "serial_switch"),
+        ("timeblock", "greedy", "timeblock_switch"),
+        ("timeblock_pulse", "serial_pulse", "v2_nc"),
+        ("timeblock_pulse", "serial_pulse", "v2"),
+    ):
         if not {name, switched, target} <= rows.keys():
             continue
         nc = rows[name]["nc"]
@@ -251,6 +269,7 @@ def complement(meta, rows):
         yield {
             **common(meta),
             "source": name,
+            "arm": switched,
             "target": target,
             "nc": nc.sum(),
             "complement": independent.sum(),
@@ -260,6 +279,29 @@ def complement(meta, rows):
             "lost_success": ((~(nc | rows[name]["mc"])) & ~success).sum(),
             "became_mc": (nc & rows[switched]["mc"]).sum(),
         }
+
+
+def shared_cohort(meta, data):
+    """Count a shot once even if several counterfactual continuations reach truth."""
+    if meta["model"]["basis"] != "X":
+        return
+    hits = set(data["shot"][data["hit"]].tolist())
+    ids = set(data["shot"].tolist())
+    same = data[data["plan"] == "greedy"]
+    baseline = set(same["shot"][same["hit"]].tolist())
+    changed = data[data["plan"] != "greedy"]
+    switched = set(changed["shot"][changed["hit"]].tolist())
+    yield {
+        **common(meta),
+        "first_mc": len(ids),
+        "greedy_hit": len(baseline),
+        "switched_hit": len(switched),
+        "switched_only_hit": len(switched - baseline),
+        "any_hit": len(hits),
+        "any_hit_rate": ratio(len(hits), len(ids)),
+        "no_plan_hit": len(ids - hits),
+        "stuck_all": len(ids - set(data["shot"][~data["stuck"]].tolist())),
+    }
 
 
 def h5_contrasts(meta, data):
@@ -320,11 +362,86 @@ def first_pass(meta, name, rows):
     return reference
 
 
+def alternatives(meta, rows):
+    """A paired oracle bound for schedule changes, with the same memory mechanism."""
+    for suffix in ("", "_adaptive", "_pulse"):
+        family = [s + suffix for s in ("greedy", "serial", "timeblock")]
+        available = [s for s in family if s in rows]
+        if len(available) != 3:
+            continue
+        success = np.logical_or.reduce([~(rows[s]["mc"] | rows[s]["nc"]) for s in available])
+        for name in available + (["v2_nc", "v2"] if suffix == "_pulse" and "v2" in rows else []):
+            row = rows[name]
+            nc, mc = row["nc"], row["mc"]
+            yield {
+                **common(meta),
+                "arm": name,
+                "alternatives": " ".join(available),
+                "nc": nc.sum(),
+                "nc_recoverable": (success & nc).sum(),
+                "nc_solvable_recoverable": (success & nc & row["solvable"]).sum(),
+                "nc_infeasible_recoverable": (success & nc & ~row["solvable"]).sum(),
+                "mc": mc.sum(),
+                "mc_recoverable": (success & mc).sum(),
+                "mc_higher_recoverable": (success & mc & (row["cost_order"] > 0)).sum(),
+                "mc_lower_or_equal_recoverable": (success & mc & (row["cost_order"] <= 0)).sum(),
+                "remaining": ((nc | mc) & ~success).sum(),
+            }
+
+
+def postselection(meta, rows):
+    """Separate classifier recall, relabeling, and actual work on flagged valid rows."""
+    for name, r in rows.items():
+        reference = first_pass(meta, name, rows)
+        if name == reference:
+            continue
+        first = rows[reference]
+        mask = r["continued"]
+        diff = r["sweeps"].astype(int) - first["sweeps"]
+        if (
+            np.any(mask & first["nc"])
+            or np.any((diff < 0) | (diff > 128))
+            or np.any((diff > 0) != mask)
+            or np.any(r["cost"] > first["cost"])
+            or np.any((first["mc"] != r["mc"]) & (first["cost"] == r["cost"]))
+            or (name == "v2_hold" and np.any(diff[mask] != 128))
+        ):
+            raise ValueError("continuation violates cost, identity or budget contract")
+        yield {
+            **common(meta),
+            "arm": name,
+            "initial": reference,
+            "valid": int((~first["nc"]).sum()),
+            "flagged": int(mask.sum()),
+            "first_mc": int(first["mc"].sum()),
+            "flagged_mc": int((mask & first["mc"]).sum()),
+            "mc_recall": ratio((mask & first["mc"]).sum(), first["mc"].sum()),
+            "lower_cost": int((r["cost"] < first["cost"]).sum()),
+            "rescued": int((first["mc"] & ~r["mc"]).sum()),
+            "worsened": int((~first["mc"] & r["mc"]).sum()),
+            "stopped_early": int((mask & (diff < 128)).sum()),
+            "extra_sweeps": int(diff.sum()),
+            "saved_sweeps": int((128 - diff[mask]).sum()),
+        }
+
+
 def tables(root, dest, split):
     dest.mkdir(parents=True, exist_ok=True)
     outputs = {
         k: []
-        for k in ("metrics", "pairs", "risk", "h5", "h5_pairs", "switch", "schedules", "audit")
+        for k in (
+            "metrics",
+            "pairs",
+            "risk",
+            "h5",
+            "h5_pairs",
+            "h5_cohort",
+            "switch",
+            "schedules",
+            "audit",
+            "alternatives",
+            "postselection",
+        )
     }
     provenance = []
     points = {}
@@ -340,12 +457,15 @@ def tables(root, dest, split):
         meta = records[0]
         provenance.extend(records)
         outputs["h5_pairs"].extend(h5_contrasts(meta, h5))
+        outputs["h5_cohort"].extend(shared_cohort(meta, h5))
         outputs["pairs"].extend(pairs(meta, rows))
         for name, data in rows.items():
             reference = first_pass(meta, name, rows)
             outputs["metrics"].append(summarize(meta, name, data, reference, rows[reference]))
             outputs["risk"].extend(curves(meta, name, rows[reference]))
         outputs["switch"].extend(complement(meta, rows))
+        outputs["postselection"].extend(postselection(meta, rows))
+        outputs["alternatives"].extend(alternatives(meta, rows))
         outputs["h5"].extend(intervention(meta, rows, h5))
         outputs["schedules"].extend(
             {**common(meta), "schedule": k, **v} for k, v in meta["schedules"].items()

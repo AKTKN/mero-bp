@@ -107,8 +107,56 @@ only one level of parallelism, the outer worker processes.
   The fixed 1.5 gate is in `metrics.csv`. Blank ratio cells are undefined.
 - `h5.csv` describes actual exposure and outcomes in the same first-MC cohort.
   `h5_pairs.csv` compares predeclared interventions within each point. The
+  shared cohort is deduplicated by point and shot in `h5_cohort.csv`. The
   depth of a forward dependency chain and the number of scheduled layers are
   different quantities. Timing plots use total scheduled layers.
 - `timing.csv` verifies per-shot replay against the main run. Nondominance
   is calculated on measured point estimates. Neither CPU clocks nor layer
   counts are measured FPGA latency. `audit.csv` carries source and data hashes.
+
+## Final all-point audit
+
+The final report includes a timing pass at every physical point. The second
+timing job runs only the seven points outside the three representative
+conditions. For each such point, use the same timing command above with the
+appropriate input name. The worker count is an upper bound and the interpreter
+reserves one CPU for coordination. The BLAS and decoder thread limits are one
+even when many different methods are timed on disjoint cores.
+
+For the recorded campaign, redirect each sample preparation command to
+`$inputs/{dev,test}-manifest.jsonl`, choosing the corresponding split.
+Store the production release receipt in `$r/cluster-meta/release.json`, with
+the source commit in `revision`, native extension SHA-256 in `core` and
+policy SHA-256 in `frozen`. Retain the original Dev files used for the freeze.
+The audit checks their hashes. If repeating the campaign from scratch, retain
+a new freeze that records the new Dev output hashes.
+
+```sh
+python "$d/audit_campaign.py" "$inputs" "$r"
+python "$d/report_tables.py" "$r/tables/test" "$r/tables/summary_ja.md"
+python "$d/plots.py" "$r/tables/dev" "$r/figures/dev"
+python "$d/plots.py" "$r/tables/test" "$r/figures/test"
+```
+
+Use the same Test analysis, timing summary and plotting entry points with the
+source of the report to regenerate the final tables and figures. Source changes
+after the compute revision are confined to reporting, audit and tests.
+
+- `verification.csv` cross-checks the prepared physics, distinct split
+  identities, input and output hashes, policy, full shot coverage, number of
+  interventions, and measured replays. The row scan itself happens on the
+  compute node before publishing each independent output.
+- `postselection.csv` counts flagged initial MCs, lower-cost replacements,
+  logical rescues and regressions. A lower cost can describe another member
+  of the same class. Saved sweeps refer to the same flagged set continued
+  for 128 steps.
+- `alternatives.csv` counts the union of matched successes on three fresh
+  trajectories with identical history rules. These are truth-selected
+  diagnostics. Only the online transitions in `switch.csv` can claim actual
+  recovery from a shared state.
+- `lower_or_equal_fraction` and `higher_fraction` partition MCs by the
+  exact prior-odds comparison after local triple contractions. Neither
+  establishes global optimality of a logical coset.
+
+See the [report in Japanese](../../docs/research/serial_layered_final_report_ja.md)
+and [all-point appendix](../../docs/research/results/summary_ja.md).

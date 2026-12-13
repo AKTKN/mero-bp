@@ -85,7 +85,7 @@ record. See the [cluster start guide](benchmarks/platform/extended/CLUSTER_START
 
 ## Serial / Layered study
 
-The separate research API and Dev protocol are under evaluation. The accepted
+The separate research API and Dev protocol have completed evaluation. The accepted
 MERO default is unchanged. The new Release gate passed seven CTest cases,
 including the five historical trajectories. The 32-shot BB144 X-memory smoke
 checked 42 arms and 1,344 independent H/O evaluations with zero disagreements.
@@ -100,4 +100,25 @@ See [Cycle 1](docs/research/cycle1_diagnosis.md). Release and sanitizer
 CTest passed 7/7 each. The tested CPython 3.12 wheel passed 86 pytest cases,
 the optional OpenMP module passed its two-worker parity case, and the setup
 suite passed 12 tests. A bounded 48-arm BB144 pipeline smoke verified all
-1,536 outputs. The cluster run and final analysis are pending.
+1,536 outputs.
+
+**AWAITING_USER_ACCEPTANCE** for the serial and layered study. The accepted
+default MERO decoder is unchanged. Cluster pilots and Test ran from isolated
+revisions without altering the pre-existing checkout. A first pilot detected
+73 nonportable risk scores with identical decoder classifications. The
+portable logarithm passed 71,898 Dev gate comparisons with no changes. Pilot
+270344 matched all 1,344 paired outcomes exactly at `42dc058`.
+
+PBS 270345 and 270346 evaluated 458,752 Test shots in nonoverlapping partitions.
+PBS 270350 timed only the seven points outside the representative three and
+ran after 270345 completed. Peak concurrency was two nodes. All three jobs
+exited successfully. The Test audit checked 17,006,592 decoder outcomes,
+6,702,080 intervention steps and 417,792 timed replays with zero discrepancies.
+Final Release and sanitizer CTest passed 7/7 each. The experimental wheel
+passed 91 Python tests, including the paired-analysis checks. The default
+package remains accepted under the original ledger above.
+
+[Final report in Japanese](docs/research/serial_layered_final_report_ja.md) ·
+[Matched comparisons](docs/research/results/summary_ja.md) ·
+[Verification](docs/research/results/verification.csv) ·
+[Manifest](docs/research/results/manifest.json)

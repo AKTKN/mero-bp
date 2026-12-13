@@ -55,3 +55,10 @@ The supplied experiment design fixes the intervention length and leaves the
 baseline cap open. Preserve both the author and Gong detector orders as controls.
 Use the authored BB144 circuit and a uniform retuning on the GB102 noise locations.
 See [model provenance](modules/study_models.md) and [protocol](../benchmarks/serial_layered_study/protocol.py).
+
+D32. The predeclared v2 policy uses five-level memory, time-block-preserving
+layers and a check-serial switch. A Decimal log1p evaluation made the score
+portable without changing the frozen gates. Retain this specification for
+the Test comparison despite the negative result for post-convergence
+continuation. Publish the full ablations and count first-MC shots once
+across the 17 interventions. See the [Test report](research/serial_layered_final_report_ja.md).
