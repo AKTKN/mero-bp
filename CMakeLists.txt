@@ -64,3 +64,13 @@ if(MERO_BUILD_PYTHON)
   target_link_libraries(_core PRIVATE mero_core)
   install(TARGETS _core LIBRARY DESTINATION mero_bp RUNTIME DESTINATION mero_bp)
 endif()
+
+# Explicit opt-in for independent study shots. The regular Python module and
+# the production core stay single-threaded and have no OpenMP dependency.
+option(MERO_STUDY_OPENMP "Build the separate study-only batch driver" OFF)
+if(MERO_BUILD_PYTHON AND MERO_STUDY_OPENMP)
+  find_package(OpenMP REQUIRED COMPONENTS CXX)
+  pybind11_add_module(_study_parallel MODULE NO_EXTRAS cpp/src/study_batch.cpp)
+  target_link_libraries(_study_parallel PRIVATE mero_core OpenMP::OpenMP_CXX)
+  install(TARGETS _study_parallel LIBRARY DESTINATION mero_bp RUNTIME DESTINATION mero_bp)
+endif()

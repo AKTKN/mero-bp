@@ -76,8 +76,13 @@ def prepare(model, arms, intervene, diagnostic=True):
     plans = build_schedules(h, t)
     trials = []
     if intervene:
+        from contrast import temporal_controls
+
         plans.update(factorial(h, t))
-        trials = ["greedy", "wavefront", "serial"] + [k for k in plans if k.startswith("k")]
+        plans.update(temporal_controls(plans["greedy"], plans["timeblock"], t))
+        trials = ["greedy", "wavefront", "serial", "even_first", "split_greedy"] + [
+            k for k in plans if k.startswith("k")
+        ]
     layers.update(
         {k: [[int(order[i]) for i in layer] for layer in plan] for k, plan in plans.items()}
     )
@@ -203,7 +208,7 @@ def execute(args):
     dest.parent.mkdir(exist_ok=True, parents=True)
     if dest.exists():
         raise FileExistsError(dest)
-    entries, layers = prepare(model, arms, dev and model.meta["basis"] == "X")
+    entries, layers = prepare(model, arms, model.meta["basis"] == "X")
     CONTEXT = (model, entries, ModelDiagnostics(model.H, model.O, model.prior))
     structures = {k: structure(model.H, model.times, v) for k, v in layers.items() if v}
     step = 8 if args.smoke else 32 if dev else 64
@@ -263,6 +268,7 @@ def execute(args):
         "scipy": scipy.__version__,
         "workers": args.workers,
         "source": args.revision,
+        "decoder_seed": 2026120101,
         "binary_sha256": sha(_core.__file__),
         "command": sys.argv,
         "policy_sha256": sha(args.freeze) if not dev else None,

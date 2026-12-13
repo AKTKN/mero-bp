@@ -91,3 +91,13 @@ including the five historical trajectories. The 32-shot BB144 X-memory smoke
 checked 42 arms and 1,344 independent H/O evaluations with zero disagreements.
 See [engine](docs/modules/study.md), [inputs](docs/modules/study_models.md) and
 [diagnostics](docs/modules/study_tools.md).
+
+The Dev stage at `9057715` covered 32,768 physical shots across eight points,
+1,302,528 decoder outcomes, and 781,440 continuation steps. The separate
+15,926 NC switch replays also passed independent checks. The chosen policy
+and all thresholds are [frozen](benchmarks/serial_layered_study/frozen.json).
+See [Cycle 1](docs/research/cycle1_diagnosis.md). Release and sanitizer
+CTest passed 7/7 each. The tested CPython 3.12 wheel passed 86 pytest cases,
+the optional OpenMP module passed its two-worker parity case, and the setup
+suite passed 12 tests. A bounded 48-arm BB144 pipeline smoke verified all
+1,536 outputs. The cluster run and final analysis are pending.

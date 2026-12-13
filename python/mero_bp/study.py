@@ -150,5 +150,8 @@ class StudyDecoder:
         continued = first.valid and policy.threshold is not None and score >= policy.threshold
         work = (first.iterations, first.depth)
         if continued:
-            work = self._engine.continue_valid(alternate, policy.hold, policy.adaptive)
+            # A late valid state already uses the NC alternate. Change back to
+            # the original order for a flagged trajectory in that case.
+            target = plan if switched else alternate
+            work = self._engine.continue_valid(target, policy.hold, policy.adaptive)
         return Outcome(first, *work, switched, continued, score)

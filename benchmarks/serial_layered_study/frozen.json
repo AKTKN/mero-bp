@@ -1,0 +1,237 @@
+{
+  "cap": 256,
+  "design_version": 1,
+  "dev_nc_ablation": {
+    "bb144_X_0.004": {
+      "greedy": {
+        "before": 166,
+        "depth": 5697212,
+        "mc": 6,
+        "nc": 136,
+        "shots": 4096,
+        "verified": 223
+      },
+      "serial": {
+        "before": 133,
+        "depth": 81434496,
+        "mc": 7,
+        "nc": 133,
+        "shots": 4096,
+        "verified": 188
+      },
+      "timeblock": {
+        "before": 145,
+        "depth": 33486952,
+        "mc": 7,
+        "nc": 128,
+        "shots": 4096,
+        "verified": 200
+      }
+    },
+    "bb72_X_0.002": {
+      "greedy": {
+        "before": 11,
+        "depth": 266888,
+        "mc": 10,
+        "nc": 1,
+        "shots": 4096,
+        "verified": 1
+      },
+      "serial": {
+        "before": 14,
+        "depth": 2616760,
+        "mc": 14,
+        "nc": 1,
+        "shots": 4096,
+        "verified": 2
+      },
+      "timeblock": {
+        "before": 9,
+        "depth": 831076,
+        "mc": 8,
+        "nc": 1,
+        "shots": 4096,
+        "verified": 2
+      }
+    },
+    "bb72_X_0.003": {
+      "greedy": {
+        "before": 69,
+        "depth": 516544,
+        "mc": 65,
+        "nc": 4,
+        "shots": 4096,
+        "verified": 10
+      },
+      "serial": {
+        "before": 59,
+        "depth": 4538968,
+        "mc": 56,
+        "nc": 3,
+        "shots": 4096,
+        "verified": 7
+      },
+      "timeblock": {
+        "before": 62,
+        "depth": 1563524,
+        "mc": 57,
+        "nc": 4,
+        "shots": 4096,
+        "verified": 9
+      }
+    },
+    "bb72_X_0.004": {
+      "greedy": {
+        "before": 155,
+        "depth": 1155148,
+        "mc": 132,
+        "nc": 20,
+        "shots": 4096,
+        "verified": 52
+      },
+      "serial": {
+        "before": 159,
+        "depth": 8331092,
+        "mc": 139,
+        "nc": 17,
+        "shots": 4096,
+        "verified": 31
+      },
+      "timeblock": {
+        "before": 157,
+        "depth": 3156856,
+        "mc": 140,
+        "nc": 20,
+        "shots": 4096,
+        "verified": 30
+      }
+    },
+    "gb102_X_0.001": {
+      "greedy": {
+        "before": 18,
+        "depth": 1476188,
+        "mc": 9,
+        "nc": 7,
+        "shots": 4096,
+        "verified": 14
+      },
+      "serial": {
+        "before": 17,
+        "depth": 14164080,
+        "mc": 11,
+        "nc": 8,
+        "shots": 4096,
+        "verified": 12
+      },
+      "timeblock": {
+        "before": 17,
+        "depth": 7891494,
+        "mc": 11,
+        "nc": 5,
+        "shots": 4096,
+        "verified": 17
+      }
+    },
+    "gb102_X_0.002": {
+      "greedy": {
+        "before": 1180,
+        "depth": 48339436,
+        "mc": 136,
+        "nc": 1003,
+        "shots": 4096,
+        "verified": 1353
+      },
+      "serial": {
+        "before": 1121,
+        "depth": 161963862,
+        "mc": 175,
+        "nc": 936,
+        "shots": 4096,
+        "verified": 1218
+      },
+      "timeblock": {
+        "before": 1112,
+        "depth": 135752538,
+        "mc": 161,
+        "nc": 943,
+        "shots": 4096,
+        "verified": 1243
+      }
+    },
+    "gb102_X_0.003": {
+      "greedy": {
+        "before": 3725,
+        "depth": 144088524,
+        "mc": 63,
+        "nc": 3631,
+        "shots": 4096,
+        "verified": 3797
+      },
+      "serial": {
+        "before": 3678,
+        "depth": 379938294,
+        "mc": 71,
+        "nc": 3600,
+        "shots": 4096,
+        "verified": 3765
+      },
+      "timeblock": {
+        "before": 3668,
+        "depth": 371935860,
+        "mc": 81,
+        "nc": 3605,
+        "shots": 4096,
+        "verified": 3752
+      }
+    }
+  },
+  "dev_results_sha256": {
+    "bb144_X_0.004": "48df0d8d55266013910282097a86b939733e1c2febae629a2b773907021720b8",
+    "bb72_X_0.002": "2aa058d1874215098d1f1c1eb3a222daeb50d19fbc9555b0b0160e08e6dddab9",
+    "bb72_X_0.003": "245e8a712f2ee22b2b3c9dab0f8ac1d50446f6be96f61279068a2fd76a8bc557",
+    "bb72_X_0.004": "7599fcd2408499c87fa7f923fe4a6f57981eff5b93ea4d279ffc1cdcb8d25275",
+    "gb102_X_0.001": "4e888684a9e4aeb800bdb452c0c15e90e8fd461f8671bc8b6c130b0a4f210924",
+    "gb102_X_0.002": "41bd01075e43bb27f4b08e11f1f4266cab3b7c0d9dc55cc7693fb9c2c18e7c86",
+    "gb102_X_0.003": "8b310a9cb64f3f247f7c23fa669a30a298abc20e396fbb733a3a4fcbf810c242"
+  },
+  "dev_seed": 2026121301,
+  "hold": 128,
+  "memory": "pulse",
+  "primary_percent": 2,
+  "scores": {
+    "greedy": [
+      5507,
+      201539940
+    ],
+    "serial": [
+      5451,
+      652987552
+    ],
+    "timeblock": [
+      5441,
+      554618300
+    ]
+  },
+  "seed": 2026120101,
+  "source": "timeblock",
+  "switch_at": 128,
+  "target": "serial",
+  "test_seed": 2026121302,
+  "thresholds": {
+    "bb144": {
+      "1": 3.257994031307935,
+      "2": 3.052768113430888,
+      "5": 2.574710490108712
+    },
+    "bb72": {
+      "1": 2.7504467115337627,
+      "2": 2.323278223035756,
+      "5": 1.7884821087362877
+    },
+    "gb102": {
+      "1": 4.05637222747628,
+      "2": 3.943678188386289,
+      "5": 3.639827167710197
+    }
+  }
+}
